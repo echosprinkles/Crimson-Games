@@ -10,8 +10,11 @@
         <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
         <link href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@500;700;800;900&family=Libre+Caslon+Text:ital@0;1&display=swap" rel="stylesheet">
         <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+        <link rel="stylesheet" href="{{ url_for('static', filename='css/background.css') }}">
+        {% block head %}{% endblock %}
     </head>
     <body>
+        {% block background %}{% include "partials/background.html" %}{% endblock %}
         <header class="topbar">
             <a class="brand" href="/" aria-label="Crimson Games Home">
                 <img src="{{ url_for('static', filename='crests/crimson_games_logo.png')}}" alt="Crimson games">

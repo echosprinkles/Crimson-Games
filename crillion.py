@@ -303,7 +303,7 @@ def set_guest_cookie(response):
     guest = g.get("new_guest_id")
     if guest:
         response.set_cookie(GUEST_COOKIE, guest, max_age=GUEST_COOKIE_AGE, httponly=True, samesite="Lax")
-        return response
+    return response
 
 @crillion_bp.route("/")
 def index():
