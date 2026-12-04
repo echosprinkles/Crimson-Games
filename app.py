@@ -10,7 +10,7 @@ HOUSES = ["pforzheimer", "harvard", "lowell", "crillionlogo", "quincy", "yardlel
 
 GAMES = [
     {"name": "Yardle", "url": "/yardle/", "crest": "yardlelogo.png",
-     "desc": "Guess the 5-letter Harvard word with 6 changes."},
+     "desc": "Guess the 5-letter Harvard word with 6 chances."},
     {"name": "Crimnections", "url": "/crimnections", "crest": "crimnectionslogo.png",
      "desc": "Group Harvard words that share a common thread."},
     {"name": "Fake News Crimson", "url": "/fakenews", "crest": "fakenewslogo.png",
