@@ -9,11 +9,12 @@ from leaderboard import leaderboard_bp
 app = Flask(__name__)
 # Sessions and flash() need a secret key. Set SECRET_KEY in your environment for anything real.
 app.secret_key = os.environ.get("SECRET_KEY", "dev-only-change-me")
+app.config["DATABASE"] = os.path.join(app.instance_path, "crimson.db")
 
 app.register_blueprint(auth_bp)
 app.register_blueprint(leaderboard_bp)
 
-init_db()
+init_db(app)
 
 # The houses and logos used in the front page
 HOUSES = ["pforzheimer", "harvard", "lowell", "crillionlogo", "quincy", "yardlelogo",

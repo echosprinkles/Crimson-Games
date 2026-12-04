@@ -7,5 +7,5 @@ if [ -n "$PIDS" ]; then
     echo "Stopping old server on port $PORT (pid $PIDS)"
     kill $PIDS; sleep 1
 fi
-source venv/bin/activate
+source .venv/bin/activate
 exec flask run --port $PORT

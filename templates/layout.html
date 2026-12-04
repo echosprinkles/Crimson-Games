@@ -22,7 +22,7 @@
                 {% if g.user %}
                     <span class="who">Hi, {{ g.user.username }}</span>
                     <form action="/logout" method="post" class="inline">
-                        <button type="submit">Log Out</button>
+                        <button type="submit" class="login">Log Out</button>
                     </form>
                 {% else %}
                     <a href="/login?next={{ request.path|urlencode }}" class="login">Log In</a>
