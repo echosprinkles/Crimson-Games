@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 <!DOCTYPE html>
 <html>
     <head><title>Crimson Games</title></head>
@@ -9,3 +10,50 @@
         <a href="/crillion">Crillion</a>
     </body>
 </html> 
+=======
+{% extends "layout.html" %}
+
+{% block title%}Daily Harvard Games{% endblock %}
+
+{% block main %}
+<section class="hero">
+    <div class="tiles" aria-hidden="true">
+        {% for h in houses %}
+        <div class="tile t{{ loop.index }}" style="--i: {{ loop.index }}">
+            <img src="{{ url_for('static', filename='crests/' + h + '.png')}}" alt="">
+        </div>
+        {% endfor %}
+    </div>
+
+    <div class="intro">
+        <h1>Games</h1>
+        <p class="lead">
+            Since the launch of The Crimson in 1842, Harvard has always loved a good story and puzzle. Crimson
+            Games brings you the best of both worlds with our daily games. From Yardle to Crillion, we have something for everyone.
+        </p>
+    </div>
+</section>
+
+<section class="daily" id="games">
+    <div class="section-head">
+        <span class="eyebrow">New puzzles every day at midnight</span>
+        <h2>Our Daily Games</h2>
+    </div>
+
+    <div class="grid">
+        {% for game in games %}
+        <a class="game g{{ loop.index }}" href="{{ game.url }}">
+            <div class="icon">
+                <img src="{{ url_for('static', filename='crests/' ~ game.crest)}}" alt="">
+            </div>
+            <div class="info">
+                <h3>{{ game.name }}</h3>
+                <p>{{ game.desc }}</p>
+                <span class="play">Play</span>
+            </div>
+        </a>
+        {% endfor %}
+    </div>
+</section>
+{% endblock %}
+>>>>>>> a2d696334b95bdd49c9cb859f93c6378ea9d546f
