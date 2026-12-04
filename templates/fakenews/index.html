@@ -1,0 +1,25 @@
+{% extends "layout.html" %}
+
+{% block title %}Fake News Crimson{% endblock %}
+
+{% block head %}
+<link href="https://fonts.googleapis.com/css2?family=UnifrankturMaguntia&family=Playfair+Display:ital,wght@0,600;0,800;0,900;1,600&display=swap" rel="stylesheet">
+{% endblock %}
+
+{% block main %}
+<div class="fakenews" id="fakenews" data-rounds="{{ rounds }}">
+<article class="fn-sheet">
+    <header class="fn-masthead">
+        <div class="fn-dateline">
+            <span>Vol. {{ volume }}</span>
+            <span class="fn-dateline-mid">Cabridge, Massachusetts · {{ date_line }}</span>
+            <span>{{ rounds }} Rounds · Free</span>
+        </div>
+        <h1 class="fn-title"><span class="fn-title-fake">Fake News</span>Crimson</h1>
+        <p class="fn-motto">"All the News That's Fit to Fake" · One Headline Is Real · One Is Not</p>
+        
+    </header>
+
+
+</article>
+</div>
