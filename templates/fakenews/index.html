@@ -3,7 +3,8 @@
 {% block title %}Fake News Crimson{% endblock %}
 
 {% block head %}
-<link href="https://fonts.googleapis.com/css2?family=UnifrankturMaguntia&family=Playfair+Display:ital,wght@0,600;0,800;0,900;1,600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=UnifrakturMaguntia&family=Playfair+Display:ital,wght@0,600;0,800;0,900;1,600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="{{ url_for('static', filename='fakenews/fakenews.css')}}">
 {% endblock %}
 
 {% block main %}
@@ -37,7 +38,7 @@
             <ol class="fn-dots" id="fn-dots">
                 {% for i in range(rounds) %}<li class="fn-dot"><span>{{ loop.index }}</span></li>{% endfor %}
             </ol>
-            <p> class="fn-score" <strong id="fn-score">0</strong><span>/{{ rounds }}</span></p>
+            <p class="fn-score" ><strong id="fn-score">0</strong><span>/{{ rounds }}</span></p>
         </nav>
     </header>
 
@@ -97,14 +98,14 @@
 
         <div class="fn-choices">
             <button type="button" class="fn-choice" data-choice="0">
-                <span class="fn-choice-top"></span class="fn-letter">A</span><span class="fn-section" id="fn-s0"></span></span>
+                <span class="fn-choice-top"><span class="fn-letter">A</span><span class="fn-section" id="fn-s0"></span></span>
                 <span class="fn-headline" id="fn-h0"></span>
                 <span class="fn-pick-hint">This one's real</span>
                 <span class="fn-stamp" aria-hidden="true"></span>
             </button>
             <div class="fn-vs" aria-hidden="true"><span>or</span></div>
             <button type="button" class="fn-choice" data-choice="1">
-                <span class="fn-choice-top"></span class="fn-letter">B</span><span class="fn-section" id="fn-s0"></span></span>
+                <span class="fn-choice-top"><span class="fn-letter">B</span><span class="fn-section" id="fn-s1"></span></span>
                 <span class="fn-headline" id="fn-h1"></span>
                 <span class="fn-pick-hint">This one's real</span>
                 <span class="fn-stamp" aria-hidden="true"></span>
@@ -119,12 +120,12 @@
             <figure class="fn-article">
                 <div class="fn-photo"><img id="fn-image" alt="" referrerpolicy="no-referrer"></div>
                 <figcaption>
-                    <span class="fn-kicker">The Real Story · </span id="fn-real-section"></span></span>
+                    <span class="fn-kicker">The Real Story · <span id="fn-real-section"></span></span>
                     <strong class="fn-article-title" id="fn-real-title"></strong>
                     <span class="fn-article-desc" id="fn-desc"></span>
                     <span class="fn-data" id="fn-date"></span>
                     <span class="fn-actions">
-                        <a class="ftn-btn fn-btn-ghost" id="fn-read" target="_blank" rel="noopener">Read it on The Crimson <span aria-hidden="true"></span></a>
+                        <a class="fn-btn fn-btn-ghost" id="fn-read" target="_blank" rel="noopener">Read it on The Crimson <span aria-hidden="true"></span></a>
                         <button type="button" class="fn-btn" id="fn-next">Next round <span aria-hidden="true"></span></button>
                     </span>
                 </figcaption>
@@ -132,13 +133,13 @@
         </div>
     </section>
 
-    <section class="fn-section fn-results" id="fn-results" hidden>
+    <section class="fn-screen fn-results" id="fn-results" hidden>
         <div class="fn-final-head">
             <p class="fn-kicker">Final Edition · Extra! Extra!</p>
             <h2 class="fn-final-rank" id="fn-final-rank"></h2>
-            <p class="fn-final" id="fn-final-score"></p>
-            <p class="fn-final" id="fn-final-line"></p>
-            <button type="button" class="fn-btn fn-btn-big" id="fn-btn fn-btn-big" id="fn-again">Print Another Edition <span aria-hidden="true">↻</span></button>
+            <p class="fn-final"><span id="fn-final-score"></span><small>/{{ rounds }}</small></p>
+            <p class="fn-final-line" id="fn-final-line"></p>
+            <button type="button" class="fn-btn fn-btn-big" id="fn-again">Print Another Edition <span aria-hidden="true">↻</span></button>
         </div>
         <h3 class="fn-rule-head"><span>Today's Real Stories</span></h3>
         <ol class="fn-summary" id="fn-summary"></ol>

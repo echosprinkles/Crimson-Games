@@ -57,7 +57,7 @@ def pick_rounds(db, avoid_articles=(), avoid_fakes=(), rng=random):
         return None
 
     fresh_articles = [a for a in articles if a["id"] not in set(avoid_articles)]
-    chosen = rng.sample(fresh_articles if len(fresh_articles) <= ROUNDS else articles, ROUNDS)
+    chosen = rng.sample(fresh_articles if len(fresh_articles) >= ROUNDS else articles, ROUNDS)
 
     avoid_fakes, used, rounds = set(avoid_fakes), set(), []
     for article in chosen:

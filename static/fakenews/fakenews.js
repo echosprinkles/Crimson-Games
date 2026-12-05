@@ -5,7 +5,7 @@
     const ROUNDS = Number(root.dataset.rounds);
     const $ = (id) => document.getElementById(id);
     const screens = { start: $("fn-start"), play: $("fn-play"), results: $("fn-results")};
-    const choices = Array.from(root.querySelectorAll(". fn-choice"));
+    const choices = Array.from(root.querySelectorAll(".fn-choice"));
     const dots=Array.from(root.querySelectorAll(".fn-dot"));
     const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
@@ -34,21 +34,21 @@
 
     function showError(msg) {
         const el = $("fn-error");
-        el.textContext = msg || "";
+        el.textContent = msg || "";
         el.hidden = !msg;
     }
 
     async function api(path, body) {
         const opts = body === undefined ? {} : {
-            method: "POST", headers: { "Context-Type": "application/json"}, body: JSON.stringify(body),
+            method: "POST", headers: { "Content-Type": "application/json"}, body: JSON.stringify(body),
         };
         const resp = await fetch("/fakenews/" + path, opts);
-        const data = await resp.json().catch(( => ({})));
+        const data = await resp.json().catch(() => ({}));
         if (!resp.ok) throw new Error(data.error || "Something went wrong. Please try again.");
         return data;
         }
 
-        function updateProgress() {
+        function formatDate(iso) {
             if (!iso) return "";
             const [y, m, d] = iso.split("-").map(Number);
             return "Published " + new Date(y, m - 1, d).toLocaleDateString(undefined,
@@ -85,7 +85,7 @@
                 bit.style.animationDuration = 1.6 + Math.random() * 1.6 + "s";
                 bit.style.animationDelay = Math.random() * 0.4 + "s";
                 box.append(bit);
-                bit.addEventListener("animationed", () => bit.remove());
+                bit.addEventListener("animationend", () => bit.remove());
             }
         }
 
@@ -96,8 +96,8 @@
         }
 
         function showRound(i) {
-            cost [a,b] = game.headline[i];
-            $("fn-round").textContext = 'Round ${i + 1} of $(ROUNDS}';
+            const [a,b] = game.headlines[i];
+            $("fn-round").textContent = `Round ${i + 1} of ${ROUNDS}`;
             $("fn-h0").textContent = a;
             $("fn-h1").textContent = b;
             (game.sections ? game.sections[i] : ["News", "News"]).forEach((name,side) => {
@@ -119,17 +119,25 @@
                 if (side === result.choice) btn.classList.add("picked");
             });
 
-            const verdict = $("fn-cerdict");
+            const verdict = $("fn-verdict");
             verdict.className = "fn-verdict " + (result.correct ? "right" : "wrong");
             $("fn-verdict-tag").textContent = result.correct ? "Verified" : "Correction";
             $("fn-verdict-text").textContent = result.correct ? pick(CHEERS) : pick(JEERS);
+                if (result.correct) confetti(60); else shake();
+
+                const art = result.article;
+                const img = $("fn-image");
+                img.parentElement.hidden = !art.image;
+                if (art.image) {img.src = art.image; img.alt = "Photo from the article: " + art.title;}
+                $("fn-real-title").textContent = art.title;
+                $("fn-real-section").textContent = art.section || "News";
             $("fn-desc").textContent = art.description || "";
             $("fn-date").textContent = formatDate(art.published);
 
             $("fn-read").href = art.url;
 
             $("fn-next").innerHTML = result.round + 1 >= ROUNDS
-                ? 'See your edition <span aria-hidden="true>→</span>'
+                ? 'See your edition <span aria-hidden="true">→</span>'
                 : 'Next round <span aria-hidden="true">→</span>';
             $("fn-reveal").hidden = false;
             $("fn-next").focus({ preventScroll: true });
@@ -143,7 +151,7 @@
             choices.forEach((btn) => { btn.disabled = true; });
             try {
                 const data = await api("answer", { round: game.current, choice: side });
-                game.answered.push(data.reult);
+                game.answered.push(data.result);
                 game.current += 1;
                 game.score = data.score;
                 game.done = data.done;
@@ -159,11 +167,11 @@
 
         function showResults() {
             const [rank, line] = RANKS[game.score] || RANKS[0];
-            $("fn-final-score").textContext = game.score;
+            $("fn-final-score").textContent = game.score;
             $("fn-final-rank").textContent = rank;
             $("fn-final-line").textContent = line;
 
-            const line = $("fn-summary");
+            const list = $("fn-summary");
             list.replaceChildren();
             game.answered.forEach((r,i) => {
                 const li = document.createElement("li");
