@@ -5,7 +5,7 @@ from flask import current_app
 
 # The database lives in instance/ (already ignored by .gitignore)
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
-SCHEMA_FILES = ["schema_users.sql", "schema_crimnections.sql"]
+SCHEMA_FILES = ["schema_users.sql", "schema_crimnections.sql", "schema_yardle.sql", "schema_fakenews.sql"]
 
 def get_db():
     """Open a new connection. Callers wrap it in closing(...) so it gets closed."""
@@ -22,3 +22,10 @@ def init_db(app):
         for name in SCHEMA_FILES:
             with open(os.path.join(BASE_DIR, name), encoding="utf-8") as f:
                 db.executescript(f.read())
+        columns = {row[1] for row in db.execute("PRAGMA table_info(plays)")}
+        if "score" not in columns:
+            db.execute("ALTER TABLE plays ADD COLUMN score INTEGER")
+        if "date" not in columns:
+            db.execute("ALTER TABLE plays ADD COLUMN date TEXT")
+        db.execute("CREATE UNIQUE INDEX IF NOT EXISTS plays_one_per_day ON plays (user_id, game, date)")
+        db.commit()

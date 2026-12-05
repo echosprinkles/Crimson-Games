@@ -1,3 +1,8 @@
+/*
+ * Fake News Crimson: a newspaper front page. Everything is scoped under
+ * .fakenews so it can't clash with the shared layout or the other games.
+ * Original styling only: no Crimson logo or wordmark is reproduced.
+ */
 .fakenews {
   --fn-crimson: #a51c30;
   --fn-crimson-dark: #7a1424;

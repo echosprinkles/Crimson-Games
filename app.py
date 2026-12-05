@@ -1,4 +1,6 @@
 import os
+import crimson_scraper
+import fakenews
 
 from flask import Flask, render_template
 
@@ -13,23 +15,25 @@ app.config["DATABASE"] = os.path.join(app.instance_path, "crimson.db")
 
 app.register_blueprint(auth_bp)
 app.register_blueprint(leaderboard_bp)
+app.register_blueprint(fakenews.fakenews_bp)
+
+init_db(app)
+fakenews.load_fakes(app.config["DATABASE"])
+
+@app.before_request
+def start_crimson_watcher():
+    if not app.testing:
+        crimson_scraper.start_watcher(app.config["DATABASE"])
 
 from crillion import crillion_bp
 from yardle import yardle_bp
 from crimnections import crimnections_bp
-import crimson_scraper
-from fakenews import fakenews_bp, load_fakes
 
 app.register_blueprint(crillion_bp)
 app.register_blueprint(yardle_bp)
 app.register_blueprint(crimnections_bp)
-app.register_blueprint(fakenews_bp)
 
 init_db(app)
-
-# Fake News Crimson
-load_fakes(app.config["DATABASE"])
-crimson_scraper.start_watcher(app.config["DATABASE"])
 
 # The houses and logos used in the front page
 HOUSES = ["pforzheimer", "harvard", "lowell", "crillionlogo", "quincy", "yardlelogo",
