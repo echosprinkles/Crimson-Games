@@ -35,7 +35,7 @@
 
         <nav class="fn-progress" aria-label="Rounds">
             <ol class="fn-dots" id="fn-dots">
-                {% for i in range(rounds) %}<li class="fn-dot"><span>{{ loop.index }}</span></li>{ % endfor % }
+                {% for i in range(rounds) %}<li class="fn-dot"><span>{{ loop.index }}</span></li>{% endfor %}
             </ol>
             <p> class="fn-score" <strong id="fn-score">0</strong><span>/{{ rounds }}</span></p>
         </nav>
@@ -153,5 +153,5 @@
 <div class="fn-confetti" id="fn-confetti" aria-hidden="true"></div>
 </div>
 
-<script scr="{{url_for('static', filename='fakenews/fakenews.js')}}"></script>
-{{% endblock %}}
+<script src="{{url_for('static', filename='fakenews/fakenews.js')}}"></script>
+{% endblock %}

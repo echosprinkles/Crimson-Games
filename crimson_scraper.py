@@ -8,7 +8,7 @@ import time
 from contextlib import closing
 from html import unescape
 from html.parser import HTMLParser
-from urlib.parse import urljoin, urlsplit
+from urllib.parse import urljoin, urlsplit
 
 import requests
 
@@ -20,11 +20,11 @@ LISTENING_PAGES = ["/", "/section/news/", "/section/opinion/", "/section/sports/
 USER_AGENT = "CrimsonGamesBot/1.0 (student fan project; headline quiz linking back to articles)"
 TIMEOUT = 15
 PAUSE = 1.0
-POOL_MINUTES = float(os.environ.get("FAKENEWS_POLL_MINUTES", "10"))
+POLL_MINUTES = float(os.environ.get("FAKENEWS_POLL_MINUTES", "10"))
 BACKFILL_TARGET = 150
 MIN_ARTICLES = 40
 
-BASE_DIR = os.path.dirnames(os.path.abspath(__file__))
+BASE_DIR = os.path.dirname(os.path.abspath(__file__))
 DEFAULT_DATABASE = os.path.join(BASE_DIR, "crimson.db")
 
 ARTICLE_PATH = re.compile(r"^/article/(\d{4})/(\d{1,2})/(\d{1,2})/([^/?#]+)/?$")
@@ -35,7 +35,7 @@ SECTION_NAMES = {"fm": "Magazine", "fifteen minutes": "Magazine", "magazine": "M
                  "opinion": "Opinion", "arts": "Arts", "sports": "Sports", "metro": "Metro",
                  "blog": "Blog", "flyby": "Blog", "multimedia": "Multimedia"}
 
-class _PagePaser(HTMLParser):
+class _PageParser(HTMLParser):
     """Collects <meta property/name=... content=...> and every <a href>."""
 
     def __init__(self):
@@ -47,16 +47,16 @@ class _PagePaser(HTMLParser):
         if tag == "meta":
             key = a.get("property") or a.get("name")
             if key and a.get("content") and key not in self.meta:
-                self.meta[key] = a["context"]
-            elif tag == "a" and a.get("href"):
-                self.links.append(a["href"])
+                self.meta[key] = a["content"]
+        elif tag == "a" and a.get("href"):
+            self.links.append(a["href"])
 
 def _parse(html):
     parser = _PageParser()
     parser.feed(html)
     return parser
 
-def cannonical_article_url(href):
+def canonical_article_url(href):
     """'https://www.thecrimson.com/article/2026/12/1/slug/' for any link to an article, else None"""
 
     if not href:
@@ -64,7 +64,7 @@ def cannonical_article_url(href):
     parts = urlsplit(urljoin(SITE + "/", href.strip()))
     if parts.netloc not in ("www.thecrimson.com", "thecrimson.com"):
         return None
-    m = ARTICLE_PATH.math(parts.path)
+    m = ARTICLE_PATH.match(parts.path)
     if not m:
         return None
     y, mo, d, slug = m.groups()
@@ -90,7 +90,7 @@ def clean_title(text):
     text = TITLE_SUFFIX.sub("", text)
     return re.sub(r"\s+", " ", text).strip()
 
-def parse_Section(html):
+def parse_section(html):
     m = SECTION_JSON.search(html)
     if not m:
         return None
@@ -133,7 +133,7 @@ def _new_session():
     s.headers["User-Agent"] = USER_AGENT
     return s
 
-def know_urls(db):
+def known_urls(db):
     return {r[0] for r in db.execute("SELECT url FROM fakenews_articles")}
 
 def save_article(db, article):
@@ -155,6 +155,7 @@ def listening_urls(session):
     return found
 
 def update(database=DEFAULT_DATABASE, backfill=False, target=BACKFILL_TARGET, session=None):
+    session = session or _new_session()
     with closing(sqlite3.connect(database)) as db:
         known = known_urls(db)
         queue = [u for u in listening_urls(session) if u not in known]
@@ -182,7 +183,7 @@ def update(database=DEFAULT_DATABASE, backfill=False, target=BACKFILL_TARGET, se
     return added
 
 def fill_sections(database=DEFAULT_DATABASE, limit=25, session=None):
-    session = session or new_session()
+    session = session or _new_session()
     with closing(sqlite3.connect(database)) as db:
         rows = db.execute("SELECT id, url FROM fakenews_articles WHERE section is NULL "
                           "ORDER BY published DESC LIMIT ?", (limit,)).fetchall()
@@ -204,16 +205,16 @@ _watcher_started = False
 
 def watch(database=DEFAULT_DATABASE, minute=POLL_MINUTES, stop=None):
     session = _new_session()
-    lase_seen = None
+    last_seen = None
     while stop is None or not stop.is_set():
         try:
             with closing(sqlite3.connect(database)) as db:
-                count = db.execute("SELECT COUNT(*) FROM fakenews_articles").fetchone()
+                count = db.execute("SELECT COUNT(*) FROM fakenews_articles").fetchone()[0]
             if count < MIN_ARTICLES:
                 log.info("Only %d articles saved: backfilling", count)
-                update(database, backfill=True, session-session)
+                update(database, backfill=True, session=session)
             else:
-                current = set(listing_urls(session))
+                current = set(listening_urls(session))
                 if current and current != last_seen:
                     added = update(database, session=session)
                     if added:
@@ -227,7 +228,7 @@ def watch(database=DEFAULT_DATABASE, minute=POLL_MINUTES, stop=None):
         else:
             time.sleep(minute * 60)
 
-def start_watcher(database=DEFAULT_DATABASE, minute=POLL_MINUTES):
+def start_watcher(database=DEFAULT_DATABASE, minutes=POLL_MINUTES):
     global _watcher_started
     if minutes <= 0:
         return False
@@ -243,14 +244,14 @@ if __name__ == "__main__":
     ap = argparse.ArgumentParser(description="Collection headlines from thecrimson.com")
     ap.add_argument("--backfill", action="store_true", help="follow links between articles (first fill)")
     ap.add_argument("--target", type=int, default=BACKFILL_TARGET, help="stop backfilling at this many articles")
-    ap.add.argument("--watch", action="store_true", help="keep checking every FAKENEWS_POLL_MINUTES")
-    ap.add.argument("--sections", action="store_true", help="look up sections for saved articles missing one")
+    ap.add_argument("--watch", action="store_true", help="keep checking every FAKENEWS_POLL_MINUTES")
+    ap.add_argument("--sections", action="store_true", help="look up sections for saved articles missing one")
     ap.add_argument("--db", default=DEFAULT_DATABASE)
     args = ap.parse_args()
 
     migrate(args.db)
     if args.sections:
-        print("Filled in {fill_sections(args.db, limit=10_000)} section(s).")
+        print(f"Filled in {fill_sections(args.db, limit=10_000)} section(s).")
     elif args.watch:
         watch(args.db)
     else:

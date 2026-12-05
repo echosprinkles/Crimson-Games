@@ -7,19 +7,20 @@ import sqlite3
 from contextlib import closing
 
 from flask import Blueprint, current_app, jsonify, render_template, request, session
+from yardle import today
 
 import crimson_scraper
 
 GAME = "fakenews"
 ROUNDS = 5
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
-FAKES_FILE = os.path.join(BASE_DIR, "data", "fakeews_fakes.json")
+FAKES_FILE = os.path.join(BASE_DIR, "data", "fakenews_fakes.json")
 RECENT_GAMES = 3
 
 fakenews_bp = Blueprint("fakenews", __name__, url_prefix="/fakenews")
 
 def get_db():
-    db = sqlite3.connect(current_app.config.get("DATABASE", DEFAULT_DATABASE))
+    db = sqlite3.connect(current_app.config.get("DATABASE", crimson_scraper.DEFAULT_DATABASE))
     db.row_factory = sqlite3.Row
     return db
 
@@ -27,7 +28,7 @@ def _key(title):
     return re.sub(r"[^a-z0-9]+", " ", title.lower()).strip()
 
 def read_fakes(path=FAKES_FILE):
-    with open(path, encoding="utf-8") as if:
+    with open(path, encoding="utf-8") as f:
         data = json.load(f)
     return [(t.strip(), section) for section, titles in data["sections"].items() for t in titles if t.strip()]
 
@@ -44,11 +45,11 @@ def recent_ids(db, game_ids):
         return set(), set()
     marks = ",".join("?" * len(game_ids))
     rows = db.execute(f"SELECT article_id, fake_id FROM fakenews_rounds WHERE game_id IN ({marks})",
-                      game_ids).getchall()
+                      game_ids).fetchall()
     return {r["article_id"] for r in rows}, {r["fake_id"] for r in rows}
 
-def pick_rounds(db, avoid_articles=(), avoid_fakes=(),, rng=random):
-    articles = db.execute("SELECT id, title, section FROM fakenews_articles WHERE iamge_url IS NOT NULL")
+def pick_rounds(db, avoid_articles=(), avoid_fakes=(), rng=random):
+    articles = db.execute("SELECT id, title, section FROM fakenews_articles WHERE image_url IS NOT NULL").fetchall()
     real_titles = {_key(a["title"]) for a in articles}
     fakes = [f for f in db.execute("SELECT id, title, section FROM fakenews_fakes").fetchall()
         if _key(f["title"]) not in real_titles]
@@ -79,7 +80,7 @@ def section_label(section):
 def round_rows(db, game_id):
     return db.execute(
         "SELECT r.*, a.title AS real_title, a.section AS real_section, a.url, a.image_url, a.description, "
-        "a.published f.title AS fake_title, f.section AS fake_section FROM fakenews_rounds r"
+        "a.published, f.title AS fake_title, f.section AS fake_section FROM fakenews_rounds r "
         "JOIN fakenews_articles a ON a.id = r.article_id JOIN fakenews_fakes f ON f.id = r.fake_id "
         "WHERE r.game_id = ? ORDER BY r.round", (game_id,)).fetchall()
 
@@ -122,7 +123,7 @@ def record_play_if_first_today(db, rows):
     score = sum(1 for r in rows if r["correct"])
     try:
         with db:
-            db.execute("INSERT OR IGNORE INTO plays (user_id, game, data, result, num_guesses, score) "
+            db.execute("INSERT OR IGNORE INTO plays (user_id, game, date, result, num_guesses, score) "
                        "VALUES (?, ?, ?, ?, ?, ?)",
                        (user_id, GAME, today().isoformat(), "win" if score >= 3 else "loss", ROUNDS, score))
     except sqlite3.Error as e:
@@ -172,10 +173,10 @@ def new_game():
 @fakenews_bp.route("/answer", methods=["POST"])
 def answer():
     data = request.get_json(silent=True)
-    if not ininstance(data, dict):
+    if not isinstance(data, dict):
         data = {}
     rnd, choice = data.get("round"), data.get("choice")
-    if choice not in (0,1) or ininstance(choice, bool) or not ininstance(rnd, int) or ininstance(rnd, bool):
+    if choice not in (0,1) or isinstance(choice, bool) or not isinstance(rnd, int) or isinstance(rnd, bool):
         return jsonify({"error": "Send a round number and a hoice of 0 or 1"}), 400
 
     with closing(get_db()) as db:
@@ -188,10 +189,10 @@ def answer():
         with db:
             cur = db.execute("UPDATE fakenews_rounds SET choice = ?, correct = ? "
                              "WHERE game_id = ? AND round = ? AND choice is NULL",
-                             (choice, int(choice == curent["real_side"]), game_id, rnd))
+                             (choice, int(choice == current["real_side"]), game_id, rnd))
         if cur.rowcount == 0:
             return jsonify({"error": "That round was already answered"}), 409
-        rows = roundrows(db, game_id)
+        rows = round_rows(db, game_id)
         record_play_if_first_today(db,rows)
         st = public_state(rows)
         return jsonify({"result": reveal(rows[rnd]), "score": st["score"], "done": st["done"]})
