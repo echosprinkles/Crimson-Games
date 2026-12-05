@@ -5,7 +5,10 @@ from flask import current_app
 
 # The database lives in instance/ (already ignored by .gitignore)
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
-SCHEMA_FILES = ["schema_users.sql"]
+SCHEMA_FILES = ["schema_users.sql", "schema_yardle.sql", "schema_fakenews.sql"]
+
+if "score" not in {row[1] for row in db.execute("PRAGMA table_info(plays)")}:
+    db.execute("ALTER TABLE plays ADD COLUMN score INTEGER")
 
 def get_db():
     """Open a new connection. Callers wrap it in closing(...) so it gets closed."""

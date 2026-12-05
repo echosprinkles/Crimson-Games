@@ -12,6 +12,7 @@ SCORING = {
     "yardle": "CASE WHEN result = 'win' THEN 7 - num_guesses ELSE 0 END",
     "crimnections": "CASE WHEN result = 'win' THEN 1 ELSE 0 END",
     "fakenews": "CASE WHEN result = 'win' THEN 1 ELSE 0 END",
+    "fakenews": "COALESCE(score, 0)",
     "crillion": "CASE WHEN result = 'win' THEN 1 ELSE 0 END",
 }
 
