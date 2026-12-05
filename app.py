@@ -25,6 +25,12 @@ def start_crimson_watcher():
     if not app.testing:
         crimson_scraper.start_watcher(app.config["DATABASE"])
 
+from crillion import crillion_bp
+from yardle import yardle_bp
+
+app.register_blueprint(crillion_bp)
+app.register_blueprint(yardle_bp)
+
 init_db(app)
 
 # The houses and logos used in the front page

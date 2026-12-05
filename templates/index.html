@@ -2,6 +2,12 @@
 
 {% block title%}Daily Harvard Games{% endblock %}
 
+{% block head %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/home-background.css') }}">
+{% endblock %}
+
+{% block background %}{% include "partials/home_background.html" %}{% endblock %}
+
 {% block main %}
 <section class="hero">
     <div class="tiles" aria-hidden="true">

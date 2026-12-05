@@ -1,0 +1,110 @@
+html:has(.cg-home-scene) { background: #f7f1e4; }
+
+/* The scene itself: replaces the river's sky gradient with warm ivory. */
+.cg-scene.cg-home-scene {
+    background:
+        radial-gradient(ellipse 80% 60% at 50% 30%, #fbf7ee 0%, rgba(251, 247, 238, 0) 70%),
+        linear-gradient(180deg, #f8f3e7 0%, #f3ead8 100%);
+}
+
+/* Soft Harvard-brick texture: running-bond crimson bricks (varied shades) with cream mortar. */
+.cg-home-bricks {
+    position: absolute;
+    inset: 0;
+    opacity: 0.12;
+    /* Harvard crimson (#A51C30) bricks, each a slightly different shade so the wall
+       isn't flat, with light cream mortar */
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='128' height='32'%3E%3Cg stroke='%23fbf4e4' stroke-width='2'%3E%3Crect x='0' y='0' width='32' height='16' fill='%23a51c30'/%3E%3Crect x='32' y='0' width='32' height='16' fill='%239a1a2c'/%3E%3Crect x='64' y='0' width='32' height='16' fill='%23ad2234'/%3E%3Crect x='96' y='0' width='32' height='16' fill='%23a01e2e'/%3E%3Crect x='-16' y='16' width='32' height='16' fill='%23b02536'/%3E%3Crect x='16' y='16' width='32' height='16' fill='%23a51c30'/%3E%3Crect x='48' y='16' width='32' height='16' fill='%239c1b2d'/%3E%3Crect x='80' y='16' width='32' height='16' fill='%23a82032'/%3E%3Crect x='112' y='16' width='32' height='16' fill='%23b02536'/%3E%3C/g%3E%3C/svg%3E");
+    background-size: 128px 32px;
+}
+
+/* ---------- Floating logo tiles ---------- */
+/* Outer: rises from below the screen to above it, then loops. */
+.cg-ftile {
+    position: absolute;
+    top: 0;
+    opacity: var(--o, 0.2);
+    animation: cg-rise linear infinite;
+}
+@keyframes cg-rise {
+    from { transform: translateY(105vh); }
+    to   { transform: translateY(-20vh); }
+}
+/* Middle: a slow, gentle rock back and forth. */
+.cg-ftile-spin {
+    animation: cg-rock ease-in-out infinite alternate;
+}
+@keyframes cg-rock {
+    from { transform: rotate(-14deg); }
+    to   { transform: rotate(14deg); }
+}
+.cg-ftile-face { display: block; width: 100%; height: auto; }
+
+/* Some tiles flip like a Yardle tile now and then. The second color is swapped
+   in while the tile is edge-on (at 90deg), so the change can't be seen. */
+.cg-ftile-flip {
+    animation: cg-tile-flip 16s ease-in-out infinite;
+}
+@keyframes cg-tile-flip {
+    0%, 44%   { transform: rotateX(0deg); }
+    47%       { transform: rotateX(90deg); }
+    50%, 94%  { transform: rotateX(0deg); }
+    97%       { transform: rotateX(90deg); }
+    100%      { transform: rotateX(0deg); }
+}
+.cg-ftile-alt {
+    opacity: 0;
+    animation: cg-tile-swap 16s step-end infinite;
+}
+@keyframes cg-tile-swap {
+    0%   { opacity: 0; }
+    47%  { opacity: 1; }   /* swap at the first edge-on moment */
+    97%  { opacity: 0; }   /* and back at the second */
+}
+
+/* ---------- Leaves ---------- */
+/* Size, speed and delay are set per leaf in the partial; just keep them soft. */
+.cg-home-scene .cg-leaf svg { opacity: 0.6; }
+
+/* ---------- Ivy creeping in from the edges ---------- */
+/* Each vine is rotated around its root, the point where it meets the edge
+   (left edge: 0 75%, right edge: 100% 75%, where the mirrored root ends up). */
+.cg-vine {
+    position: absolute;
+    opacity: 0.42;
+    transform-origin: 0 75%;
+}
+.cg-vine-left   { left: -4px; }
+.cg-vine-right  { right: -4px; transform-origin: 100% 75%; }
+.cg-vine-bottom { transform-origin: 0 75%; }
+.cg-vine svg { display: block; width: 100%; height: auto; }
+.cg-vine-right svg { transform: scaleX(-1); }      /* mirrored, so it grows leftward */
+
+/* A slow sway around the same root. */
+.cg-vine-sway {
+    transform-origin: 0 75%;
+    animation: cg-ivy-sway 11s ease-in-out infinite alternate;
+}
+.cg-vine-right .cg-vine-sway { transform-origin: 100% 75%; }
+@keyframes cg-ivy-sway {
+    from { transform: rotate(-1.4deg); }
+    to   { transform: rotate(1.4deg); }
+}
+@media (max-width: 600px) {
+    .cg-vine { opacity: 0.34; }
+}
+
+/* ---------- Page sections over the background ---------- */
+/* The games section was solid white; a soft translucent ivory keeps the cards
+   crisp while the background stays visible (and very faint) around them. */
+.daily {
+    background: rgba(255, 253, 248, 0.72);
+    border-top-color: rgba(228, 225, 219, 0.7);
+}
+
+/* ---------- Reduced motion ---------- */
+/* background.css already stops every animation inside .cg-scene and hides the
+   leaves; the tiles just rest at fixed spots on the screen instead of off-screen. */
+@media (prefers-reduced-motion: reduce) {
+    .cg-ftile { transform: translateY(var(--rest, 50vh)); }
+}
