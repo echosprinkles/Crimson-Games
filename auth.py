@@ -70,7 +70,7 @@ def register():
                     with db:
                         cur = db.execute(
                             "INSERT INTO users (username, email, password_hash) VALUES (?, ?, ?)",
-                            (username, email, generate_password_hash(password))
+                            (username, email, generate_password_hash(password, method="pbkdf2:sha256"))
                         )
                 session.pop("user_id", None)  # Clear any existing session
                 session["user_id"] = cur.lastrowid

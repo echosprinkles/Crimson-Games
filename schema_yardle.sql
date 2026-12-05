@@ -1,4 +1,4 @@
-CREAT TABLE IF NOT EXISTS yardle_answers(
+CREATE TABLE IF NOT EXISTS yardle_answers(
     date TEXT PRIMARY KEY,
     word TEXT NOT NULL
 );

@@ -5,7 +5,7 @@ from flask import current_app
 
 # The database lives in instance/ (already ignored by .gitignore)
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
-SCHEMA_FILES = ["schema_users.sql"]
+SCHEMA_FILES = ["schema_users.sql", "schema_crimnections.sql"]
 
 def get_db():
     """Open a new connection. Callers wrap it in closing(...) so it gets closed."""
