@@ -214,7 +214,7 @@ def watch(database=DEFAULT_DATABASE, minutes=POLL_MINUTES, stop=None):
                 log.info("Only %d articles saved: backfilling", count)
                 update(database, backfill=True, session=session)
             else:
-                current = set(listening_urls(session))
+                current = set(listing_urls(session))
                 if current and current != last_seen:
                     added = update(database, session=session)
                     if added:
