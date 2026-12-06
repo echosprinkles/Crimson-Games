@@ -33,8 +33,6 @@ app.register_blueprint(crillion_bp)
 app.register_blueprint(yardle_bp)
 app.register_blueprint(crimnections_bp)
 
-init_db(app)
-
 # The houses and logos used in the front page
 HOUSES = ["pforzheimer", "harvard", "lowell", "crillionlogo", "quincy", "yardlelogo",
           "currier", "mather", "crimnectionslogo", "fakenewslogo"]

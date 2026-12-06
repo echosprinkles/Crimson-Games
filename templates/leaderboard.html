@@ -87,6 +87,8 @@
     }
     setInterval(refresh, 15000);
     document.addEventListener("visibilitychange", refresh);
+    // Coming back with the Back button can show a cached copy of the page; refresh it right away.
+    window.addEventListener("pageshow", (e) => { if (e.persisted) refresh(); });
   })();
 </script>
 {% endblock %}

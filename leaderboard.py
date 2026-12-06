@@ -10,20 +10,21 @@ TOP_N = 10  # Number of top users to display on the leaderboard
 
 SCORING = {
     "yardle": "CASE WHEN result = 'win' THEN 7 - num_guesses ELSE 0 END",
-    "crimnections": "CASE WHEN result = 'win' THEN 1 ELSE 0 END",
+    # These games save their own point total in plays.score when the game ends.
+    "crimnections": "COALESCE(score, 0)",
     "fakenews": "COALESCE(score, 0)",
-    "crillion": "CASE WHEN result = 'win' THEN 1 ELSE 0 END",
+    "crillion": "COALESCE(score, 0)",
 }
 
 BOARDS = [
-    {"key": "yardle", "name": "Yardle", "crest": "yardlelogo.png", "tint": "#e8f1e4", 
+    {"key": "yardle", "name": "Yardle", "crest": "yardlelogo.png", "tint": "#e8f1e4",
      "rule": "6 points for a 1-guess win, down to 1 for six-guesses"},
     {"key": "crimnections", "name": "Crimnections", "crest": "crimnectionslogo.png", "tint": "#ece8fb",
-    "rule": "1 point for a win, 0 for a loss"},
+     "rule": "1 point per group found, plus 1 per unused mistake on a win"},
     {"key": "fakenews", "name": "Fake News Crimson", "crest": "fakenewslogo.png", "tint": "#fbe9e6",
-     "rule": "1 point for a win, 0 for a loss"},
+     "rule": "1 point per real headline spotted (up to 5 a day)"},
     {"key": "crillion", "name": "Crillion", "crest": "crillionlogo.png", "tint": "#fbf2d9",
-     "rule": "1 point for a win, 0 for a loss"}
+     "rule": "Your daily Crillion points (up to 700 a day)"}
 ]
 
 def top_players(db, game, limit=TOP_N):
