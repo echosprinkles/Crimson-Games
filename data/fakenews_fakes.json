@@ -1,4 +1,5 @@
 {
+  "comment": "the following was generated with the help of claude and then modified", 
   "_note": "Made-up headlines for Fake News Crimson, grouped by the section they pretend to be from. None of these happened, and they name no real people. Each round pairs a real headline with a fake from the SAME section when one exists, so the section label never gives the answer away. Add more freely (any section name works); the app loads new ones at startup.",
   "sections": {
     "News": [

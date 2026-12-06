@@ -1,5 +1,6 @@
 {
- "about": "Crillion prompt pool. Each answer: name (shown on the results screen), aliases (other accepted spellings), seed_tier (rarity before there is live data: tourist, first_year, concentrator (Senior), thesis (Teaching Fellow), professor (Tenured Professor), crillion). needs_review: true = please check this list by hand. Validate with: python seed_crillion.py",
+  "comment": "the following was generated with the help of claude and then modified", 
+  "about": "Crillion prompt pool. Each answer: name (shown on the results screen), aliases (other accepted spellings), seed_tier (rarity before there is live data: tourist, first_year, concentrator (Senior), thesis (Teaching Fellow), professor (Tenured Professor), crillion). needs_review: true = please check this list by hand. Validate with: python seed_crillion.py",
  "prompts": [
   {
    "id": "e01",

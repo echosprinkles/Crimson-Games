@@ -1,3 +1,4 @@
+///the following was generated with the help of claude and then modified
 (function () {
     "use strict";
 

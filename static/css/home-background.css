@@ -1,3 +1,5 @@
+/*the following was generated with the help of claude and then modified/*
+/*homepage style*/
 html:has(.cg-home-scene) { background: #f7f1e4; }
 
 /* The scene itself: replaces the river's sky gradient with warm ivory. */
