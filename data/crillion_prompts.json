@@ -14798,6 +14798,5091 @@
      "seed_tier": "thesis"
     }
    ]
+  },
+  {
+   "id": "e27",
+   "text": "Name a fruit you might find in a dining hall",
+   "difficulty": "easy",
+   "needs_review": false,
+   "answers": [
+    {
+     "name": "Apple",
+     "aliases": [
+      "Apples"
+     ],
+     "seed_tier": "tourist"
+    },
+    {
+     "name": "Banana",
+     "aliases": [
+      "Bananas"
+     ],
+     "seed_tier": "tourist"
+    },
+    {
+     "name": "Orange",
+     "aliases": [
+      "Oranges"
+     ],
+     "seed_tier": "first_year"
+    },
+    {
+     "name": "Grapes",
+     "aliases": [
+      "Grape"
+     ],
+     "seed_tier": "first_year"
+    },
+    {
+     "name": "Strawberry",
+     "aliases": [
+      "Strawberries"
+     ],
+     "seed_tier": "first_year"
+    },
+    {
+     "name": "Pear",
+     "aliases": [
+      "Pears"
+     ],
+     "seed_tier": "concentrator"
+    },
+    {
+     "name": "Cantaloupe",
+     "aliases": [
+      "Melon"
+     ],
+     "seed_tier": "concentrator"
+    },
+    {
+     "name": "Honeydew",
+     "aliases": [],
+     "seed_tier": "concentrator"
+    },
+    {
+     "name": "Watermelon",
+     "aliases": [],
+     "seed_tier": "concentrator"
+    },
+    {
+     "name": "Pineapple",
+     "aliases": [],
+     "seed_tier": "concentrator"
+    },
+    {
+     "name": "Blueberry",
+     "aliases": [
+      "Blueberries"
+     ],
+     "seed_tier": "concentrator"
+    },
+    {
+     "name": "Kiwi",
+     "aliases": [
+      "Kiwis"
+     ],
+     "seed_tier": "thesis"
+    },
+    {
+     "name": "Clementine",
+     "aliases": [
+      "Clementines",
+      "Cutie"
+     ],
+     "seed_tier": "thesis"
+    },
+    {
+     "name": "Grapefruit",
+     "aliases": [],
+     "seed_tier": "thesis"
+    },
+    {
+     "name": "Raspberry",
+     "aliases": [
+      "Raspberries"
+     ],
+     "seed_tier": "thesis"
+    },
+    {
+     "name": "Mango",
+     "aliases": [
+      "Mangoes"
+     ],
+     "seed_tier": "thesis"
+    },
+    {
+     "name": "Peach",
+     "aliases": [
+      "Peaches"
+     ],
+     "seed_tier": "thesis"
+    },
+    {
+     "name": "Plum",
+     "aliases": [
+      "Plums"
+     ],
+     "seed_tier": "thesis"
+    },
+    {
+     "name": "Nectarine",
+     "aliases": [],
+     "seed_tier": "thesis"
+    },
+    {
+     "name": "Cherry",
+     "aliases": [
+      "Cherries"
+     ],
+     "seed_tier": "thesis"
+    },
+    {
+     "name": "Blackberry",
+     "aliases": [
+      "Blackberries"
+     ],
+     "seed_tier": "thesis"
+    },
+    {
+     "name": "Lemon",
+     "aliases": [],
+     "seed_tier": "thesis"
+    },
+    {
+     "name": "Lime",
+     "aliases": [],
+     "seed_tier": "thesis"
+    },
+    {
+     "name": "Papaya",
+     "aliases": [],
+     "seed_tier": "thesis"
+    },
+    {
+     "name": "Pomegranate",
+     "aliases": [],
+     "seed_tier": "thesis"
+    },
+    {
+     "name": "Apricot",
+     "aliases": [],
+     "seed_tier": "thesis"
+    },
+    {
+     "name": "Tangerine",
+     "aliases": [],
+     "seed_tier": "thesis"
+    },
+    {
+     "name": "Dragon fruit",
+     "aliases": [
+      "Dragonfruit",
+      "Pitaya"
+     ],
+     "seed_tier": "crillion"
+    },
+    {
+     "name": "Lychee",
+     "aliases": [
+      "Litchi"
+     ],
+     "seed_tier": "crillion"
+    },
+    {
+     "name": "Persimmon",
+     "aliases": [],
+     "seed_tier": "crillion"
+    },
+    {
+     "name": "Starfruit",
+     "aliases": [
+      "Carambola"
+     ],
+     "seed_tier": "crillion"
+    },
+    {
+     "name": "Fig",
+     "aliases": [
+      "Figs"
+     ],
+     "seed_tier": "crillion"
+    },
+    {
+     "name": "Guava",
+     "aliases": [],
+     "seed_tier": "crillion"
+    },
+    {
+     "name": "Passion fruit",
+     "aliases": [
+      "Passionfruit"
+     ],
+     "seed_tier": "crillion"
+    },
+    {
+     "name": "Date",
+     "aliases": [
+      "Dates"
+     ],
+     "seed_tier": "crillion"
+    },
+    {
+     "name": "Coconut",
+     "aliases": [],
+     "seed_tier": "crillion"
+    }
+   ]
+  },
+  {
+   "id": "e28",
+   "text": "Name a breakfast food",
+   "difficulty": "easy",
+   "needs_review": false,
+   "answers": [
+    {
+     "name": "Eggs",
+     "aliases": [
+      "Egg",
+      "Scrambled eggs",
+      "Fried eggs"
+     ],
+     "seed_tier": "tourist"
+    },
+    {
+     "name": "Pancakes",
+     "aliases": [
+      "Pancake"
+     ],
+     "seed_tier": "tourist"
+    },
+    {
+     "name": "Waffles",
+     "aliases": [
+      "Waffle"
+     ],
+     "seed_tier": "tourist"
+    },
+    {
+     "name": "Bacon",
+     "aliases": [],
+     "seed_tier": "first_year"
+    },
+    {
+     "name": "Cereal",
+     "aliases": [],
+     "seed_tier": "first_year"
+    },
+    {
+     "name": "Oatmeal",
+     "aliases": [
+      "Oats"
+     ],
+     "seed_tier": "first_year"
+    },
+    {
+     "name": "Toast",
+     "aliases": [],
+     "seed_tier": "first_year"
+    },
+    {
+     "name": "Bagel",
+     "aliases": [
+      "Bagels"
+     ],
+     "seed_tier": "first_year"
+    },
+    {
+     "name": "Yogurt",
+     "aliases": [
+      "Yoghurt",
+      "Parfait"
+     ],
+     "seed_tier": "concentrator"
+    },
+    {
+     "name": "French toast",
+     "aliases": [],
+     "seed_tier": "concentrator"
+    },
+    {
+     "name": "Sausage",
+     "aliases": [
+      "Sausages"
+     ],
+     "seed_tier": "concentrator"
+    },
+    {
+     "name": "Omelet",
+     "aliases": [
+      "Omelette"
+     ],
+     "seed_tier": "concentrator"
+    },
+    {
+     "name": "Hash browns",
+     "aliases": [
+      "Hashbrowns"
+     ],
+     "seed_tier": "concentrator"
+    },
+    {
+     "name": "Granola",
+     "aliases": [],
+     "seed_tier": "concentrator"
+    },
+    {
+     "name": "Muffin",
+     "aliases": [
+      "Muffins"
+     ],
+     "seed_tier": "concentrator"
+    },
+    {
+     "name": "Croissant",
+     "aliases": [],
+     "seed_tier": "thesis"
+    },
+    {
+     "name": "Breakfast burrito",
+     "aliases": [],
+     "seed_tier": "thesis"
+    },
+    {
+     "name": "Grits",
+     "aliases": [],
+     "seed_tier": "thesis"
+    },
+    {
+     "name": "Smoothie",
+     "aliases": [],
+     "seed_tier": "thesis"
+    },
+    {
+     "name": "Avocado toast",
+     "aliases": [],
+     "seed_tier": "thesis"
+    },
+    {
+     "name": "Scone",
+     "aliases": [
+      "Scones"
+     ],
+     "seed_tier": "thesis"
+    },
+    {
+     "name": "Donut",
+     "aliases": [
+      "Doughnut",
+      "Donuts"
+     ],
+     "seed_tier": "thesis"
+    },
+    {
+     "name": "Biscuits",
+     "aliases": [
+      "Biscuit"
+     ],
+     "seed_tier": "thesis"
+    },
+    {
+     "name": "Home fries",
+     "aliases": [],
+     "seed_tier": "thesis"
+    },
+    {
+     "name": "Eggs Benedict",
+     "aliases": [],
+     "seed_tier": "thesis"
+    },
+    {
+     "name": "Crepes",
+     "aliases": [
+      "Crepe"
+     ],
+     "seed_tier": "thesis"
+    },
+    {
+     "name": "Fruit salad",
+     "aliases": [
+      "Fruit"
+     ],
+     "seed_tier": "thesis"
+    },
+    {
+     "name": "Cinnamon roll",
+     "aliases": [
+      "Cinnamon rolls"
+     ],
+     "seed_tier": "thesis"
+    },
+    {
+     "name": "Porridge",
+     "aliases": [],
+     "seed_tier": "thesis"
+    },
+    {
+     "name": "Frittata",
+     "aliases": [],
+     "seed_tier": "crillion"
+    },
+    {
+     "name": "Shakshuka",
+     "aliases": [],
+     "seed_tier": "crillion"
+    },
+    {
+     "name": "Congee",
+     "aliases": [],
+     "seed_tier": "crillion"
+    },
+    {
+     "name": "Quiche",
+     "aliases": [],
+     "seed_tier": "crillion"
+    },
+    {
+     "name": "Danish",
+     "aliases": [],
+     "seed_tier": "crillion"
+    },
+    {
+     "name": "Breakfast sandwich",
+     "aliases": [
+      "Egg sandwich"
+     ],
+     "seed_tier": "thesis"
+    },
+    {
+     "name": "Cream cheese",
+     "aliases": [],
+     "seed_tier": "crillion"
+    },
+    {
+     "name": "Corned beef hash",
+     "aliases": [
+      "Hash"
+     ],
+     "seed_tier": "crillion"
+    }
+   ]
+  },
+  {
+   "id": "e29",
+   "text": "Name a subject you studied in high school",
+   "difficulty": "easy",
+   "needs_review": false,
+   "answers": [
+    {
+     "name": "Math",
+     "aliases": [
+      "Mathematics",
+      "Maths"
+     ],
+     "seed_tier": "tourist"
+    },
+    {
+     "name": "English",
+     "aliases": [],
+     "seed_tier": "tourist"
+    },
+    {
+     "name": "History",
+     "aliases": [],
+     "seed_tier": "tourist"
+    },
+    {
+     "name": "Biology",
+     "aliases": [
+      "Bio"
+     ],
+     "seed_tier": "first_year"
+    },
+    {
+     "name": "Chemistry",
+     "aliases": [
+      "Chem"
+     ],
+     "seed_tier": "first_year"
+    },
+    {
+     "name": "Physics",
+     "aliases": [],
+     "seed_tier": "first_year"
+    },
+    {
+     "name": "Spanish",
+     "aliases": [],
+     "seed_tier": "first_year"
+    },
+    {
+     "name": "French",
+     "aliases": [],
+     "seed_tier": "concentrator"
+    },
+    {
+     "name": "Art",
+     "aliases": [
+      "Studio art"
+     ],
+     "seed_tier": "concentrator"
+    },
+    {
+     "name": "Music",
+     "aliases": [
+      "Band",
+      "Choir",
+      "Orchestra"
+     ],
+     "seed_tier": "concentrator"
+    },
+    {
+     "name": "Physical education",
+     "aliases": [
+      "PE",
+      "Gym"
+     ],
+     "seed_tier": "concentrator"
+    },
+    {
+     "name": "Computer science",
+     "aliases": [
+      "CS",
+      "Coding",
+      "Programming"
+     ],
+     "seed_tier": "concentrator"
+    },
+    {
+     "name": "Calculus",
+     "aliases": [
+      "Calc"
+     ],
+     "seed_tier": "concentrator"
+    },
+    {
+     "name": "Algebra",
+     "aliases": [],
+     "seed_tier": "concentrator"
+    },
+    {
+     "name": "Geometry",
+     "aliases": [],
+     "seed_tier": "concentrator"
+    },
+    {
+     "name": "Latin",
+     "aliases": [],
+     "seed_tier": "thesis"
+    },
+    {
+     "name": "Economics",
+     "aliases": [
+      "Econ"
+     ],
+     "seed_tier": "thesis"
+    },
+    {
+     "name": "Government",
+     "aliases": [
+      "Civics"
+     ],
+     "seed_tier": "thesis"
+    },
+    {
+     "name": "Psychology",
+     "aliases": [
+      "Psych"
+     ],
+     "seed_tier": "thesis"
+    },
+    {
+     "name": "Health",
+     "aliases": [],
+     "seed_tier": "thesis"
+    },
+    {
+     "name": "Geography",
+     "aliases": [],
+     "seed_tier": "thesis"
+    },
+    {
+     "name": "Statistics",
+     "aliases": [
+      "Stats"
+     ],
+     "seed_tier": "thesis"
+    },
+    {
+     "name": "Chinese",
+     "aliases": [
+      "Mandarin"
+     ],
+     "seed_tier": "crillion"
+    },
+    {
+     "name": "German",
+     "aliases": [],
+     "seed_tier": "thesis"
+    },
+    {
+     "name": "Theater",
+     "aliases": [
+      "Drama",
+      "Theatre"
+     ],
+     "seed_tier": "thesis"
+    },
+    {
+     "name": "Environmental science",
+     "aliases": [
+      "APES"
+     ],
+     "seed_tier": "thesis"
+    },
+    {
+     "name": "Earth science",
+     "aliases": [],
+     "seed_tier": "thesis"
+    },
+    {
+     "name": "World history",
+     "aliases": [],
+     "seed_tier": "thesis"
+    },
+    {
+     "name": "Literature",
+     "aliases": [],
+     "seed_tier": "thesis"
+    },
+    {
+     "name": "Precalculus",
+     "aliases": [
+      "Precalc"
+     ],
+     "seed_tier": "thesis"
+    },
+    {
+     "name": "Trigonometry",
+     "aliases": [
+      "Trig"
+     ],
+     "seed_tier": "thesis"
+    },
+    {
+     "name": "Japanese",
+     "aliases": [],
+     "seed_tier": "crillion"
+    },
+    {
+     "name": "Italian",
+     "aliases": [],
+     "seed_tier": "crillion"
+    },
+    {
+     "name": "Philosophy",
+     "aliases": [],
+     "seed_tier": "crillion"
+    },
+    {
+     "name": "Journalism",
+     "aliases": [],
+     "seed_tier": "crillion"
+    },
+    {
+     "name": "Photography",
+     "aliases": [],
+     "seed_tier": "crillion"
+    },
+    {
+     "name": "Sociology",
+     "aliases": [],
+     "seed_tier": "crillion"
+    }
+   ]
+  },
+  {
+   "id": "e30",
+   "text": "Name something you'd bring to a Harvard–Yale tailgate",
+   "difficulty": "easy",
+   "needs_review": false,
+   "answers": [
+    {
+     "name": "Grill",
+     "aliases": [],
+     "seed_tier": "tourist"
+    },
+    {
+     "name": "Cooler",
+     "aliases": [],
+     "seed_tier": "tourist"
+    },
+    {
+     "name": "Chairs",
+     "aliases": [
+      "Chair",
+      "Lawn chairs"
+     ],
+     "seed_tier": "first_year"
+    },
+    {
+     "name": "Burgers",
+     "aliases": [
+      "Burger",
+      "Hamburgers"
+     ],
+     "seed_tier": "first_year"
+    },
+    {
+     "name": "Hot dogs",
+     "aliases": [
+      "Hot dog"
+     ],
+     "seed_tier": "first_year"
+    },
+    {
+     "name": "Beer",
+     "aliases": [],
+     "seed_tier": "first_year"
+    },
+    {
+     "name": "Chips",
+     "aliases": [],
+     "seed_tier": "concentrator"
+    },
+    {
+     "name": "Football",
+     "aliases": [],
+     "seed_tier": "concentrator"
+    },
+    {
+     "name": "Speaker",
+     "aliases": [
+      "Speakers"
+     ],
+     "seed_tier": "concentrator"
+    },
+    {
+     "name": "Tent",
+     "aliases": [],
+     "seed_tier": "concentrator"
+    },
+    {
+     "name": "Blanket",
+     "aliases": [
+      "Blankets"
+     ],
+     "seed_tier": "concentrator"
+    },
+    {
+     "name": "Soda",
+     "aliases": [],
+     "seed_tier": "concentrator"
+    },
+    {
+     "name": "Water",
+     "aliases": [],
+     "seed_tier": "concentrator"
+    },
+    {
+     "name": "Cornhole",
+     "aliases": [],
+     "seed_tier": "thesis"
+    },
+    {
+     "name": "Flag",
+     "aliases": [
+      "Harvard flag"
+     ],
+     "seed_tier": "thesis"
+    },
+    {
+     "name": "Hand warmers",
+     "aliases": [],
+     "seed_tier": "thesis"
+    },
+    {
+     "name": "Ice",
+     "aliases": [],
+     "seed_tier": "thesis"
+    },
+    {
+     "name": "Pizza",
+     "aliases": [],
+     "seed_tier": "thesis"
+    },
+    {
+     "name": "Wings",
+     "aliases": [
+      "Chicken wings"
+     ],
+     "seed_tier": "thesis"
+    },
+    {
+     "name": "Chili",
+     "aliases": [],
+     "seed_tier": "thesis"
+    },
+    {
+     "name": "Coffee",
+     "aliases": [],
+     "seed_tier": "thesis"
+    },
+    {
+     "name": "Hot chocolate",
+     "aliases": [
+      "Hot cocoa",
+      "Cocoa"
+     ],
+     "seed_tier": "thesis"
+    },
+    {
+     "name": "Scarf",
+     "aliases": [
+      "Crimson scarf"
+     ],
+     "seed_tier": "thesis"
+    },
+    {
+     "name": "Face paint",
+     "aliases": [],
+     "seed_tier": "thesis"
+    },
+    {
+     "name": "Table",
+     "aliases": [],
+     "seed_tier": "thesis"
+    },
+    {
+     "name": "Snacks",
+     "aliases": [],
+     "seed_tier": "thesis"
+    },
+    {
+     "name": "Jacket",
+     "aliases": [
+      "Coat"
+     ],
+     "seed_tier": "thesis"
+    },
+    {
+     "name": "Hat",
+     "aliases": [
+      "Beanie"
+     ],
+     "seed_tier": "thesis"
+    },
+    {
+     "name": "Banner",
+     "aliases": [
+      "Sign"
+     ],
+     "seed_tier": "crillion"
+    },
+    {
+     "name": "Foam finger",
+     "aliases": [],
+     "seed_tier": "crillion"
+    },
+    {
+     "name": "Sunscreen",
+     "aliases": [],
+     "seed_tier": "crillion"
+    },
+    {
+     "name": "Napkins",
+     "aliases": [],
+     "seed_tier": "crillion"
+    },
+    {
+     "name": "Camera",
+     "aliases": [],
+     "seed_tier": "crillion"
+    },
+    {
+     "name": "Cups",
+     "aliases": [
+      "Solo cups"
+     ],
+     "seed_tier": "crillion"
+    },
+    {
+     "name": "Ticket",
+     "aliases": [
+      "Tickets"
+     ],
+     "seed_tier": "thesis"
+    },
+    {
+     "name": "Mittens",
+     "aliases": [
+      "Gloves"
+     ],
+     "seed_tier": "thesis"
+    },
+    {
+     "name": "Cider",
+     "aliases": [
+      "Apple cider"
+     ],
+     "seed_tier": "crillion"
+    }
+   ]
+  },
+  {
+   "id": "e31",
+   "text": "Name something you'd find in a college library",
+   "difficulty": "easy",
+   "needs_review": false,
+   "answers": [
+    {
+     "name": "Books",
+     "aliases": [
+      "Book"
+     ],
+     "seed_tier": "tourist"
+    },
+    {
+     "name": "Computers",
+     "aliases": [
+      "Computer"
+     ],
+     "seed_tier": "first_year"
+    },
+    {
+     "name": "Desks",
+     "aliases": [
+      "Desk",
+      "Tables"
+     ],
+     "seed_tier": "first_year"
+    },
+    {
+     "name": "Shelves",
+     "aliases": [
+      "Bookshelves",
+      "Stacks"
+     ],
+     "seed_tier": "first_year"
+    },
+    {
+     "name": "Printer",
+     "aliases": [
+      "Printers"
+     ],
+     "seed_tier": "concentrator"
+    },
+    {
+     "name": "Librarian",
+     "aliases": [
+      "Librarians"
+     ],
+     "seed_tier": "concentrator"
+    },
+    {
+     "name": "Chairs",
+     "aliases": [
+      "Chair"
+     ],
+     "seed_tier": "concentrator"
+    },
+    {
+     "name": "Study rooms",
+     "aliases": [
+      "Study room"
+     ],
+     "seed_tier": "concentrator"
+    },
+    {
+     "name": "Students",
+     "aliases": [],
+     "seed_tier": "concentrator"
+    },
+    {
+     "name": "Textbooks",
+     "aliases": [],
+     "seed_tier": "concentrator"
+    },
+    {
+     "name": "Laptops",
+     "aliases": [],
+     "seed_tier": "concentrator"
+    },
+    {
+     "name": "Magazines",
+     "aliases": [],
+     "seed_tier": "thesis"
+    },
+    {
+     "name": "Newspapers",
+     "aliases": [],
+     "seed_tier": "thesis"
+    },
+    {
+     "name": "Maps",
+     "aliases": [],
+     "seed_tier": "thesis"
+    },
+    {
+     "name": "Lamps",
+     "aliases": [],
+     "seed_tier": "thesis"
+    },
+    {
+     "name": "Archives",
+     "aliases": [],
+     "seed_tier": "thesis"
+    },
+    {
+     "name": "Rare books",
+     "aliases": [],
+     "seed_tier": "thesis"
+    },
+    {
+     "name": "Scanner",
+     "aliases": [],
+     "seed_tier": "thesis"
+    },
+    {
+     "name": "Carrels",
+     "aliases": [
+      "Carrel"
+     ],
+     "seed_tier": "thesis"
+    },
+    {
+     "name": "Globe",
+     "aliases": [],
+     "seed_tier": "thesis"
+    },
+    {
+     "name": "Whiteboard",
+     "aliases": [],
+     "seed_tier": "thesis"
+    },
+    {
+     "name": "Encyclopedia",
+     "aliases": [],
+     "seed_tier": "thesis"
+    },
+    {
+     "name": "Dictionary",
+     "aliases": [],
+     "seed_tier": "thesis"
+    },
+    {
+     "name": "Journals",
+     "aliases": [],
+     "seed_tier": "thesis"
+    },
+    {
+     "name": "DVDs",
+     "aliases": [
+      "Movies"
+     ],
+     "seed_tier": "thesis"
+    },
+    {
+     "name": "Outlets",
+     "aliases": [],
+     "seed_tier": "thesis"
+    },
+    {
+     "name": "Wi-Fi",
+     "aliases": [
+      "Wifi",
+      "Internet"
+     ],
+     "seed_tier": "thesis"
+    },
+    {
+     "name": "Couches",
+     "aliases": [
+      "Couch"
+     ],
+     "seed_tier": "thesis"
+    },
+    {
+     "name": "Atlas",
+     "aliases": [],
+     "seed_tier": "thesis"
+    },
+    {
+     "name": "Manuscripts",
+     "aliases": [],
+     "seed_tier": "thesis"
+    },
+    {
+     "name": "Microfilm",
+     "aliases": [],
+     "seed_tier": "crillion"
+    },
+    {
+     "name": "Card catalog",
+     "aliases": [],
+     "seed_tier": "crillion"
+    },
+    {
+     "name": "Periodicals",
+     "aliases": [],
+     "seed_tier": "crillion"
+    },
+    {
+     "name": "Bookmarks",
+     "aliases": [],
+     "seed_tier": "crillion"
+    },
+    {
+     "name": "Silence",
+     "aliases": [
+      "Quiet"
+     ],
+     "seed_tier": "crillion"
+    },
+    {
+     "name": "Return slot",
+     "aliases": [
+      "Book drop"
+     ],
+     "seed_tier": "crillion"
+    }
+   ]
+  },
+  {
+   "id": "e32",
+   "text": "Name a famous Boston athlete",
+   "difficulty": "easy",
+   "needs_review": false,
+   "answers": [
+    {
+     "name": "Tom Brady",
+     "aliases": [
+      "Brady"
+     ],
+     "seed_tier": "tourist"
+    },
+    {
+     "name": "David Ortiz",
+     "aliases": [
+      "Big Papi",
+      "Ortiz"
+     ],
+     "seed_tier": "tourist"
+    },
+    {
+     "name": "Larry Bird",
+     "aliases": [
+      "Bird"
+     ],
+     "seed_tier": "first_year"
+    },
+    {
+     "name": "Bill Russell",
+     "aliases": [
+      "Russell"
+     ],
+     "seed_tier": "first_year"
+    },
+    {
+     "name": "Ted Williams",
+     "aliases": [],
+     "seed_tier": "first_year"
+    },
+    {
+     "name": "Bobby Orr",
+     "aliases": [
+      "Orr"
+     ],
+     "seed_tier": "first_year"
+    },
+    {
+     "name": "Patrice Bergeron",
+     "aliases": [
+      "Bergeron"
+     ],
+     "seed_tier": "concentrator"
+    },
+    {
+     "name": "Paul Pierce",
+     "aliases": [
+      "Pierce"
+     ],
+     "seed_tier": "concentrator"
+    },
+    {
+     "name": "Rob Gronkowski",
+     "aliases": [
+      "Gronk",
+      "Gronkowski"
+     ],
+     "seed_tier": "concentrator"
+    },
+    {
+     "name": "Jayson Tatum",
+     "aliases": [
+      "Tatum"
+     ],
+     "seed_tier": "concentrator"
+    },
+    {
+     "name": "Pedro Martinez",
+     "aliases": [
+      "Pedro"
+     ],
+     "seed_tier": "concentrator"
+    },
+    {
+     "name": "Kevin Garnett",
+     "aliases": [
+      "KG"
+     ],
+     "seed_tier": "concentrator"
+    },
+    {
+     "name": "Julian Edelman",
+     "aliases": [
+      "Edelman"
+     ],
+     "seed_tier": "concentrator"
+    },
+    {
+     "name": "Mookie Betts",
+     "aliases": [
+      "Mookie"
+     ],
+     "seed_tier": "concentrator"
+    },
+    {
+     "name": "Jaylen Brown",
+     "aliases": [],
+     "seed_tier": "concentrator"
+    },
+    {
+     "name": "Brad Marchand",
+     "aliases": [
+      "Marchand"
+     ],
+     "seed_tier": "concentrator"
+    },
+    {
+     "name": "Carl Yastrzemski",
+     "aliases": [
+      "Yaz",
+      "Yastrzemski"
+     ],
+     "seed_tier": "thesis"
+    },
+    {
+     "name": "Dustin Pedroia",
+     "aliases": [
+      "Pedroia"
+     ],
+     "seed_tier": "thesis"
+    },
+    {
+     "name": "Kevin McHale",
+     "aliases": [],
+     "seed_tier": "thesis"
+    },
+    {
+     "name": "Ray Bourque",
+     "aliases": [],
+     "seed_tier": "thesis"
+    },
+    {
+     "name": "Zdeno Chara",
+     "aliases": [
+      "Chara"
+     ],
+     "seed_tier": "thesis"
+    },
+    {
+     "name": "Tedy Bruschi",
+     "aliases": [],
+     "seed_tier": "thesis"
+    },
+    {
+     "name": "Bob Cousy",
+     "aliases": [
+      "Cousy"
+     ],
+     "seed_tier": "thesis"
+    },
+    {
+     "name": "John Havlicek",
+     "aliases": [
+      "Havlicek"
+     ],
+     "seed_tier": "thesis"
+    },
+    {
+     "name": "Cam Neely",
+     "aliases": [],
+     "seed_tier": "thesis"
+    },
+    {
+     "name": "Rajon Rondo",
+     "aliases": [
+      "Rondo"
+     ],
+     "seed_tier": "thesis"
+    },
+    {
+     "name": "Manny Ramirez",
+     "aliases": [
+      "Manny"
+     ],
+     "seed_tier": "thesis"
+    },
+    {
+     "name": "Curt Schilling",
+     "aliases": [],
+     "seed_tier": "thesis"
+    },
+    {
+     "name": "Wade Boggs",
+     "aliases": [],
+     "seed_tier": "thesis"
+    },
+    {
+     "name": "Carlton Fisk",
+     "aliases": [],
+     "seed_tier": "thesis"
+    },
+    {
+     "name": "Ty Law",
+     "aliases": [],
+     "seed_tier": "thesis"
+    },
+    {
+     "name": "Adam Vinatieri",
+     "aliases": [
+      "Vinatieri"
+     ],
+     "seed_tier": "thesis"
+    },
+    {
+     "name": "Tim Wakefield",
+     "aliases": [],
+     "seed_tier": "thesis"
+    },
+    {
+     "name": "Jim Rice",
+     "aliases": [],
+     "seed_tier": "thesis"
+    },
+    {
+     "name": "Phil Esposito",
+     "aliases": [],
+     "seed_tier": "thesis"
+    },
+    {
+     "name": "Tuukka Rask",
+     "aliases": [
+      "Rask"
+     ],
+     "seed_tier": "thesis"
+    },
+    {
+     "name": "Jason Varitek",
+     "aliases": [
+      "Varitek"
+     ],
+     "seed_tier": "thesis"
+    },
+    {
+     "name": "Rafael Devers",
+     "aliases": [
+      "Devers"
+     ],
+     "seed_tier": "thesis"
+    },
+    {
+     "name": "Kevin Youkilis",
+     "aliases": [
+      "Youk"
+     ],
+     "seed_tier": "thesis"
+    },
+    {
+     "name": "Dave Cowens",
+     "aliases": [],
+     "seed_tier": "crillion"
+    },
+    {
+     "name": "Johnny Pesky",
+     "aliases": [],
+     "seed_tier": "crillion"
+    }
+   ]
+  },
+  {
+   "id": "m30",
+   "text": "Name a Harvard final club",
+   "difficulty": "medium",
+   "needs_review": false,
+   "answers": [
+    {
+     "name": "Porcellian Club",
+     "aliases": [
+      "Porcellian",
+      "Porc",
+      "PC"
+     ],
+     "seed_tier": "tourist"
+    },
+    {
+     "name": "Fly Club",
+     "aliases": [
+      "Fly"
+     ],
+     "seed_tier": "tourist"
+    },
+    {
+     "name": "Spee Club",
+     "aliases": [
+      "Spee"
+     ],
+     "seed_tier": "first_year"
+    },
+    {
+     "name": "Owl Club",
+     "aliases": [
+      "Owl"
+     ],
+     "seed_tier": "first_year"
+    },
+    {
+     "name": "Fox Club",
+     "aliases": [
+      "Fox"
+     ],
+     "seed_tier": "first_year"
+    },
+    {
+     "name": "Delphic Club",
+     "aliases": [
+      "Delphic",
+      "Gas"
+     ],
+     "seed_tier": "first_year"
+    },
+    {
+     "name": "A.D. Club",
+     "aliases": [
+      "AD"
+     ],
+     "seed_tier": "concentrator"
+    },
+    {
+     "name": "Phoenix-S.K. Club",
+     "aliases": [
+      "Phoenix",
+      "Phoenix SK"
+     ],
+     "seed_tier": "concentrator"
+    },
+    {
+     "name": "Bee Club",
+     "aliases": [
+      "Bee"
+     ],
+     "seed_tier": "concentrator"
+    },
+    {
+     "name": "Sabliere Society",
+     "aliases": [
+      "Sabliere"
+     ],
+     "seed_tier": "thesis"
+    },
+    {
+     "name": "Seneca Club",
+     "aliases": [
+      "Seneca"
+     ],
+     "seed_tier": "thesis"
+    }
+   ]
+  },
+  {
+   "id": "m31",
+   "text": "Name a Harvard Yard building that is more than 200 years old",
+   "difficulty": "medium",
+   "needs_review": false,
+   "answers": [
+    {
+     "name": "Massachusetts Hall",
+     "aliases": [
+      "Mass Hall"
+     ],
+     "seed_tier": "tourist"
+    },
+    {
+     "name": "Harvard Hall",
+     "aliases": [],
+     "seed_tier": "first_year"
+    },
+    {
+     "name": "Hollis Hall",
+     "aliases": [
+      "Hollis"
+     ],
+     "seed_tier": "first_year"
+    },
+    {
+     "name": "University Hall",
+     "aliases": [],
+     "seed_tier": "first_year"
+    },
+    {
+     "name": "Wadsworth House",
+     "aliases": [
+      "Wadsworth"
+     ],
+     "seed_tier": "concentrator"
+    },
+    {
+     "name": "Holden Chapel",
+     "aliases": [
+      "Holden"
+     ],
+     "seed_tier": "concentrator"
+    },
+    {
+     "name": "Stoughton Hall",
+     "aliases": [
+      "Stoughton"
+     ],
+     "seed_tier": "concentrator"
+    },
+    {
+     "name": "Holworthy Hall",
+     "aliases": [
+      "Holworthy"
+     ],
+     "seed_tier": "thesis"
+    }
+   ]
+  },
+  {
+   "id": "m32",
+   "text": "Name a performance venue in or near Harvard Square",
+   "difficulty": "medium",
+   "needs_review": false,
+   "answers": [
+    {
+     "name": "Sanders Theatre",
+     "aliases": [
+      "Sanders",
+      "Sanders Theater"
+     ],
+     "seed_tier": "tourist"
+    },
+    {
+     "name": "Loeb Drama Center",
+     "aliases": [
+      "Loeb",
+      "ART",
+      "American Repertory Theater"
+     ],
+     "seed_tier": "tourist"
+    },
+    {
+     "name": "Club Passim",
+     "aliases": [
+      "Passim"
+     ],
+     "seed_tier": "first_year"
+    },
+    {
+     "name": "Brattle Theatre",
+     "aliases": [
+      "Brattle",
+      "Brattle Theater"
+     ],
+     "seed_tier": "first_year"
+    },
+    {
+     "name": "The Sinclair",
+     "aliases": [],
+     "seed_tier": "first_year"
+    },
+    {
+     "name": "Agassiz Theatre",
+     "aliases": [
+      "Agassiz"
+     ],
+     "seed_tier": "concentrator"
+    },
+    {
+     "name": "Farkas Hall",
+     "aliases": [
+      "Farkas",
+      "Hasty Pudding Theatre"
+     ],
+     "seed_tier": "concentrator"
+    },
+    {
+     "name": "Paine Hall",
+     "aliases": [
+      "Paine",
+      "John Knowles Paine Concert Hall"
+     ],
+     "seed_tier": "concentrator"
+    },
+    {
+     "name": "Oberon",
+     "aliases": [],
+     "seed_tier": "concentrator"
+    },
+    {
+     "name": "Lowell Lecture Hall",
+     "aliases": [],
+     "seed_tier": "thesis"
+    },
+    {
+     "name": "Memorial Church",
+     "aliases": [
+      "Mem Church"
+     ],
+     "seed_tier": "thesis"
+    },
+    {
+     "name": "Adams Pool Theatre",
+     "aliases": [
+      "Pool Theatre"
+     ],
+     "seed_tier": "thesis"
+    },
+    {
+     "name": "Regattabar",
+     "aliases": [],
+     "seed_tier": "thesis"
+    },
+    {
+     "name": "Harvard Stadium",
+     "aliases": [],
+     "seed_tier": "crillion"
+    },
+    {
+     "name": "Science Center Plaza",
+     "aliases": [
+      "Plaza"
+     ],
+     "seed_tier": "crillion"
+    },
+    {
+     "name": "Tercentenary Theatre",
+     "aliases": [
+      "Tercentenary Theater"
+     ],
+     "seed_tier": "thesis"
+    }
+   ]
+  },
+  {
+   "id": "m33",
+   "text": "Name a play by Shakespeare",
+   "difficulty": "medium",
+   "needs_review": false,
+   "answers": [
+    {
+     "name": "Hamlet",
+     "aliases": [],
+     "seed_tier": "tourist"
+    },
+    {
+     "name": "Romeo and Juliet",
+     "aliases": [],
+     "seed_tier": "tourist"
+    },
+    {
+     "name": "Macbeth",
+     "aliases": [],
+     "seed_tier": "tourist"
+    },
+    {
+     "name": "Othello",
+     "aliases": [],
+     "seed_tier": "first_year"
+    },
+    {
+     "name": "King Lear",
+     "aliases": [
+      "Lear"
+     ],
+     "seed_tier": "first_year"
+    },
+    {
+     "name": "A Midsummer Night's Dream",
+     "aliases": [
+      "Midsummer Night's Dream",
+      "Midsummer"
+     ],
+     "seed_tier": "first_year"
+    },
+    {
+     "name": "Julius Caesar",
+     "aliases": [],
+     "seed_tier": "first_year"
+    },
+    {
+     "name": "Twelfth Night",
+     "aliases": [],
+     "seed_tier": "concentrator"
+    },
+    {
+     "name": "The Tempest",
+     "aliases": [],
+     "seed_tier": "concentrator"
+    },
+    {
+     "name": "Much Ado About Nothing",
+     "aliases": [
+      "Much Ado"
+     ],
+     "seed_tier": "concentrator"
+    },
+    {
+     "name": "The Merchant of Venice",
+     "aliases": [],
+     "seed_tier": "concentrator"
+    },
+    {
+     "name": "As You Like It",
+     "aliases": [],
+     "seed_tier": "concentrator"
+    },
+    {
+     "name": "The Taming of the Shrew",
+     "aliases": [],
+     "seed_tier": "concentrator"
+    },
+    {
+     "name": "Richard III",
+     "aliases": [
+      "Richard the Third"
+     ],
+     "seed_tier": "thesis"
+    },
+    {
+     "name": "Henry V",
+     "aliases": [
+      "Henry the Fifth"
+     ],
+     "seed_tier": "thesis"
+    },
+    {
+     "name": "Antony and Cleopatra",
+     "aliases": [],
+     "seed_tier": "thesis"
+    },
+    {
+     "name": "Coriolanus",
+     "aliases": [],
+     "seed_tier": "thesis"
+    },
+    {
+     "name": "Titus Andronicus",
+     "aliases": [],
+     "seed_tier": "thesis"
+    },
+    {
+     "name": "Measure for Measure",
+     "aliases": [],
+     "seed_tier": "thesis"
+    },
+    {
+     "name": "The Winter's Tale",
+     "aliases": [],
+     "seed_tier": "thesis"
+    },
+    {
+     "name": "All's Well That Ends Well",
+     "aliases": [],
+     "seed_tier": "thesis"
+    },
+    {
+     "name": "Love's Labour's Lost",
+     "aliases": [
+      "Love's Labor's Lost"
+     ],
+     "seed_tier": "thesis"
+    },
+    {
+     "name": "The Comedy of Errors",
+     "aliases": [],
+     "seed_tier": "thesis"
+    },
+    {
+     "name": "The Two Gentlemen of Verona",
+     "aliases": [],
+     "seed_tier": "thesis"
+    },
+    {
+     "name": "The Merry Wives of Windsor",
+     "aliases": [],
+     "seed_tier": "thesis"
+    },
+    {
+     "name": "Richard II",
+     "aliases": [
+      "Richard the Second"
+     ],
+     "seed_tier": "thesis"
+    },
+    {
+     "name": "Henry IV",
+     "aliases": [
+      "Henry the Fourth"
+     ],
+     "seed_tier": "thesis"
+    },
+    {
+     "name": "Cymbeline",
+     "aliases": [],
+     "seed_tier": "crillion"
+    },
+    {
+     "name": "Pericles",
+     "aliases": [],
+     "seed_tier": "crillion"
+    },
+    {
+     "name": "Timon of Athens",
+     "aliases": [],
+     "seed_tier": "crillion"
+    },
+    {
+     "name": "Troilus and Cressida",
+     "aliases": [],
+     "seed_tier": "crillion"
+    },
+    {
+     "name": "Henry VI",
+     "aliases": [
+      "Henry the Sixth"
+     ],
+     "seed_tier": "crillion"
+    },
+    {
+     "name": "Henry VIII",
+     "aliases": [
+      "Henry the Eighth"
+     ],
+     "seed_tier": "crillion"
+    },
+    {
+     "name": "King John",
+     "aliases": [],
+     "seed_tier": "crillion"
+    },
+    {
+     "name": "The Two Noble Kinsmen",
+     "aliases": [],
+     "seed_tier": "crillion"
+    }
+   ]
+  },
+  {
+   "id": "m34",
+   "text": "Name a city or town in Massachusetts other than Boston and Cambridge",
+   "difficulty": "medium",
+   "needs_review": false,
+   "answers": [
+    {
+     "name": "Worcester",
+     "aliases": [],
+     "seed_tier": "tourist"
+    },
+    {
+     "name": "Springfield",
+     "aliases": [],
+     "seed_tier": "first_year"
+    },
+    {
+     "name": "Salem",
+     "aliases": [],
+     "seed_tier": "tourist"
+    },
+    {
+     "name": "Plymouth",
+     "aliases": [],
+     "seed_tier": "first_year"
+    },
+    {
+     "name": "Lowell",
+     "aliases": [],
+     "seed_tier": "first_year"
+    },
+    {
+     "name": "Quincy",
+     "aliases": [],
+     "seed_tier": "first_year"
+    },
+    {
+     "name": "Somerville",
+     "aliases": [],
+     "seed_tier": "tourist"
+    },
+    {
+     "name": "Brookline",
+     "aliases": [],
+     "seed_tier": "first_year"
+    },
+    {
+     "name": "Newton",
+     "aliases": [],
+     "seed_tier": "first_year"
+    },
+    {
+     "name": "Lexington",
+     "aliases": [],
+     "seed_tier": "concentrator"
+    },
+    {
+     "name": "Concord",
+     "aliases": [],
+     "seed_tier": "concentrator"
+    },
+    {
+     "name": "Provincetown",
+     "aliases": [
+      "Ptown"
+     ],
+     "seed_tier": "concentrator"
+    },
+    {
+     "name": "Nantucket",
+     "aliases": [],
+     "seed_tier": "concentrator"
+    },
+    {
+     "name": "Amherst",
+     "aliases": [],
+     "seed_tier": "concentrator"
+    },
+    {
+     "name": "Northampton",
+     "aliases": [
+      "NoHo"
+     ],
+     "seed_tier": "thesis"
+    },
+    {
+     "name": "Lynn",
+     "aliases": [],
+     "seed_tier": "thesis"
+    },
+    {
+     "name": "Medford",
+     "aliases": [],
+     "seed_tier": "concentrator"
+    },
+    {
+     "name": "Waltham",
+     "aliases": [],
+     "seed_tier": "concentrator"
+    },
+    {
+     "name": "Framingham",
+     "aliases": [],
+     "seed_tier": "thesis"
+    },
+    {
+     "name": "New Bedford",
+     "aliases": [],
+     "seed_tier": "thesis"
+    },
+    {
+     "name": "Fall River",
+     "aliases": [],
+     "seed_tier": "thesis"
+    },
+    {
+     "name": "Gloucester",
+     "aliases": [],
+     "seed_tier": "thesis"
+    },
+    {
+     "name": "Marblehead",
+     "aliases": [],
+     "seed_tier": "thesis"
+    },
+    {
+     "name": "Arlington",
+     "aliases": [],
+     "seed_tier": "thesis"
+    },
+    {
+     "name": "Watertown",
+     "aliases": [],
+     "seed_tier": "concentrator"
+    },
+    {
+     "name": "Belmont",
+     "aliases": [],
+     "seed_tier": "thesis"
+    },
+    {
+     "name": "Wellesley",
+     "aliases": [],
+     "seed_tier": "concentrator"
+    },
+    {
+     "name": "Needham",
+     "aliases": [],
+     "seed_tier": "thesis"
+    },
+    {
+     "name": "Natick",
+     "aliases": [],
+     "seed_tier": "thesis"
+    },
+    {
+     "name": "Lawrence",
+     "aliases": [],
+     "seed_tier": "thesis"
+    },
+    {
+     "name": "Haverhill",
+     "aliases": [],
+     "seed_tier": "thesis"
+    },
+    {
+     "name": "Pittsfield",
+     "aliases": [],
+     "seed_tier": "thesis"
+    },
+    {
+     "name": "Williamstown",
+     "aliases": [],
+     "seed_tier": "thesis"
+    },
+    {
+     "name": "Chatham",
+     "aliases": [],
+     "seed_tier": "thesis"
+    },
+    {
+     "name": "Falmouth",
+     "aliases": [],
+     "seed_tier": "thesis"
+    },
+    {
+     "name": "Rockport",
+     "aliases": [],
+     "seed_tier": "thesis"
+    },
+    {
+     "name": "Andover",
+     "aliases": [],
+     "seed_tier": "thesis"
+    },
+    {
+     "name": "Malden",
+     "aliases": [],
+     "seed_tier": "thesis"
+    },
+    {
+     "name": "Revere",
+     "aliases": [],
+     "seed_tier": "thesis"
+    },
+    {
+     "name": "Chelsea",
+     "aliases": [],
+     "seed_tier": "thesis"
+    },
+    {
+     "name": "Everett",
+     "aliases": [],
+     "seed_tier": "thesis"
+    },
+    {
+     "name": "Dedham",
+     "aliases": [],
+     "seed_tier": "thesis"
+    },
+    {
+     "name": "Weymouth",
+     "aliases": [],
+     "seed_tier": "thesis"
+    },
+    {
+     "name": "Braintree",
+     "aliases": [],
+     "seed_tier": "thesis"
+    },
+    {
+     "name": "Brockton",
+     "aliases": [],
+     "seed_tier": "thesis"
+    },
+    {
+     "name": "Taunton",
+     "aliases": [],
+     "seed_tier": "thesis"
+    },
+    {
+     "name": "Sudbury",
+     "aliases": [],
+     "seed_tier": "thesis"
+    },
+    {
+     "name": "Lincoln",
+     "aliases": [],
+     "seed_tier": "thesis"
+    },
+    {
+     "name": "Winchester",
+     "aliases": [],
+     "seed_tier": "thesis"
+    },
+    {
+     "name": "Woburn",
+     "aliases": [],
+     "seed_tier": "thesis"
+    },
+    {
+     "name": "Burlington",
+     "aliases": [],
+     "seed_tier": "thesis"
+    },
+    {
+     "name": "Beverly",
+     "aliases": [],
+     "seed_tier": "thesis"
+    },
+    {
+     "name": "Peabody",
+     "aliases": [],
+     "seed_tier": "thesis"
+    },
+    {
+     "name": "Danvers",
+     "aliases": [],
+     "seed_tier": "thesis"
+    },
+    {
+     "name": "Duxbury",
+     "aliases": [],
+     "seed_tier": "thesis"
+    },
+    {
+     "name": "Hingham",
+     "aliases": [],
+     "seed_tier": "thesis"
+    },
+    {
+     "name": "Orleans",
+     "aliases": [],
+     "seed_tier": "thesis"
+    },
+    {
+     "name": "Barnstable",
+     "aliases": [
+      "Hyannis"
+     ],
+     "seed_tier": "thesis"
+    },
+    {
+     "name": "Lenox",
+     "aliases": [],
+     "seed_tier": "crillion"
+    },
+    {
+     "name": "Stockbridge",
+     "aliases": [],
+     "seed_tier": "crillion"
+    },
+    {
+     "name": "Edgartown",
+     "aliases": [],
+     "seed_tier": "crillion"
+    },
+    {
+     "name": "Oak Bluffs",
+     "aliases": [],
+     "seed_tier": "crillion"
+    },
+    {
+     "name": "Wayland",
+     "aliases": [],
+     "seed_tier": "crillion"
+    },
+    {
+     "name": "Cohasset",
+     "aliases": [],
+     "seed_tier": "crillion"
+    },
+    {
+     "name": "Truro",
+     "aliases": [],
+     "seed_tier": "crillion"
+    },
+    {
+     "name": "Wellfleet",
+     "aliases": [],
+     "seed_tier": "crillion"
+    }
+   ]
+  },
+  {
+   "id": "m35",
+   "text": "Name a letter of the Greek alphabet",
+   "difficulty": "medium",
+   "needs_review": false,
+   "answers": [
+    {
+     "name": "Alpha",
+     "aliases": [],
+     "seed_tier": "tourist"
+    },
+    {
+     "name": "Beta",
+     "aliases": [],
+     "seed_tier": "tourist"
+    },
+    {
+     "name": "Gamma",
+     "aliases": [],
+     "seed_tier": "first_year"
+    },
+    {
+     "name": "Delta",
+     "aliases": [],
+     "seed_tier": "first_year"
+    },
+    {
+     "name": "Pi",
+     "aliases": [],
+     "seed_tier": "first_year"
+    },
+    {
+     "name": "Omega",
+     "aliases": [],
+     "seed_tier": "first_year"
+    },
+    {
+     "name": "Sigma",
+     "aliases": [],
+     "seed_tier": "concentrator"
+    },
+    {
+     "name": "Theta",
+     "aliases": [],
+     "seed_tier": "concentrator"
+    },
+    {
+     "name": "Lambda",
+     "aliases": [],
+     "seed_tier": "concentrator"
+    },
+    {
+     "name": "Epsilon",
+     "aliases": [],
+     "seed_tier": "concentrator"
+    },
+    {
+     "name": "Mu",
+     "aliases": [],
+     "seed_tier": "concentrator"
+    },
+    {
+     "name": "Phi",
+     "aliases": [],
+     "seed_tier": "concentrator"
+    },
+    {
+     "name": "Psi",
+     "aliases": [],
+     "seed_tier": "thesis"
+    },
+    {
+     "name": "Chi",
+     "aliases": [],
+     "seed_tier": "thesis"
+    },
+    {
+     "name": "Zeta",
+     "aliases": [],
+     "seed_tier": "thesis"
+    },
+    {
+     "name": "Eta",
+     "aliases": [],
+     "seed_tier": "thesis"
+    },
+    {
+     "name": "Iota",
+     "aliases": [],
+     "seed_tier": "thesis"
+    },
+    {
+     "name": "Kappa",
+     "aliases": [],
+     "seed_tier": "thesis"
+    },
+    {
+     "name": "Nu",
+     "aliases": [],
+     "seed_tier": "thesis"
+    },
+    {
+     "name": "Xi",
+     "aliases": [],
+     "seed_tier": "thesis"
+    },
+    {
+     "name": "Omicron",
+     "aliases": [],
+     "seed_tier": "thesis"
+    },
+    {
+     "name": "Rho",
+     "aliases": [],
+     "seed_tier": "thesis"
+    },
+    {
+     "name": "Tau",
+     "aliases": [],
+     "seed_tier": "thesis"
+    },
+    {
+     "name": "Upsilon",
+     "aliases": [],
+     "seed_tier": "crillion"
+    }
+   ]
+  },
+  {
+   "id": "m36",
+   "text": "Name a constellation",
+   "difficulty": "medium",
+   "needs_review": false,
+   "answers": [
+    {
+     "name": "Orion",
+     "aliases": [],
+     "seed_tier": "tourist"
+    },
+    {
+     "name": "Ursa Major",
+     "aliases": [
+      "Big Dipper",
+      "Great Bear"
+     ],
+     "seed_tier": "tourist"
+    },
+    {
+     "name": "Ursa Minor",
+     "aliases": [
+      "Little Dipper",
+      "Little Bear"
+     ],
+     "seed_tier": "first_year"
+    },
+    {
+     "name": "Cassiopeia",
+     "aliases": [],
+     "seed_tier": "first_year"
+    },
+    {
+     "name": "Scorpius",
+     "aliases": [
+      "Scorpio",
+      "Scorpion"
+     ],
+     "seed_tier": "first_year"
+    },
+    {
+     "name": "Leo",
+     "aliases": [],
+     "seed_tier": "concentrator"
+    },
+    {
+     "name": "Gemini",
+     "aliases": [],
+     "seed_tier": "concentrator"
+    },
+    {
+     "name": "Taurus",
+     "aliases": [],
+     "seed_tier": "concentrator"
+    },
+    {
+     "name": "Aries",
+     "aliases": [],
+     "seed_tier": "concentrator"
+    },
+    {
+     "name": "Cancer",
+     "aliases": [],
+     "seed_tier": "concentrator"
+    },
+    {
+     "name": "Virgo",
+     "aliases": [],
+     "seed_tier": "concentrator"
+    },
+    {
+     "name": "Libra",
+     "aliases": [],
+     "seed_tier": "concentrator"
+    },
+    {
+     "name": "Sagittarius",
+     "aliases": [],
+     "seed_tier": "concentrator"
+    },
+    {
+     "name": "Capricornus",
+     "aliases": [
+      "Capricorn"
+     ],
+     "seed_tier": "concentrator"
+    },
+    {
+     "name": "Aquarius",
+     "aliases": [],
+     "seed_tier": "concentrator"
+    },
+    {
+     "name": "Pisces",
+     "aliases": [],
+     "seed_tier": "concentrator"
+    },
+    {
+     "name": "Draco",
+     "aliases": [],
+     "seed_tier": "thesis"
+    },
+    {
+     "name": "Cygnus",
+     "aliases": [
+      "Swan",
+      "Northern Cross"
+     ],
+     "seed_tier": "thesis"
+    },
+    {
+     "name": "Lyra",
+     "aliases": [],
+     "seed_tier": "thesis"
+    },
+    {
+     "name": "Andromeda",
+     "aliases": [],
+     "seed_tier": "thesis"
+    },
+    {
+     "name": "Perseus",
+     "aliases": [],
+     "seed_tier": "thesis"
+    },
+    {
+     "name": "Pegasus",
+     "aliases": [],
+     "seed_tier": "thesis"
+    },
+    {
+     "name": "Hercules",
+     "aliases": [],
+     "seed_tier": "thesis"
+    },
+    {
+     "name": "Aquila",
+     "aliases": [],
+     "seed_tier": "thesis"
+    },
+    {
+     "name": "Canis Major",
+     "aliases": [],
+     "seed_tier": "thesis"
+    },
+    {
+     "name": "Canis Minor",
+     "aliases": [],
+     "seed_tier": "crillion"
+    },
+    {
+     "name": "Centaurus",
+     "aliases": [],
+     "seed_tier": "thesis"
+    },
+    {
+     "name": "Crux",
+     "aliases": [
+      "Southern Cross"
+     ],
+     "seed_tier": "thesis"
+    },
+    {
+     "name": "Auriga",
+     "aliases": [],
+     "seed_tier": "crillion"
+    },
+    {
+     "name": "Bootes",
+     "aliases": [],
+     "seed_tier": "crillion"
+    },
+    {
+     "name": "Cepheus",
+     "aliases": [],
+     "seed_tier": "crillion"
+    },
+    {
+     "name": "Corona Borealis",
+     "aliases": [],
+     "seed_tier": "crillion"
+    },
+    {
+     "name": "Delphinus",
+     "aliases": [],
+     "seed_tier": "crillion"
+    },
+    {
+     "name": "Hydra",
+     "aliases": [],
+     "seed_tier": "thesis"
+    },
+    {
+     "name": "Lepus",
+     "aliases": [],
+     "seed_tier": "crillion"
+    },
+    {
+     "name": "Ophiuchus",
+     "aliases": [],
+     "seed_tier": "crillion"
+    },
+    {
+     "name": "Phoenix",
+     "aliases": [],
+     "seed_tier": "crillion"
+    },
+    {
+     "name": "Eridanus",
+     "aliases": [],
+     "seed_tier": "crillion"
+    },
+    {
+     "name": "Carina",
+     "aliases": [],
+     "seed_tier": "crillion"
+    },
+    {
+     "name": "Monoceros",
+     "aliases": [],
+     "seed_tier": "crillion"
+    }
+   ]
+  },
+  {
+   "id": "m37",
+   "text": "Name a stop on the MBTA Green Line",
+   "difficulty": "medium",
+   "needs_review": false,
+   "answers": [
+    {
+     "name": "Park Street",
+     "aliases": [
+      "Park St"
+     ],
+     "seed_tier": "tourist"
+    },
+    {
+     "name": "Government Center",
+     "aliases": [
+      "Gov Center"
+     ],
+     "seed_tier": "tourist"
+    },
+    {
+     "name": "Boylston",
+     "aliases": [],
+     "seed_tier": "first_year"
+    },
+    {
+     "name": "Arlington",
+     "aliases": [],
+     "seed_tier": "first_year"
+    },
+    {
+     "name": "Copley",
+     "aliases": [],
+     "seed_tier": "first_year"
+    },
+    {
+     "name": "Kenmore",
+     "aliases": [],
+     "seed_tier": "first_year"
+    },
+    {
+     "name": "Hynes Convention Center",
+     "aliases": [
+      "Hynes"
+     ],
+     "seed_tier": "concentrator"
+    },
+    {
+     "name": "Fenway",
+     "aliases": [],
+     "seed_tier": "concentrator"
+    },
+    {
+     "name": "Boston College",
+     "aliases": [
+      "BC"
+     ],
+     "seed_tier": "concentrator"
+    },
+    {
+     "name": "Lechmere",
+     "aliases": [],
+     "seed_tier": "concentrator"
+    },
+    {
+     "name": "Haymarket",
+     "aliases": [],
+     "seed_tier": "concentrator"
+    },
+    {
+     "name": "North Station",
+     "aliases": [],
+     "seed_tier": "concentrator"
+    },
+    {
+     "name": "Science Park",
+     "aliases": [
+      "Science Park/West End"
+     ],
+     "seed_tier": "thesis"
+    },
+    {
+     "name": "Prudential",
+     "aliases": [],
+     "seed_tier": "thesis"
+    },
+    {
+     "name": "Symphony",
+     "aliases": [],
+     "seed_tier": "thesis"
+    },
+    {
+     "name": "Northeastern",
+     "aliases": [
+      "Northeastern University"
+     ],
+     "seed_tier": "thesis"
+    },
+    {
+     "name": "Museum of Fine Arts",
+     "aliases": [
+      "MFA"
+     ],
+     "seed_tier": "thesis"
+    },
+    {
+     "name": "Longwood Medical Area",
+     "aliases": [],
+     "seed_tier": "thesis"
+    },
+    {
+     "name": "Brigham Circle",
+     "aliases": [],
+     "seed_tier": "thesis"
+    },
+    {
+     "name": "Heath Street",
+     "aliases": [],
+     "seed_tier": "thesis"
+    },
+    {
+     "name": "Cleveland Circle",
+     "aliases": [],
+     "seed_tier": "thesis"
+    },
+    {
+     "name": "Riverside",
+     "aliases": [],
+     "seed_tier": "thesis"
+    },
+    {
+     "name": "Coolidge Corner",
+     "aliases": [],
+     "seed_tier": "thesis"
+    },
+    {
+     "name": "Union Square",
+     "aliases": [],
+     "seed_tier": "concentrator"
+    },
+    {
+     "name": "Medford/Tufts",
+     "aliases": [
+      "Tufts"
+     ],
+     "seed_tier": "concentrator"
+    },
+    {
+     "name": "Ball Square",
+     "aliases": [],
+     "seed_tier": "thesis"
+    },
+    {
+     "name": "Magoun Square",
+     "aliases": [],
+     "seed_tier": "thesis"
+    },
+    {
+     "name": "Gilman Square",
+     "aliases": [],
+     "seed_tier": "thesis"
+    },
+    {
+     "name": "East Somerville",
+     "aliases": [],
+     "seed_tier": "thesis"
+    },
+    {
+     "name": "Newton Centre",
+     "aliases": [],
+     "seed_tier": "thesis"
+    },
+    {
+     "name": "Chestnut Hill",
+     "aliases": [],
+     "seed_tier": "thesis"
+    },
+    {
+     "name": "Brookline Village",
+     "aliases": [],
+     "seed_tier": "thesis"
+    },
+    {
+     "name": "Reservoir",
+     "aliases": [],
+     "seed_tier": "thesis"
+    },
+    {
+     "name": "Boston University Central",
+     "aliases": [
+      "BU Central"
+     ],
+     "seed_tier": "thesis"
+    },
+    {
+     "name": "Boston University East",
+     "aliases": [
+      "BU East"
+     ],
+     "seed_tier": "crillion"
+    },
+    {
+     "name": "Harvard Avenue",
+     "aliases": [],
+     "seed_tier": "thesis"
+    },
+    {
+     "name": "Packard's Corner",
+     "aliases": [],
+     "seed_tier": "crillion"
+    },
+    {
+     "name": "Babcock Street",
+     "aliases": [],
+     "seed_tier": "crillion"
+    },
+    {
+     "name": "Washington Square",
+     "aliases": [],
+     "seed_tier": "thesis"
+    },
+    {
+     "name": "Mission Park",
+     "aliases": [],
+     "seed_tier": "thesis"
+    },
+    {
+     "name": "Fenwood Road",
+     "aliases": [],
+     "seed_tier": "crillion"
+    },
+    {
+     "name": "Longwood",
+     "aliases": [],
+     "seed_tier": "thesis"
+    },
+    {
+     "name": "Woodland",
+     "aliases": [],
+     "seed_tier": "crillion"
+    },
+    {
+     "name": "Waban",
+     "aliases": [],
+     "seed_tier": "crillion"
+    },
+    {
+     "name": "Eliot",
+     "aliases": [],
+     "seed_tier": "crillion"
+    },
+    {
+     "name": "Beaconsfield",
+     "aliases": [],
+     "seed_tier": "crillion"
+    },
+    {
+     "name": "Chiswick Road",
+     "aliases": [],
+     "seed_tier": "crillion"
+    },
+    {
+     "name": "Sutherland Road",
+     "aliases": [],
+     "seed_tier": "crillion"
+    }
+   ]
+  },
+  {
+   "id": "m38",
+   "text": "Name a programming language NOT taught in CS50",
+   "difficulty": "medium",
+   "needs_review": false,
+   "answers": [
+    {
+     "name": "Java",
+     "aliases": [],
+     "seed_tier": "tourist"
+    },
+    {
+     "name": "C++",
+     "aliases": [
+      "CPP"
+     ],
+     "seed_tier": "tourist"
+    },
+    {
+     "name": "Rust",
+     "aliases": [],
+     "seed_tier": "first_year"
+    },
+    {
+     "name": "Go",
+     "aliases": [
+      "Golang"
+     ],
+     "seed_tier": "first_year"
+    },
+    {
+     "name": "Ruby",
+     "aliases": [],
+     "seed_tier": "first_year"
+    },
+    {
+     "name": "Swift",
+     "aliases": [],
+     "seed_tier": "first_year"
+    },
+    {
+     "name": "C#",
+     "aliases": [
+      "CSharp"
+     ],
+     "seed_tier": "concentrator"
+    },
+    {
+     "name": "TypeScript",
+     "aliases": [],
+     "seed_tier": "concentrator"
+    },
+    {
+     "name": "Kotlin",
+     "aliases": [],
+     "seed_tier": "concentrator"
+    },
+    {
+     "name": "PHP",
+     "aliases": [],
+     "seed_tier": "concentrator"
+    },
+    {
+     "name": "R",
+     "aliases": [],
+     "seed_tier": "concentrator"
+    },
+    {
+     "name": "MATLAB",
+     "aliases": [],
+     "seed_tier": "concentrator"
+    },
+    {
+     "name": "Perl",
+     "aliases": [],
+     "seed_tier": "thesis"
+    },
+    {
+     "name": "Haskell",
+     "aliases": [],
+     "seed_tier": "thesis"
+    },
+    {
+     "name": "Lisp",
+     "aliases": [
+      "Common Lisp"
+     ],
+     "seed_tier": "thesis"
+    },
+    {
+     "name": "Scheme",
+     "aliases": [],
+     "seed_tier": "thesis"
+    },
+    {
+     "name": "Julia",
+     "aliases": [],
+     "seed_tier": "thesis"
+    },
+    {
+     "name": "Fortran",
+     "aliases": [],
+     "seed_tier": "thesis"
+    },
+    {
+     "name": "COBOL",
+     "aliases": [],
+     "seed_tier": "thesis"
+    },
+    {
+     "name": "Assembly",
+     "aliases": [
+      "ASM"
+     ],
+     "seed_tier": "thesis"
+    },
+    {
+     "name": "OCaml",
+     "aliases": [],
+     "seed_tier": "thesis"
+    },
+    {
+     "name": "Scala",
+     "aliases": [],
+     "seed_tier": "thesis"
+    },
+    {
+     "name": "Lua",
+     "aliases": [],
+     "seed_tier": "thesis"
+    },
+    {
+     "name": "Dart",
+     "aliases": [],
+     "seed_tier": "thesis"
+    },
+    {
+     "name": "Elixir",
+     "aliases": [],
+     "seed_tier": "thesis"
+    },
+    {
+     "name": "Erlang",
+     "aliases": [],
+     "seed_tier": "thesis"
+    },
+    {
+     "name": "Clojure",
+     "aliases": [],
+     "seed_tier": "thesis"
+    },
+    {
+     "name": "Prolog",
+     "aliases": [],
+     "seed_tier": "thesis"
+    },
+    {
+     "name": "Pascal",
+     "aliases": [],
+     "seed_tier": "thesis"
+    },
+    {
+     "name": "BASIC",
+     "aliases": [],
+     "seed_tier": "thesis"
+    },
+    {
+     "name": "Visual Basic",
+     "aliases": [
+      "VB"
+     ],
+     "seed_tier": "thesis"
+    },
+    {
+     "name": "Objective-C",
+     "aliases": [
+      "ObjC"
+     ],
+     "seed_tier": "thesis"
+    },
+    {
+     "name": "F#",
+     "aliases": [],
+     "seed_tier": "crillion"
+    },
+    {
+     "name": "Racket",
+     "aliases": [],
+     "seed_tier": "crillion"
+    },
+    {
+     "name": "Zig",
+     "aliases": [],
+     "seed_tier": "crillion"
+    },
+    {
+     "name": "Bash",
+     "aliases": [
+      "Shell"
+     ],
+     "seed_tier": "thesis"
+    },
+    {
+     "name": "Ada",
+     "aliases": [],
+     "seed_tier": "crillion"
+    },
+    {
+     "name": "Smalltalk",
+     "aliases": [],
+     "seed_tier": "crillion"
+    },
+    {
+     "name": "Groovy",
+     "aliases": [],
+     "seed_tier": "crillion"
+    },
+    {
+     "name": "Elm",
+     "aliases": [],
+     "seed_tier": "crillion"
+    },
+    {
+     "name": "Nim",
+     "aliases": [],
+     "seed_tier": "crillion"
+    },
+    {
+     "name": "Solidity",
+     "aliases": [],
+     "seed_tier": "crillion"
+    },
+    {
+     "name": "APL",
+     "aliases": [],
+     "seed_tier": "crillion"
+    }
+   ]
+  },
+  {
+   "id": "h22",
+   "text": "Name a noble gas",
+   "difficulty": "hard",
+   "needs_review": false,
+   "answers": [
+    {
+     "name": "Helium",
+     "aliases": [],
+     "seed_tier": "tourist"
+    },
+    {
+     "name": "Neon",
+     "aliases": [],
+     "seed_tier": "tourist"
+    },
+    {
+     "name": "Argon",
+     "aliases": [],
+     "seed_tier": "first_year"
+    },
+    {
+     "name": "Krypton",
+     "aliases": [],
+     "seed_tier": "concentrator"
+    },
+    {
+     "name": "Xenon",
+     "aliases": [],
+     "seed_tier": "concentrator"
+    },
+    {
+     "name": "Radon",
+     "aliases": [],
+     "seed_tier": "thesis"
+    },
+    {
+     "name": "Oganesson",
+     "aliases": [],
+     "seed_tier": "crillion"
+    }
+   ]
+  },
+  {
+   "id": "h23",
+   "text": "Name a Harvard president who served in the 20th century",
+   "difficulty": "hard",
+   "needs_review": false,
+   "answers": [
+    {
+     "name": "A. Lawrence Lowell",
+     "aliases": [
+      "Lowell",
+      "Abbott Lawrence Lowell"
+     ],
+     "seed_tier": "tourist"
+    },
+    {
+     "name": "James Bryant Conant",
+     "aliases": [
+      "Conant"
+     ],
+     "seed_tier": "tourist"
+    },
+    {
+     "name": "Charles William Eliot",
+     "aliases": [
+      "Eliot",
+      "Charles Eliot"
+     ],
+     "seed_tier": "first_year"
+    },
+    {
+     "name": "Nathan Marsh Pusey",
+     "aliases": [
+      "Pusey"
+     ],
+     "seed_tier": "first_year"
+    },
+    {
+     "name": "Derek Bok",
+     "aliases": [
+      "Bok"
+     ],
+     "seed_tier": "first_year"
+    },
+    {
+     "name": "Neil Rudenstine",
+     "aliases": [
+      "Rudenstine"
+     ],
+     "seed_tier": "concentrator"
+    }
+   ]
+  },
+  {
+   "id": "h24",
+   "text": "Name a Yale residential college",
+   "difficulty": "hard",
+   "needs_review": false,
+   "answers": [
+    {
+     "name": "Berkeley",
+     "aliases": [],
+     "seed_tier": "first_year"
+    },
+    {
+     "name": "Branford",
+     "aliases": [],
+     "seed_tier": "tourist"
+    },
+    {
+     "name": "Davenport",
+     "aliases": [],
+     "seed_tier": "tourist"
+    },
+    {
+     "name": "Ezra Stiles",
+     "aliases": [
+      "Stiles"
+     ],
+     "seed_tier": "concentrator"
+    },
+    {
+     "name": "Grace Hopper",
+     "aliases": [
+      "Hopper"
+     ],
+     "seed_tier": "concentrator"
+    },
+    {
+     "name": "Jonathan Edwards",
+     "aliases": [
+      "JE"
+     ],
+     "seed_tier": "first_year"
+    },
+    {
+     "name": "Morse",
+     "aliases": [],
+     "seed_tier": "concentrator"
+    },
+    {
+     "name": "Pauli Murray",
+     "aliases": [
+      "Murray"
+     ],
+     "seed_tier": "thesis"
+    },
+    {
+     "name": "Pierson",
+     "aliases": [],
+     "seed_tier": "concentrator"
+    },
+    {
+     "name": "Saybrook",
+     "aliases": [],
+     "seed_tier": "first_year"
+    },
+    {
+     "name": "Silliman",
+     "aliases": [],
+     "seed_tier": "first_year"
+    },
+    {
+     "name": "Timothy Dwight",
+     "aliases": [
+      "TD"
+     ],
+     "seed_tier": "concentrator"
+    },
+    {
+     "name": "Trumbull",
+     "aliases": [],
+     "seed_tier": "thesis"
+    },
+    {
+     "name": "Benjamin Franklin",
+     "aliases": [
+      "Franklin",
+      "Ben Franklin"
+     ],
+     "seed_tier": "thesis"
+    }
+   ]
+  },
+  {
+   "id": "h25",
+   "text": "Name a county in Massachusetts",
+   "difficulty": "hard",
+   "needs_review": false,
+   "answers": [
+    {
+     "name": "Middlesex",
+     "aliases": [],
+     "seed_tier": "tourist"
+    },
+    {
+     "name": "Suffolk",
+     "aliases": [],
+     "seed_tier": "tourist"
+    },
+    {
+     "name": "Norfolk",
+     "aliases": [],
+     "seed_tier": "first_year"
+    },
+    {
+     "name": "Essex",
+     "aliases": [],
+     "seed_tier": "first_year"
+    },
+    {
+     "name": "Worcester",
+     "aliases": [
+      "Worcester County"
+     ],
+     "seed_tier": "first_year"
+    },
+    {
+     "name": "Plymouth",
+     "aliases": [],
+     "seed_tier": "concentrator"
+    },
+    {
+     "name": "Barnstable",
+     "aliases": [
+      "Cape Cod"
+     ],
+     "seed_tier": "concentrator"
+    },
+    {
+     "name": "Berkshire",
+     "aliases": [
+      "Berkshires"
+     ],
+     "seed_tier": "concentrator"
+    },
+    {
+     "name": "Bristol",
+     "aliases": [],
+     "seed_tier": "thesis"
+    },
+    {
+     "name": "Hampden",
+     "aliases": [],
+     "seed_tier": "thesis"
+    },
+    {
+     "name": "Hampshire",
+     "aliases": [],
+     "seed_tier": "thesis"
+    },
+    {
+     "name": "Franklin",
+     "aliases": [],
+     "seed_tier": "thesis"
+    },
+    {
+     "name": "Dukes",
+     "aliases": [
+      "Martha's Vineyard"
+     ],
+     "seed_tier": "crillion"
+    },
+    {
+     "name": "Nantucket",
+     "aliases": [],
+     "seed_tier": "thesis"
+    }
+   ]
+  },
+  {
+   "id": "h26",
+   "text": "Name a moon of Jupiter or Saturn",
+   "difficulty": "hard",
+   "needs_review": false,
+   "answers": [
+    {
+     "name": "Titan",
+     "aliases": [],
+     "seed_tier": "tourist"
+    },
+    {
+     "name": "Europa",
+     "aliases": [],
+     "seed_tier": "tourist"
+    },
+    {
+     "name": "Io",
+     "aliases": [],
+     "seed_tier": "first_year"
+    },
+    {
+     "name": "Ganymede",
+     "aliases": [],
+     "seed_tier": "first_year"
+    },
+    {
+     "name": "Callisto",
+     "aliases": [],
+     "seed_tier": "concentrator"
+    },
+    {
+     "name": "Enceladus",
+     "aliases": [],
+     "seed_tier": "concentrator"
+    },
+    {
+     "name": "Mimas",
+     "aliases": [],
+     "seed_tier": "thesis"
+    },
+    {
+     "name": "Rhea",
+     "aliases": [],
+     "seed_tier": "thesis"
+    },
+    {
+     "name": "Dione",
+     "aliases": [],
+     "seed_tier": "thesis"
+    },
+    {
+     "name": "Tethys",
+     "aliases": [],
+     "seed_tier": "thesis"
+    },
+    {
+     "name": "Iapetus",
+     "aliases": [],
+     "seed_tier": "thesis"
+    },
+    {
+     "name": "Hyperion",
+     "aliases": [],
+     "seed_tier": "thesis"
+    },
+    {
+     "name": "Phoebe",
+     "aliases": [],
+     "seed_tier": "thesis"
+    },
+    {
+     "name": "Amalthea",
+     "aliases": [],
+     "seed_tier": "crillion"
+    },
+    {
+     "name": "Himalia",
+     "aliases": [],
+     "seed_tier": "crillion"
+    },
+    {
+     "name": "Pan",
+     "aliases": [],
+     "seed_tier": "crillion"
+    },
+    {
+     "name": "Janus",
+     "aliases": [],
+     "seed_tier": "crillion"
+    },
+    {
+     "name": "Epimetheus",
+     "aliases": [],
+     "seed_tier": "crillion"
+    },
+    {
+     "name": "Thebe",
+     "aliases": [],
+     "seed_tier": "crillion"
+    },
+    {
+     "name": "Metis",
+     "aliases": [],
+     "seed_tier": "crillion"
+    },
+    {
+     "name": "Adrastea",
+     "aliases": [],
+     "seed_tier": "crillion"
+    },
+    {
+     "name": "Pandora",
+     "aliases": [],
+     "seed_tier": "crillion"
+    },
+    {
+     "name": "Prometheus",
+     "aliases": [],
+     "seed_tier": "crillion"
+    },
+    {
+     "name": "Atlas",
+     "aliases": [],
+     "seed_tier": "crillion"
+    }
+   ]
+  },
+  {
+   "id": "h27",
+   "text": "Name one of the original Seven Sisters colleges",
+   "difficulty": "hard",
+   "needs_review": false,
+   "answers": [
+    {
+     "name": "Radcliffe",
+     "aliases": [
+      "Radcliffe College"
+     ],
+     "seed_tier": "tourist"
+    },
+    {
+     "name": "Wellesley",
+     "aliases": [
+      "Wellesley College"
+     ],
+     "seed_tier": "tourist"
+    },
+    {
+     "name": "Smith",
+     "aliases": [
+      "Smith College"
+     ],
+     "seed_tier": "first_year"
+    },
+    {
+     "name": "Barnard",
+     "aliases": [
+      "Barnard College"
+     ],
+     "seed_tier": "first_year"
+    },
+    {
+     "name": "Vassar",
+     "aliases": [
+      "Vassar College"
+     ],
+     "seed_tier": "first_year"
+    },
+    {
+     "name": "Mount Holyoke",
+     "aliases": [
+      "Mount Holyoke College",
+      "Mt Holyoke"
+     ],
+     "seed_tier": "concentrator"
+    },
+    {
+     "name": "Bryn Mawr",
+     "aliases": [
+      "Bryn Mawr College"
+     ],
+     "seed_tier": "concentrator"
+    }
+   ]
+  },
+  {
+   "id": "h28",
+   "text": "Name an island in Boston Harbor",
+   "difficulty": "hard",
+   "needs_review": false,
+   "answers": [
+    {
+     "name": "Spectacle Island",
+     "aliases": [
+      "Spectacle"
+     ],
+     "seed_tier": "tourist"
+    },
+    {
+     "name": "Georges Island",
+     "aliases": [
+      "Georges"
+     ],
+     "seed_tier": "tourist"
+    },
+    {
+     "name": "Thompson Island",
+     "aliases": [
+      "Thompson"
+     ],
+     "seed_tier": "first_year"
+    },
+    {
+     "name": "Long Island",
+     "aliases": [],
+     "seed_tier": "first_year"
+    },
+    {
+     "name": "Peddocks Island",
+     "aliases": [
+      "Peddocks"
+     ],
+     "seed_tier": "concentrator"
+    },
+    {
+     "name": "Lovells Island",
+     "aliases": [
+      "Lovells"
+     ],
+     "seed_tier": "concentrator"
+    },
+    {
+     "name": "Castle Island",
+     "aliases": [],
+     "seed_tier": "first_year"
+    },
+    {
+     "name": "Deer Island",
+     "aliases": [],
+     "seed_tier": "first_year"
+    },
+    {
+     "name": "Bumpkin Island",
+     "aliases": [
+      "Bumpkin"
+     ],
+     "seed_tier": "thesis"
+    },
+    {
+     "name": "Grape Island",
+     "aliases": [],
+     "seed_tier": "thesis"
+    },
+    {
+     "name": "Little Brewster",
+     "aliases": [
+      "Little Brewster Island"
+     ],
+     "seed_tier": "concentrator"
+    },
+    {
+     "name": "Great Brewster",
+     "aliases": [
+      "Great Brewster Island"
+     ],
+     "seed_tier": "thesis"
+    },
+    {
+     "name": "Middle Brewster",
+     "aliases": [],
+     "seed_tier": "crillion"
+    },
+    {
+     "name": "Outer Brewster",
+     "aliases": [],
+     "seed_tier": "crillion"
+    },
+    {
+     "name": "Gallops Island",
+     "aliases": [
+      "Gallops"
+     ],
+     "seed_tier": "thesis"
+    },
+    {
+     "name": "Rainsford Island",
+     "aliases": [
+      "Rainsford"
+     ],
+     "seed_tier": "thesis"
+    },
+    {
+     "name": "Moon Island",
+     "aliases": [],
+     "seed_tier": "thesis"
+    },
+    {
+     "name": "Calf Island",
+     "aliases": [],
+     "seed_tier": "crillion"
+    },
+    {
+     "name": "Nixes Mate",
+     "aliases": [],
+     "seed_tier": "crillion"
+    },
+    {
+     "name": "Hangman Island",
+     "aliases": [],
+     "seed_tier": "crillion"
+    },
+    {
+     "name": "Raccoon Island",
+     "aliases": [],
+     "seed_tier": "crillion"
+    },
+    {
+     "name": "Sheep Island",
+     "aliases": [],
+     "seed_tier": "crillion"
+    },
+    {
+     "name": "Slate Island",
+     "aliases": [],
+     "seed_tier": "crillion"
+    },
+    {
+     "name": "Button Island",
+     "aliases": [],
+     "seed_tier": "crillion"
+    }
+   ]
+  },
+  {
+   "id": "e33",
+   "text": "Name a condiment or topping from the dining hall",
+   "difficulty": "easy",
+   "needs_review": false,
+   "answers": [
+    {
+     "name": "Ketchup",
+     "aliases": [
+      "Catsup"
+     ],
+     "seed_tier": "tourist"
+    },
+    {
+     "name": "Mustard",
+     "aliases": [
+      "Dijon"
+     ],
+     "seed_tier": "first_year"
+    },
+    {
+     "name": "Mayonnaise",
+     "aliases": [
+      "Mayo"
+     ],
+     "seed_tier": "first_year"
+    },
+    {
+     "name": "Hot sauce",
+     "aliases": [
+      "Sriracha",
+      "Tabasco",
+      "Cholula"
+     ],
+     "seed_tier": "tourist"
+    },
+    {
+     "name": "Salt",
+     "aliases": [],
+     "seed_tier": "first_year"
+    },
+    {
+     "name": "Pepper",
+     "aliases": [
+      "Black pepper"
+     ],
+     "seed_tier": "first_year"
+    },
+    {
+     "name": "Ranch",
+     "aliases": [
+      "Ranch dressing"
+     ],
+     "seed_tier": "first_year"
+    },
+    {
+     "name": "Soy sauce",
+     "aliases": [],
+     "seed_tier": "concentrator"
+    },
+    {
+     "name": "BBQ sauce",
+     "aliases": [
+      "Barbecue sauce"
+     ],
+     "seed_tier": "concentrator"
+    },
+    {
+     "name": "Relish",
+     "aliases": [],
+     "seed_tier": "concentrator"
+    },
+    {
+     "name": "Honey",
+     "aliases": [],
+     "seed_tier": "concentrator"
+    },
+    {
+     "name": "Maple syrup",
+     "aliases": [
+      "Syrup"
+     ],
+     "seed_tier": "concentrator"
+    },
+    {
+     "name": "Hummus",
+     "aliases": [],
+     "seed_tier": "concentrator"
+    },
+    {
+     "name": "Salsa",
+     "aliases": [],
+     "seed_tier": "concentrator"
+    },
+    {
+     "name": "Olive oil",
+     "aliases": [],
+     "seed_tier": "concentrator"
+    },
+    {
+     "name": "Balsamic vinegar",
+     "aliases": [
+      "Balsamic"
+     ],
+     "seed_tier": "thesis"
+    },
+    {
+     "name": "Parmesan",
+     "aliases": [
+      "Parmesan cheese",
+      "Parm"
+     ],
+     "seed_tier": "concentrator"
+    },
+    {
+     "name": "Red pepper flakes",
+     "aliases": [
+      "Chili flakes"
+     ],
+     "seed_tier": "thesis"
+    },
+    {
+     "name": "Peanut butter",
+     "aliases": [
+      "PB"
+     ],
+     "seed_tier": "concentrator"
+    },
+    {
+     "name": "Nutella",
+     "aliases": [],
+     "seed_tier": "thesis"
+    },
+    {
+     "name": "Jam",
+     "aliases": [
+      "Jelly"
+     ],
+     "seed_tier": "thesis"
+    },
+    {
+     "name": "Butter",
+     "aliases": [],
+     "seed_tier": "concentrator"
+    },
+    {
+     "name": "Cream cheese",
+     "aliases": [],
+     "seed_tier": "thesis"
+    },
+    {
+     "name": "Sour cream",
+     "aliases": [],
+     "seed_tier": "thesis"
+    },
+    {
+     "name": "Guacamole",
+     "aliases": [
+      "Guac"
+     ],
+     "seed_tier": "thesis"
+    },
+    {
+     "name": "Tahini",
+     "aliases": [],
+     "seed_tier": "thesis"
+    },
+    {
+     "name": "Pesto",
+     "aliases": [],
+     "seed_tier": "thesis"
+    },
+    {
+     "name": "Teriyaki sauce",
+     "aliases": [
+      "Teriyaki"
+     ],
+     "seed_tier": "thesis"
+    },
+    {
+     "name": "Italian dressing",
+     "aliases": [],
+     "seed_tier": "thesis"
+    },
+    {
+     "name": "Caesar dressing",
+     "aliases": [],
+     "seed_tier": "thesis"
+    },
+    {
+     "name": "Vinaigrette",
+     "aliases": [],
+     "seed_tier": "thesis"
+    },
+    {
+     "name": "Croutons",
+     "aliases": [],
+     "seed_tier": "thesis"
+    },
+    {
+     "name": "Sesame oil",
+     "aliases": [],
+     "seed_tier": "crillion"
+    },
+    {
+     "name": "Gochujang",
+     "aliases": [],
+     "seed_tier": "crillion"
+    },
+    {
+     "name": "Chili oil",
+     "aliases": [
+      "Chili crisp"
+     ],
+     "seed_tier": "crillion"
+    },
+    {
+     "name": "Tzatziki",
+     "aliases": [],
+     "seed_tier": "crillion"
+    },
+    {
+     "name": "Cinnamon",
+     "aliases": [],
+     "seed_tier": "thesis"
+    },
+    {
+     "name": "Hoisin",
+     "aliases": [
+      "Hoisin sauce"
+     ],
+     "seed_tier": "crillion"
+    },
+    {
+     "name": "Sunflower seeds",
+     "aliases": [],
+     "seed_tier": "crillion"
+    },
+    {
+     "name": "Pickles",
+     "aliases": [],
+     "seed_tier": "thesis"
+    }
+   ]
+  },
+  {
+   "id": "e34",
+   "text": "Name a kind of weather you'll see in Cambridge",
+   "difficulty": "easy",
+   "needs_review": false,
+   "answers": [
+    {
+     "name": "Snow",
+     "aliases": [],
+     "seed_tier": "tourist"
+    },
+    {
+     "name": "Rain",
+     "aliases": [],
+     "seed_tier": "tourist"
+    },
+    {
+     "name": "Sleet",
+     "aliases": [],
+     "seed_tier": "first_year"
+    },
+    {
+     "name": "Hail",
+     "aliases": [],
+     "seed_tier": "concentrator"
+    },
+    {
+     "name": "Wind",
+     "aliases": [
+      "Windy"
+     ],
+     "seed_tier": "first_year"
+    },
+    {
+     "name": "Fog",
+     "aliases": [],
+     "seed_tier": "concentrator"
+    },
+    {
+     "name": "Thunderstorm",
+     "aliases": [
+      "Storm",
+      "Thunder"
+     ],
+     "seed_tier": "first_year"
+    },
+    {
+     "name": "Nor'easter",
+     "aliases": [],
+     "seed_tier": "first_year"
+    },
+    {
+     "name": "Heat wave",
+     "aliases": [
+      "Heat"
+     ],
+     "seed_tier": "concentrator"
+    },
+    {
+     "name": "Humidity",
+     "aliases": [
+      "Humid"
+     ],
+     "seed_tier": "concentrator"
+    },
+    {
+     "name": "Blizzard",
+     "aliases": [],
+     "seed_tier": "first_year"
+    },
+    {
+     "name": "Drizzle",
+     "aliases": [],
+     "seed_tier": "concentrator"
+    },
+    {
+     "name": "Sunshine",
+     "aliases": [
+      "Sunny",
+      "Sun"
+     ],
+     "seed_tier": "concentrator"
+    },
+    {
+     "name": "Cloudy",
+     "aliases": [
+      "Overcast",
+      "Clouds"
+     ],
+     "seed_tier": "concentrator"
+    },
+    {
+     "name": "Frost",
+     "aliases": [],
+     "seed_tier": "thesis"
+    },
+    {
+     "name": "Freezing rain",
+     "aliases": [],
+     "seed_tier": "thesis"
+    },
+    {
+     "name": "Ice storm",
+     "aliases": [
+      "Ice"
+     ],
+     "seed_tier": "thesis"
+    },
+    {
+     "name": "Hurricane",
+     "aliases": [],
+     "seed_tier": "thesis"
+    },
+    {
+     "name": "Tornado",
+     "aliases": [],
+     "seed_tier": "crillion"
+    },
+    {
+     "name": "Black ice",
+     "aliases": [],
+     "seed_tier": "thesis"
+    },
+    {
+     "name": "Slush",
+     "aliases": [],
+     "seed_tier": "thesis"
+    },
+    {
+     "name": "Polar vortex",
+     "aliases": [],
+     "seed_tier": "thesis"
+    },
+    {
+     "name": "Cold snap",
+     "aliases": [
+      "Cold"
+     ],
+     "seed_tier": "thesis"
+    },
+    {
+     "name": "Mist",
+     "aliases": [],
+     "seed_tier": "thesis"
+    },
+    {
+     "name": "Flurries",
+     "aliases": [],
+     "seed_tier": "thesis"
+    },
+    {
+     "name": "Lightning",
+     "aliases": [],
+     "seed_tier": "thesis"
+    },
+    {
+     "name": "Rainbow",
+     "aliases": [],
+     "seed_tier": "crillion"
+    },
+    {
+     "name": "Whiteout",
+     "aliases": [],
+     "seed_tier": "crillion"
+    },
+    {
+     "name": "Gale",
+     "aliases": [],
+     "seed_tier": "crillion"
+    }
+   ]
+  },
+  {
+   "id": "e35",
+   "text": "Name something you'd see on or along the Charles River",
+   "difficulty": "easy",
+   "needs_review": false,
+   "answers": [
+    {
+     "name": "Boats",
+     "aliases": [
+      "Boat"
+     ],
+     "seed_tier": "tourist"
+    },
+    {
+     "name": "Rowers",
+     "aliases": [
+      "Crew",
+      "Rowing",
+      "Rowing shells",
+      "Shells"
+     ],
+     "seed_tier": "tourist"
+    },
+    {
+     "name": "Kayaks",
+     "aliases": [
+      "Kayak"
+     ],
+     "seed_tier": "first_year"
+    },
+    {
+     "name": "Canoes",
+     "aliases": [
+      "Canoe"
+     ],
+     "seed_tier": "concentrator"
+    },
+    {
+     "name": "Sailboats",
+     "aliases": [
+      "Sailboat"
+     ],
+     "seed_tier": "first_year"
+    },
+    {
+     "name": "Ducks",
+     "aliases": [
+      "Duck"
+     ],
+     "seed_tier": "first_year"
+    },
+    {
+     "name": "Geese",
+     "aliases": [
+      "Goose",
+      "Canada geese"
+     ],
+     "seed_tier": "first_year"
+    },
+    {
+     "name": "Swans",
+     "aliases": [
+      "Swan"
+     ],
+     "seed_tier": "concentrator"
+    },
+    {
+     "name": "Bridges",
+     "aliases": [
+      "Bridge"
+     ],
+     "seed_tier": "first_year"
+    },
+    {
+     "name": "Joggers",
+     "aliases": [
+      "Runners"
+     ],
+     "seed_tier": "concentrator"
+    },
+    {
+     "name": "Bikes",
+     "aliases": [
+      "Cyclists"
+     ],
+     "seed_tier": "concentrator"
+    },
+    {
+     "name": "Fish",
+     "aliases": [],
+     "seed_tier": "thesis"
+    },
+    {
+     "name": "Ice",
+     "aliases": [],
+     "seed_tier": "thesis"
+    },
+    {
+     "name": "Paddleboards",
+     "aliases": [
+      "Paddleboarders",
+      "SUP"
+     ],
+     "seed_tier": "thesis"
+    },
+    {
+     "name": "Docks",
+     "aliases": [
+      "Dock"
+     ],
+     "seed_tier": "thesis"
+    },
+    {
+     "name": "Boathouse",
+     "aliases": [
+      "Boathouses"
+     ],
+     "seed_tier": "concentrator"
+    },
+    {
+     "name": "Esplanade",
+     "aliases": [],
+     "seed_tier": "thesis"
+    },
+    {
+     "name": "Hatch Shell",
+     "aliases": [],
+     "seed_tier": "thesis"
+    },
+    {
+     "name": "Fireworks",
+     "aliases": [],
+     "seed_tier": "thesis"
+    },
+    {
+     "name": "Duck boats",
+     "aliases": [
+      "Duck tour"
+     ],
+     "seed_tier": "concentrator"
+    },
+    {
+     "name": "Tourists",
+     "aliases": [],
+     "seed_tier": "thesis"
+    },
+    {
+     "name": "Algae",
+     "aliases": [],
+     "seed_tier": "crillion"
+    },
+    {
+     "name": "Trash",
+     "aliases": [],
+     "seed_tier": "thesis"
+    },
+    {
+     "name": "Sunset",
+     "aliases": [],
+     "seed_tier": "thesis"
+    },
+    {
+     "name": "Turtles",
+     "aliases": [],
+     "seed_tier": "crillion"
+    },
+    {
+     "name": "Herons",
+     "aliases": [],
+     "seed_tier": "crillion"
+    },
+    {
+     "name": "Cormorants",
+     "aliases": [],
+     "seed_tier": "crillion"
+    },
+    {
+     "name": "Swimmers",
+     "aliases": [],
+     "seed_tier": "thesis"
+    },
+    {
+     "name": "Coxswain",
+     "aliases": [],
+     "seed_tier": "thesis"
+    },
+    {
+     "name": "Coach launch",
+     "aliases": [
+      "Launch"
+     ],
+     "seed_tier": "crillion"
+    },
+    {
+     "name": "Buoys",
+     "aliases": [],
+     "seed_tier": "thesis"
+    },
+    {
+     "name": "Head of the Charles",
+     "aliases": [],
+     "seed_tier": "thesis"
+    },
+    {
+     "name": "Dogs",
+     "aliases": [],
+     "seed_tier": "thesis"
+    },
+    {
+     "name": "Picnics",
+     "aliases": [],
+     "seed_tier": "thesis"
+    },
+    {
+     "name": "Willow trees",
+     "aliases": [
+      "Willows"
+     ],
+     "seed_tier": "crillion"
+    }
+   ]
+  },
+  {
+   "id": "e36",
+   "text": "Name a pizza topping",
+   "difficulty": "easy",
+   "needs_review": false,
+   "answers": [
+    {
+     "name": "Pepperoni",
+     "aliases": [],
+     "seed_tier": "tourist"
+    },
+    {
+     "name": "Cheese",
+     "aliases": [
+      "Mozzarella"
+     ],
+     "seed_tier": "tourist"
+    },
+    {
+     "name": "Sausage",
+     "aliases": [],
+     "seed_tier": "first_year"
+    },
+    {
+     "name": "Mushrooms",
+     "aliases": [
+      "Mushroom"
+     ],
+     "seed_tier": "first_year"
+    },
+    {
+     "name": "Onions",
+     "aliases": [
+      "Onion"
+     ],
+     "seed_tier": "first_year"
+    },
+    {
+     "name": "Peppers",
+     "aliases": [
+      "Green peppers",
+      "Bell peppers"
+     ],
+     "seed_tier": "first_year"
+    },
+    {
+     "name": "Olives",
+     "aliases": [
+      "Olive",
+      "Black olives"
+     ],
+     "seed_tier": "concentrator"
+    },
+    {
+     "name": "Pineapple",
+     "aliases": [],
+     "seed_tier": "first_year"
+    },
+    {
+     "name": "Ham",
+     "aliases": [],
+     "seed_tier": "concentrator"
+    },
+    {
+     "name": "Bacon",
+     "aliases": [],
+     "seed_tier": "concentrator"
+    },
+    {
+     "name": "Spinach",
+     "aliases": [],
+     "seed_tier": "concentrator"
+    },
+    {
+     "name": "Tomatoes",
+     "aliases": [
+      "Tomato"
+     ],
+     "seed_tier": "concentrator"
+    },
+    {
+     "name": "Jalapenos",
+     "aliases": [
+      "Jalapeno"
+     ],
+     "seed_tier": "concentrator"
+    },
+    {
+     "name": "Chicken",
+     "aliases": [],
+     "seed_tier": "concentrator"
+    },
+    {
+     "name": "Anchovies",
+     "aliases": [
+      "Anchovy"
+     ],
+     "seed_tier": "concentrator"
+    },
+    {
+     "name": "Basil",
+     "aliases": [],
+     "seed_tier": "concentrator"
+    },
+    {
+     "name": "Garlic",
+     "aliases": [],
+     "seed_tier": "concentrator"
+    },
+    {
+     "name": "Artichoke",
+     "aliases": [
+      "Artichokes"
+     ],
+     "seed_tier": "thesis"
+    },
+    {
+     "name": "Broccoli",
+     "aliases": [],
+     "seed_tier": "thesis"
+    },
+    {
+     "name": "Meatball",
+     "aliases": [
+      "Meatballs"
+     ],
+     "seed_tier": "thesis"
+    },
+    {
+     "name": "Ricotta",
+     "aliases": [],
+     "seed_tier": "thesis"
+    },
+    {
+     "name": "BBQ chicken",
+     "aliases": [],
+     "seed_tier": "thesis"
+    },
+    {
+     "name": "Buffalo chicken",
+     "aliases": [],
+     "seed_tier": "thesis"
+    },
+    {
+     "name": "Feta",
+     "aliases": [],
+     "seed_tier": "thesis"
+    },
+    {
+     "name": "Arugula",
+     "aliases": [],
+     "seed_tier": "thesis"
+    },
+    {
+     "name": "Prosciutto",
+     "aliases": [],
+     "seed_tier": "thesis"
+    },
+    {
+     "name": "Eggplant",
+     "aliases": [],
+     "seed_tier": "thesis"
+    },
+    {
+     "name": "Salami",
+     "aliases": [],
+     "seed_tier": "thesis"
+    },
+    {
+     "name": "Hot honey",
+     "aliases": [],
+     "seed_tier": "thesis"
+    },
+    {
+     "name": "Corn",
+     "aliases": [],
+     "seed_tier": "crillion"
+    },
+    {
+     "name": "Egg",
+     "aliases": [],
+     "seed_tier": "crillion"
+    },
+    {
+     "name": "Potato",
+     "aliases": [],
+     "seed_tier": "crillion"
+    },
+    {
+     "name": "Kale",
+     "aliases": [],
+     "seed_tier": "thesis"
+    },
+    {
+     "name": "Pesto",
+     "aliases": [],
+     "seed_tier": "thesis"
+    },
+    {
+     "name": "Truffle",
+     "aliases": [],
+     "seed_tier": "crillion"
+    },
+    {
+     "name": "Shrimp",
+     "aliases": [],
+     "seed_tier": "thesis"
+    },
+    {
+     "name": "Clams",
+     "aliases": [],
+     "seed_tier": "crillion"
+    },
+    {
+     "name": "Zucchini",
+     "aliases": [],
+     "seed_tier": "thesis"
+    },
+    {
+     "name": "Sun-dried tomatoes",
+     "aliases": [],
+     "seed_tier": "thesis"
+    },
+    {
+     "name": "Banana peppers",
+     "aliases": [],
+     "seed_tier": "thesis"
+    },
+    {
+     "name": "Goat cheese",
+     "aliases": [],
+     "seed_tier": "thesis"
+    },
+    {
+     "name": "Caramelized onions",
+     "aliases": [],
+     "seed_tier": "crillion"
+    }
+   ]
+  },
+  {
+   "id": "e37",
+   "text": "Name an app on a college student's phone",
+   "difficulty": "easy",
+   "needs_review": false,
+   "answers": [
+    {
+     "name": "Instagram",
+     "aliases": [
+      "Insta",
+      "IG"
+     ],
+     "seed_tier": "tourist"
+    },
+    {
+     "name": "TikTok",
+     "aliases": [],
+     "seed_tier": "tourist"
+    },
+    {
+     "name": "Snapchat",
+     "aliases": [
+      "Snap"
+     ],
+     "seed_tier": "tourist"
+    },
+    {
+     "name": "iMessage",
+     "aliases": [
+      "Messages",
+      "Texts"
+     ],
+     "seed_tier": "first_year"
+    },
+    {
+     "name": "Spotify",
+     "aliases": [],
+     "seed_tier": "first_year"
+    },
+    {
+     "name": "Canvas",
+     "aliases": [],
+     "seed_tier": "first_year"
+    },
+    {
+     "name": "GroupMe",
+     "aliases": [],
+     "seed_tier": "concentrator"
+    },
+    {
+     "name": "Gmail",
+     "aliases": [
+      "Email",
+      "Mail"
+     ],
+     "seed_tier": "concentrator"
+    },
+    {
+     "name": "Google Maps",
+     "aliases": [
+      "Maps"
+     ],
+     "seed_tier": "concentrator"
+    },
+    {
+     "name": "YouTube",
+     "aliases": [],
+     "seed_tier": "concentrator"
+    },
+    {
+     "name": "Uber",
+     "aliases": [],
+     "seed_tier": "concentrator"
+    },
+    {
+     "name": "Venmo",
+     "aliases": [],
+     "seed_tier": "first_year"
+    },
+    {
+     "name": "Zoom",
+     "aliases": [],
+     "seed_tier": "concentrator"
+    },
+    {
+     "name": "Slack",
+     "aliases": [],
+     "seed_tier": "concentrator"
+    },
+    {
+     "name": "Notion",
+     "aliases": [],
+     "seed_tier": "concentrator"
+    },
+    {
+     "name": "Calendar",
+     "aliases": [
+      "Google Calendar"
+     ],
+     "seed_tier": "thesis"
+    },
+    {
+     "name": "Duolingo",
+     "aliases": [],
+     "seed_tier": "thesis"
+    },
+    {
+     "name": "Netflix",
+     "aliases": [],
+     "seed_tier": "thesis"
+    },
+    {
+     "name": "WhatsApp",
+     "aliases": [],
+     "seed_tier": "concentrator"
+    },
+    {
+     "name": "Discord",
+     "aliases": [],
+     "seed_tier": "thesis"
+    },
+    {
+     "name": "X",
+     "aliases": [
+      "Twitter"
+     ],
+     "seed_tier": "thesis"
+    },
+    {
+     "name": "Reddit",
+     "aliases": [],
+     "seed_tier": "thesis"
+    },
+    {
+     "name": "LinkedIn",
+     "aliases": [],
+     "seed_tier": "thesis"
+    },
+    {
+     "name": "BeReal",
+     "aliases": [],
+     "seed_tier": "thesis"
+    },
+    {
+     "name": "Pinterest",
+     "aliases": [],
+     "seed_tier": "thesis"
+    },
+    {
+     "name": "Facebook",
+     "aliases": [],
+     "seed_tier": "thesis"
+    },
+    {
+     "name": "Lyft",
+     "aliases": [],
+     "seed_tier": "thesis"
+    },
+    {
+     "name": "DoorDash",
+     "aliases": [],
+     "seed_tier": "thesis"
+    },
+    {
+     "name": "Uber Eats",
+     "aliases": [],
+     "seed_tier": "thesis"
+    },
+    {
+     "name": "Grubhub",
+     "aliases": [],
+     "seed_tier": "thesis"
+    },
+    {
+     "name": "Weather",
+     "aliases": [],
+     "seed_tier": "thesis"
+    },
+    {
+     "name": "Notes",
+     "aliases": [],
+     "seed_tier": "thesis"
+    },
+    {
+     "name": "Safari",
+     "aliases": [],
+     "seed_tier": "thesis"
+    },
+    {
+     "name": "Chrome",
+     "aliases": [],
+     "seed_tier": "thesis"
+    },
+    {
+     "name": "Photos",
+     "aliases": [],
+     "seed_tier": "thesis"
+    },
+    {
+     "name": "Camera",
+     "aliases": [],
+     "seed_tier": "thesis"
+    },
+    {
+     "name": "Clock",
+     "aliases": [
+      "Alarm"
+     ],
+     "seed_tier": "thesis"
+    },
+    {
+     "name": "Outlook",
+     "aliases": [],
+     "seed_tier": "thesis"
+    },
+    {
+     "name": "Microsoft Teams",
+     "aliases": [
+      "Teams"
+     ],
+     "seed_tier": "thesis"
+    },
+    {
+     "name": "Google Drive",
+     "aliases": [
+      "Drive"
+     ],
+     "seed_tier": "thesis"
+    },
+    {
+     "name": "Quizlet",
+     "aliases": [],
+     "seed_tier": "thesis"
+    },
+    {
+     "name": "ChatGPT",
+     "aliases": [],
+     "seed_tier": "concentrator"
+    },
+    {
+     "name": "Claude",
+     "aliases": [],
+     "seed_tier": "thesis"
+    },
+    {
+     "name": "Hinge",
+     "aliases": [],
+     "seed_tier": "thesis"
+    },
+    {
+     "name": "Strava",
+     "aliases": [],
+     "seed_tier": "thesis"
+    },
+    {
+     "name": "Apple Music",
+     "aliases": [],
+     "seed_tier": "thesis"
+    },
+    {
+     "name": "Shazam",
+     "aliases": [],
+     "seed_tier": "thesis"
+    },
+    {
+     "name": "Transit",
+     "aliases": [],
+     "seed_tier": "thesis"
+    },
+    {
+     "name": "NYT Games",
+     "aliases": [
+      "Wordle",
+      "New York Times"
+     ],
+     "seed_tier": "thesis"
+    },
+    {
+     "name": "Duo Mobile",
+     "aliases": [
+      "Duo"
+     ],
+     "seed_tier": "crillion"
+    },
+    {
+     "name": "Harvard Mobile",
+     "aliases": [],
+     "seed_tier": "crillion"
+    }
+   ]
+  },
+  {
+   "id": "e38",
+   "text": "Name something you'd find in a Harvard House common room",
+   "difficulty": "easy",
+   "needs_review": false,
+   "answers": [
+    {
+     "name": "Couch",
+     "aliases": [
+      "Sofa",
+      "Couches"
+     ],
+     "seed_tier": "tourist"
+    },
+    {
+     "name": "TV",
+     "aliases": [
+      "Television"
+     ],
+     "seed_tier": "tourist"
+    },
+    {
+     "name": "Piano",
+     "aliases": [],
+     "seed_tier": "first_year"
+    },
+    {
+     "name": "Fireplace",
+     "aliases": [],
+     "seed_tier": "first_year"
+    },
+    {
+     "name": "Pool table",
+     "aliases": [
+      "Billiards"
+     ],
+     "seed_tier": "concentrator"
+    },
+    {
+     "name": "Ping pong table",
+     "aliases": [
+      "Ping pong",
+      "Table tennis"
+     ],
+     "seed_tier": "concentrator"
+    },
+    {
+     "name": "Board games",
+     "aliases": [
+      "Games"
+     ],
+     "seed_tier": "concentrator"
+    },
+    {
+     "name": "Books",
+     "aliases": [],
+     "seed_tier": "concentrator"
+    },
+    {
+     "name": "Chairs",
+     "aliases": [
+      "Chair"
+     ],
+     "seed_tier": "first_year"
+    },
+    {
+     "name": "Rug",
+     "aliases": [
+      "Carpet"
+     ],
+     "seed_tier": "concentrator"
+    },
+    {
+     "name": "Lamp",
+     "aliases": [
+      "Lamps"
+     ],
+     "seed_tier": "concentrator"
+    },
+    {
+     "name": "Portraits",
+     "aliases": [
+      "Paintings",
+      "Portrait"
+     ],
+     "seed_tier": "concentrator"
+    },
+    {
+     "name": "Coffee table",
+     "aliases": [],
+     "seed_tier": "concentrator"
+    },
+    {
+     "name": "Plants",
+     "aliases": [],
+     "seed_tier": "thesis"
+    },
+    {
+     "name": "Bookshelves",
+     "aliases": [
+      "Bookshelf"
+     ],
+     "seed_tier": "thesis"
+    },
+    {
+     "name": "Clock",
+     "aliases": [],
+     "seed_tier": "thesis"
+    },
+    {
+     "name": "Foosball",
+     "aliases": [
+      "Foosball table"
+     ],
+     "seed_tier": "thesis"
+    },
+    {
+     "name": "Chandelier",
+     "aliases": [],
+     "seed_tier": "thesis"
+    },
+    {
+     "name": "Whiteboard",
+     "aliases": [],
+     "seed_tier": "thesis"
+    },
+    {
+     "name": "Video game console",
+     "aliases": [
+      "Xbox",
+      "PlayStation",
+      "Nintendo Switch",
+      "Switch"
+     ],
+     "seed_tier": "thesis"
+    },
+    {
+     "name": "Snacks",
+     "aliases": [],
+     "seed_tier": "thesis"
+    },
+    {
+     "name": "Students",
+     "aliases": [],
+     "seed_tier": "thesis"
+    },
+    {
+     "name": "Projector",
+     "aliases": [],
+     "seed_tier": "thesis"
+    },
+    {
+     "name": "Blankets",
+     "aliases": [],
+     "seed_tier": "thesis"
+    },
+    {
+     "name": "Pillows",
+     "aliases": [],
+     "seed_tier": "thesis"
+    },
+    {
+     "name": "Chess board",
+     "aliases": [
+      "Chess"
+     ],
+     "seed_tier": "thesis"
+    },
+    {
+     "name": "Puzzles",
+     "aliases": [
+      "Jigsaw puzzle"
+     ],
+     "seed_tier": "thesis"
+    },
+    {
+     "name": "Radiator",
+     "aliases": [],
+     "seed_tier": "crillion"
+    },
+    {
+     "name": "Windows",
+     "aliases": [],
+     "seed_tier": "thesis"
+    },
+    {
+     "name": "Desk",
+     "aliases": [],
+     "seed_tier": "thesis"
+    },
+    {
+     "name": "Armchair",
+     "aliases": [],
+     "seed_tier": "thesis"
+    },
+    {
+     "name": "Mirror",
+     "aliases": [],
+     "seed_tier": "crillion"
+    },
+    {
+     "name": "Flowers",
+     "aliases": [],
+     "seed_tier": "crillion"
+    },
+    {
+     "name": "Mantel",
+     "aliases": [
+      "Mantelpiece"
+     ],
+     "seed_tier": "crillion"
+    },
+    {
+     "name": "Bust",
+     "aliases": [
+      "Statue"
+     ],
+     "seed_tier": "crillion"
+    }
+   ]
   }
  ]
 }

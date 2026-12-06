@@ -83,7 +83,7 @@ def normalize(text):
     # NFKD splits "é" into "e" plus an accent mark; then the accent marks are dropped.
     text = unicodedata.normalize("NFKD", text)
     text = "".join(ch for ch in text if not unicodedata.combining(ch))
-    text = text.lower().replace("&", " and ")
+    text = text.lower().replace("&", " and ").replace("+", " plus ").replace("#", " sharp ")  # "C++" != "C#" != "C"
     text = _DELETE.sub("", text)
     text = _TO_SPACE.sub(" ", text)
     text = _SPACES.sub(" ", text).strip()
