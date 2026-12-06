@@ -1,303 +1,1087 @@
+/*the following was generated with the help of Claude and then modified
+/*
+ * Crillion: a dive into the deep. Each prompt sinks you one zone further,
+ * and the clock floods the card. crillion.js drives three custom properties
+ * on #cr-sea: --depth (0 surface to 1 bottom), --pressure (0 to 1 as the
+ * clock runs down), plus the classes .urgent / .critical / .plunge.
+ */
+
+/* ==========================================================================
+   0. Page chrome on a dark page (top bar and footer come from layout.html)
+   ========================================================================== */
+html:has(.crillion) { background: #04121c; }
+body:has(.crillion) .links a,
+body:has(.crillion) .links .login { color: #e8eff3; border-color: rgba(232, 239, 243, 0.85); }
+body:has(.crillion) .links .who { color: #f0c96a; }
+body:has(.crillion) .links .login:hover { background: #e8eff3; color: #04121c; }
+body:has(.crillion) .brand img,
+body:has(.crillion) footer img {
+    background: rgba(250, 246, 236, 0.94);
+    border-radius: 12px;
+    padding: 6px 10px;
+}
+body:has(.crillion) footer { border-top-color: rgba(255, 255, 255, 0.08); }
+body:has(.crillion) footer p { color: rgba(220, 232, 238, 0.6); }
+
+/* ==========================================================================
+   1. The sea (fixed behind everything)
+   ========================================================================== */
+.cr-sea {
+    --depth: 0;
+    --pressure: 0;
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    overflow: hidden;
+    pointer-events: none;
+    background: linear-gradient(180deg, #2a8ea3 0%, #136079 38%, #0a3a54 75%, #072c42 100%);
+}
+/* The deep water fades in over the shallow water as --depth grows. */
+.cr-sea-deep {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(180deg, #071d2b 0%, #030c14 55%, #010407 100%);
+    opacity: var(--depth);
+    transition: opacity 2.6s cubic-bezier(0.4, 0, 0.2, 1);
+}
+/* Sunlight shafts from the surface; gone by the midnight zone. */
+.cr-sea-rays {
+    position: absolute;
+    inset: -20% -30% 25%;
+    background: repeating-linear-gradient(100deg,
+        transparent 0 70px, rgba(210, 245, 255, 0.09) 70px 110px, transparent 110px 210px,
+        rgba(210, 245, 255, 0.05) 210px 230px, transparent 230px 330px);
+    -webkit-mask-image: linear-gradient(to bottom, #000 0%, transparent 85%);
+    mask-image: linear-gradient(to bottom, #000 0%, transparent 85%);
+    opacity: calc(1 - var(--depth) * 1.6);
+    transform-origin: 50% 0;
+    animation: cr-rays 16s ease-in-out infinite alternate;
+    transition: opacity 2.6s ease;
+}
+@keyframes cr-rays { from { transform: skewX(-4deg); } to { transform: skewX(5deg) translateX(3%); } }
+
+/* Marine snow drifting UP past you: the feeling of sinking. Each layer is
+   taller than the screen by a whole number of tiles, so the loop is seamless. */
+.cr-snow {
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 0;
+    animation: cr-snow linear infinite;
+}
+.cr-snow-a {
+    height: calc(100% + 880px);
+    background-image:
+        radial-gradient(1.6px 1.6px at 24px 40px, rgba(220, 240, 250, 0.55), transparent),
+        radial-gradient(1.2px 1.2px at 130px 150px, rgba(220, 240, 250, 0.4), transparent),
+        radial-gradient(1px 1px at 70px 190px, rgba(220, 240, 250, 0.45), transparent),
+        radial-gradient(2px 2px at 160px 80px, rgba(220, 240, 250, 0.25), transparent);
+    background-size: 190px 220px;
+    animation-duration: 46s;
+    --shift: -880px;
+    opacity: calc(0.45 + var(--depth) * 0.55);
+}
+.cr-snow-b {
+    height: calc(100% + 900px);
+    background-image:
+        radial-gradient(2.4px 2.4px at 60px 90px, rgba(200, 230, 245, 0.35), transparent),
+        radial-gradient(1.4px 1.4px at 230px 240px, rgba(200, 230, 245, 0.3), transparent);
+    background-size: 290px 300px;
+    animation-duration: 28s;
+    --shift: -900px;
+    opacity: calc(0.3 + var(--depth) * 0.7);
+}
+@keyframes cr-snow { to { transform: translateY(var(--shift)); } }
+
+/* Streaks that rush upward for a moment each time you sink a zone. */
+.cr-streaks {
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 0;
+    height: 300%;
+    background-image:
+        linear-gradient(to bottom, transparent, rgba(200, 235, 250, 0.22) 45%, transparent),
+        linear-gradient(to bottom, transparent, rgba(200, 235, 250, 0.14) 50%, transparent);
+    background-size: 2px 180px, 1px 120px;
+    background-position: 13% 0, 61% 40px;
+    background-repeat: repeat;
+    opacity: 0;
+}
+.cr-sea.plunge .cr-streaks { animation: cr-plunge 1.7s cubic-bezier(0.3, 0, 0.2, 1); }
+@keyframes cr-plunge {
+    0%   { opacity: 0; transform: translateY(0); }
+    25%  { opacity: 1; }
+    100% { opacity: 0; transform: translateY(-66%); }
+}
+
+/* A few bubbles always rising. */
+.cr-bubbles span {
+    position: absolute;
+    bottom: -20px;
+    width: var(--size);
+    height: var(--size);
+    border-radius: 50%;
+    border: 1px solid rgba(220, 245, 255, 0.45);
+    background: radial-gradient(circle at 30% 30%, rgba(255, 255, 255, 0.5), transparent 60%);
+    animation: cr-bubble linear infinite;
+}
+@keyframes cr-bubble {
+    0%   { transform: translate(0, 0); opacity: 0; }
+    10%  { opacity: 1; }
+    50%  { transform: translate(14px, -55vh); }
+    100% { transform: translate(-6px, -112vh); opacity: 0.2; }
+}
+
+/* Darkness closing in from the edges: deeper = darker, and it tightens as the
+   clock runs down (--pressure). Only transform changes, so it stays smooth. */
+.cr-vignette {
+    position: absolute;
+    inset: -40%;
+    background: radial-gradient(closest-side, transparent 58%, rgba(0, 3, 8, 0.94) 100%);
+    opacity: calc(0.55 + var(--depth) * 0.45);
+    transform: scale(calc(1.55 - var(--pressure) * 0.6));
+    transition: transform 0.3s linear, opacity 2.6s ease;
+}
+/* The crimson alarm glow for the last seconds. */
+.cr-alarm {
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse at center, transparent 45%, rgba(190, 20, 40, 0.55) 100%);
+    opacity: 0;
+}
+.cr-sea.urgent .cr-alarm   { animation: cr-alarm 1s ease-out infinite; }
+.cr-sea.critical .cr-alarm { animation-duration: 0.5s; }
+@keyframes cr-alarm { 0% { opacity: 0.95; } 100% { opacity: 0.15; } }
+
+/* ==========================================================================
+   2. The game column
+   ========================================================================== */
 .crillion {
-    /* ---- Palette ---- */
-    --cr-crimson: #a51c30;        /* Harvard crimson: primary */
-    --cr-crimson-dark: #7a1424;
-    --cr-crimson-deep: #5c0f1b;   /* timer in the last 5 seconds */
-    --cr-paper: #faf6ec;          /* warm ivory background */
-    --cr-card: #fffdf7;
-    --cr-line: #e6dccb;
-    --cr-ink: #2b2b2b;            /* deep charcoal text */
-    --cr-muted: #6b645c;
-    --cr-gold: #b8963e;           /* muted gold highlights */
-    --cr-river: #5d7f93;
-    --cr-river-light: #8fadbd;
+    --cr-crimson: #a51c30;
+    --cr-crimson-hot: #e0364f;
+    --cr-ivory: #f4ecdb;
+    --cr-text: #e3ecf0;
+    --cr-muted: rgba(205, 222, 230, 0.66);
+    --cr-line: rgba(170, 210, 228, 0.16);
+    --cr-sea-glow: #7fd3dc;
+    --cr-gold: #f0c96a;
+    --cr-glass: rgba(5, 20, 31, 0.72);
 
-    /* ---- Tier colors (match the share emoji ⬜🟨🟧🟥💎) ---- */
-    --tier-tourist: #e4ded2;
-    --tier-first_year: #ecc94b;
-    --tier-concentrator: #e2873a;
-    --tier-thesis: var(--cr-crimson);
-    --tier-crillion: #5fb3c9;
-    --tier-miss: #b9b2a8;
+    /* Tier colors: warmer and brighter the rarer the answer. */
+    --tier-tourist: #9fb4be;
+    --tier-first_year: #5fc4cc;
+    --tier-concentrator: #f0b54a;
+    --tier-thesis: #e0364f;
+    --tier-professor: #b48cff;
+    --tier-crillion: #fff4d6;
+    --tier-miss: rgba(205, 222, 230, 0.4);
 
-    --cr-serif: "EB Garamond", Garamond, Georgia, "Times New Roman", serif;
-    --cr-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    --cr-serif: "Crimson Pro", "Crimson Text", Georgia, "Times New Roman", serif;
+    --cr-sans: "Libre Franklin", system-ui, -apple-system, "Segoe UI", Arial, sans-serif;
 
-    max-width: 560px;
+    max-width: 600px;
     margin: 0 auto;
-    padding: 1rem 0.75rem 2.5rem;
-    color: var(--cr-ink);
+    padding: 0.5rem 0.9rem 3rem;
+    color: var(--cr-text);
     font-family: var(--cr-sans);
     box-sizing: border-box;
 }
 .crillion *, .crillion *::before, .crillion *::after { box-sizing: border-box; }
+.crillion [hidden] { display: none !important; }
 
-/* Frosted-glass surfaces over the shared river background. */
 .cr-panel, .cr-card {
-    background: rgba(255, 253, 247, 0.8);
-    -webkit-backdrop-filter: blur(10px) saturate(1.1);
-    backdrop-filter: blur(10px) saturate(1.1);
-    box-shadow: 0 10px 30px rgba(40, 40, 60, 0.13);
-}
-.cr-panel {
-    padding: 0 1rem 0.9rem;
-    margin-bottom: 1rem;
-    border: 1px solid rgba(255, 255, 255, 0.6);
+    background: var(--cr-glass);
+    -webkit-backdrop-filter: blur(14px) saturate(1.2);
+    backdrop-filter: blur(14px) saturate(1.2);
+    border: 1px solid var(--cr-line);
     border-radius: 16px;
-    overflow: hidden;                 /* round the brick band's corners */
+    box-shadow: 0 24px 60px -20px rgba(0, 0, 0, 0.7), inset 0 1px 0 rgba(255, 255, 255, 0.06);
 }
 
-/* ---------- Brick band: a faint, original Harvard-brick texture (inline SVG tile) ---------- */
-.cr-bricks {
-    height: 22px;
-    margin: 0 -1rem;
-    opacity: 0.55;
-    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='16'%3E%3Cg stroke='%23efe4d3' stroke-width='1.2'%3E%3Crect x='0' y='0' width='16' height='8' fill='%23a3452f'/%3E%3Crect x='16' y='0' width='16' height='8' fill='%23964029'/%3E%3Crect x='-8' y='8' width='16' height='8' fill='%23984330'/%3E%3Crect x='8' y='8' width='16' height='8' fill='%23ab4b33'/%3E%3Crect x='24' y='8' width='16' height='8' fill='%23984330'/%3E%3C/g%3E%3C/svg%3E");
-    background-size: 32px 16px;
-    border-bottom: 3px solid var(--cr-crimson);
+/* Small uppercase labels used everywhere. */
+.cr-kicker, .cr-label {
+    margin: 0;
+    font-size: 0.7rem;
+    font-weight: 800;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--cr-sea-glow);
 }
 
 /* ---------- Header ---------- */
-.cr-header { text-align: center; padding-top: 0.75rem; }
+.cr-panel { padding: 1.3rem 1.3rem 1.1rem; margin-bottom: 1rem; }
+.cr-header { text-align: center; }
 .cr-header h1 {
+    margin: 0.15rem 0 0;
     font-family: var(--cr-serif);
-    font-weight: 700;
-    font-size: clamp(2.4rem, 11vw, 3.2rem);
-    letter-spacing: 0.02em;
-    color: var(--cr-crimson);
-    margin: 0;
-    line-height: 1.1;
+    font-weight: 800;
+    font-size: clamp(2.6rem, 11vw, 3.4rem);
+    line-height: 1;
+    letter-spacing: 0.01em;
+    color: var(--cr-ivory);
+    text-shadow: 0 0 28px rgba(127, 211, 220, 0.35), 0 2px 0 rgba(0, 0, 0, 0.4);
 }
-.cr-tagline { margin: 0.35rem auto 0; max-width: 30em; font-size: 0.92rem; color: var(--cr-muted); }
-.cr-date {
-    margin: 0.35rem 0 0;
+.cr-tagline {
+    margin: 0.5rem auto 0;
+    max-width: 32em;
     font-family: var(--cr-serif);
-    font-size: 1.05rem;
-    color: var(--cr-gold);
-    font-weight: 600;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
-}
-
-/* ---------- River progress ---------- */
-.cr-river { margin: 1rem 0 0.75rem; }
-.cr-water {
-    --progress: 0;                       /* 0 to 1, set by crillion.js from the score */
-    position: relative;
-    height: 40px;
-    border-radius: 20px;
-    background:
-        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='10'%3E%3Cpath d='M0 5 Q10 1 20 5 T40 5' fill='none' stroke='%23ffffff' stroke-opacity='.35' stroke-width='1.2'/%3E%3C/svg%3E") repeat-x 0 60% / 40px 10px,
-        linear-gradient(180deg, var(--cr-river-light), var(--cr-river));
-    box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.15);
-    overflow: hidden;
-}
-/* The track spans the water minus one shell width (72px) and the 6px margins.
-   Moving it by --progress x its own width glides the shell from the left edge
-   (Weld) to the right edge (Head of the Charles), animating only transform. */
-.cr-shell-track {
-    position: absolute;
-    top: 6px;
-    left: 6px;
-    width: calc(100% - 72px - 12px);
-    height: 28px;
-    transform: translateX(calc(var(--progress) * 100%));
-    transition: transform 1.2s cubic-bezier(0.3, 0.1, 0.2, 1);
-}
-.cr-shell {
-    position: absolute;
-    top: 0;
-    left: 0;
-    width: 72px;
-    height: 28px;
-    animation: cr-bob 2.6s ease-in-out infinite;
-}
-@keyframes cr-bob { 50% { transform: translateY(1.5px); } }
-.cr-river-labels {
-    display: flex;
-    justify-content: space-between;
-    margin-top: 0.3rem;
-    font-family: var(--cr-serif);
-    font-size: 0.85rem;
     font-style: italic;
+    font-size: 1.02rem;
+    line-height: 1.4;
     color: var(--cr-muted);
 }
-.cr-progress-row { display: flex; align-items: center; justify-content: space-between; margin-top: 0.4rem; }
-.cr-dots { display: flex; gap: 6px; list-style: none; padding: 0; margin: 0; }
-.cr-dot {
-    width: 16px;
-    height: 16px;
-    border-radius: 50%;
-    border: 2px solid var(--cr-line);
-    background: var(--cr-card);
+
+/* ---------- Depth gauge + score ---------- */
+.cr-gauge {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 1rem;
+    margin-top: 1.1rem;
+    padding-top: 0.9rem;
+    border-top: 1px solid var(--cr-line);
 }
-.cr-dot.current { border-color: var(--cr-crimson); }
-.cr-dot.tier-tourist      { background: var(--tier-tourist);      border-color: #cfc7b8; }
-.cr-dot.tier-first_year   { background: var(--tier-first_year);   border-color: var(--tier-first_year); }
-.cr-dot.tier-concentrator { background: var(--tier-concentrator); border-color: var(--tier-concentrator); }
-.cr-dot.tier-thesis       { background: var(--tier-thesis);       border-color: var(--tier-thesis); }
-.cr-dot.tier-crillion     { background: var(--tier-crillion);     border-color: var(--cr-gold); }
-.cr-dot.tier-miss         { background: var(--tier-miss);         border-color: var(--tier-miss); }
-.cr-score { margin: 0; font-family: var(--cr-serif); font-size: 1.4rem; font-weight: 700; color: var(--cr-crimson); }
-.cr-score small { font-size: 0.95rem; color: var(--cr-muted); font-weight: 500; }
-
-/* ---------- Cards (one screen at a time) ---------- */
-.cr-card {
-    border: 1px solid rgba(230, 220, 203, 0.8);
-    border-top: 4px solid var(--cr-crimson);
-    border-radius: 12px;
-    padding: 1.25rem;
-}
-.cr-card[hidden] { display: none; }
-
-/* Each screen, and each new prompt, slides in (crillion.js replays .cr-enter). */
-.cr-enter { animation: cr-enter 0.38s cubic-bezier(0.2, 0.7, 0.2, 1) backwards; }
-@keyframes cr-enter { from { opacity: 0; transform: translateX(22px); } }
-.cr-card h2 { font-family: var(--cr-serif); font-weight: 600; margin: 0 0 0.75rem; font-size: 1.5rem; }
-.cr-rules { padding-left: 1.2rem; margin: 0 0 1rem; line-height: 1.5; }
-
-.cr-tiers { width: 100%; border-collapse: collapse; margin-bottom: 1.25rem; font-size: 0.95rem; }
-.cr-tiers td { padding: 0.35rem 0.4rem; border-bottom: 1px solid var(--cr-line); }
-.cr-tiers td:first-child { width: 2rem; text-align: center; }
-.cr-tiers td:last-child { text-align: right; font-weight: 700; color: var(--cr-crimson); }
-
-.cr-btn {
-    display: block;
-    width: 100%;
-    padding: 0.85rem 1rem;
-    border: none;
-    border-radius: 10px;
-    background: var(--cr-crimson);
-    color: #fff;
-    font-size: 1.05rem;
+.cr-readout { margin: 0; display: flex; flex-direction: column; gap: 0.1rem; }
+.cr-readout-right { text-align: right; align-items: flex-end; }
+.cr-readout-num { font-family: var(--cr-serif); line-height: 1; }
+.cr-readout-num strong {
+    font-size: 2rem;
     font-weight: 700;
+    color: var(--cr-ivory);
+    font-variant-numeric: tabular-nums;
+}
+.cr-readout-right strong { color: var(--cr-gold); }
+.cr-readout-num small { font-size: 0.95rem; color: var(--cr-muted); }
+.cr-zone {
+    font-family: var(--cr-serif);
+    font-style: italic;
+    font-size: 0.95rem;
+    color: var(--cr-muted);
+}
+.cr-zone.changed { animation: cr-zone 1.4s ease-out; }
+@keyframes cr-zone { 0% { color: var(--cr-sea-glow); letter-spacing: 0.08em; } 100% { letter-spacing: 0; } }
+
+
+/* ---------- In a game, the header shrinks to one slim bar (no scrolling needed) ---------- */
+.crillion:not(.at-start) .cr-panel {
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    grid-template-areas: "depth title score" "dots dots dots";
+    align-items: center;
+    column-gap: 0.75rem;
+    padding: 0.75rem 1.1rem 0.85rem;
+    margin-bottom: 0.75rem;
+}
+.crillion:not(.at-start) .cr-header,
+.crillion:not(.at-start) .cr-gauge { display: contents; }
+.crillion:not(.at-start) .cr-header .cr-kicker,
+.crillion:not(.at-start) .cr-tagline { display: none; }
+.crillion:not(.at-start) .cr-header h1 {
+    grid-area: title;
+    font-size: clamp(1.6rem, 6.5vw, 2.1rem);
+    text-shadow: 0 0 18px rgba(127, 211, 220, 0.35);
+}
+.crillion:not(.at-start) .cr-readout { grid-area: depth; }
+.crillion:not(.at-start) .cr-readout-right { grid-area: score; }
+.crillion:not(.at-start) .cr-readout-num strong { font-size: 1.55rem; }
+.crillion:not(.at-start) .cr-label { font-size: 0.62rem; }
+.crillion:not(.at-start) .cr-dots { grid-area: dots; margin-top: 0.6rem; }
+
+/* One mark per prompt, strung along a line that fills as you sink. */
+.cr-dots {
+    --done: 0;
+    position: relative;
+    display: flex;
+    justify-content: space-between;
+    list-style: none;
+    margin: 0.9rem 0 0;
+    padding: 0;
+}
+.cr-dots::before, .cr-dots::after {
+    content: "";
+    position: absolute;
+    left: 11px;
+    right: 11px;
+    top: 50%;
+    height: 2px;
+    margin-top: -1px;
+    background: var(--cr-line);
+}
+.cr-dots::after {
+    background: linear-gradient(90deg, var(--cr-sea-glow), var(--cr-gold));
+    transform-origin: left;
+    transform: scaleX(var(--done));
+    transition: transform 1.2s cubic-bezier(0.3, 0.1, 0.2, 1);
+}
+.cr-dot { position: relative; z-index: 1; display: flex; border-radius: 50%; background: #06151f; }
+.cr-dot .cr-mark { --mark: 22px; }
+.cr-dot.current .cr-mark {
+    border-color: var(--cr-sea-glow);
+    box-shadow: 0 0 0 4px rgba(127, 211, 220, 0.18);
+    animation: cr-current 1.6s ease-in-out infinite;
+}
+@keyframes cr-current { 50% { box-shadow: 0 0 0 7px rgba(127, 211, 220, 0.05); } }
+
+/* ==========================================================================
+   3. Tier marks: a gauge that fills as answers get rarer
+      tourist ◔  first year ◑  concentrator ◕  thesis ●  crillion ✦  miss ○
+   ========================================================================== */
+.cr-mark {
+    --mark: 1.25em;
+    --fill: 0turn;
+    --c: var(--cr-muted);
+    position: relative;
+    display: inline-block;
+    flex: none;
+    width: var(--mark);
+    height: var(--mark);
+    border-radius: 50%;
+    border: 2px solid rgba(205, 222, 230, 0.28);
+    vertical-align: middle;
+}
+.cr-mark[class*="tier-"] {
+    border-color: var(--c);
+    background: conic-gradient(var(--c) var(--fill), transparent 0) content-box;
+    padding: 2px;
+}
+.cr-mark.tier-tourist      { --c: var(--tier-tourist);      --fill: 0.25turn; }
+.cr-mark.tier-first_year   { --c: var(--tier-first_year);   --fill: 0.5turn; }
+.cr-mark.tier-concentrator { --c: var(--tier-concentrator); --fill: 0.75turn; }
+.cr-mark.tier-thesis       { --c: var(--tier-thesis);       --fill: 1turn; box-shadow: 0 0 10px rgba(224, 54, 79, 0.5); }
+.cr-mark.tier-miss         { --c: var(--tier-miss);         --fill: 0turn; border-style: dashed; }
+/* Tenured Professor: full, with an outer ring (like ◉) and a violet glow. */
+.cr-mark.tier-professor {
+    --c: var(--tier-professor);
+    --fill: 1turn;
+    box-shadow: 0 0 0 2px #06151f, 0 0 0 3.5px var(--tier-professor), 0 0 14px rgba(180, 140, 255, 0.7);
+}
+/* One in a Crillion: a glowing pearl with a four-point sparkle. */
+.cr-mark.tier-crillion {
+    border-color: var(--cr-gold);
+    padding: 0;
+    background: radial-gradient(circle at 35% 30%, #fff 0%, #fff4d6 30%, #f0c96a 70%, #b48a2c 100%);
+    box-shadow: 0 0 12px rgba(240, 201, 106, 0.85), 0 0 26px rgba(240, 201, 106, 0.35);
+}
+.cr-mark.tier-crillion::after {
+    content: "";
+    position: absolute;
+    inset: -45%;
+    background: conic-gradient(from 0deg,
+        transparent 0 10%, rgba(255, 244, 214, 0.9) 12.5%, transparent 15% 35%,
+        rgba(255, 244, 214, 0.9) 37.5%, transparent 40% 60%,
+        rgba(255, 244, 214, 0.9) 62.5%, transparent 65% 85%,
+        rgba(255, 244, 214, 0.9) 87.5%, transparent 90%);
+    -webkit-mask: radial-gradient(circle, #000 20%, transparent 70%);
+    mask: radial-gradient(circle, #000 20%, transparent 70%);
+    animation: cr-sparkle 6s linear infinite;
+}
+@keyframes cr-sparkle { to { transform: rotate(1turn); } }
+
+/* ==========================================================================
+   4. Cards
+   ========================================================================== */
+.cr-card { position: relative; padding: 1.4rem 1.4rem 1.5rem; overflow: hidden; }
+.cr-card h2 {
+    margin: 0.3rem 0 0.9rem;
+    font-family: var(--cr-serif);
+    font-weight: 700;
+    font-size: 1.75rem;
+    line-height: 1.15;
+    color: var(--cr-ivory);
+}
+
+/* Each screen sinks in from above. */
+.cr-enter { animation: cr-enter 0.55s cubic-bezier(0.2, 0.7, 0.2, 1) backwards; }
+@keyframes cr-enter { from { opacity: 0; transform: translateY(-18px); filter: blur(4px); } }
+
+/* ---------- Buttons ---------- */
+.cr-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    width: 100%;
+    padding: 0.95rem 1.2rem;
+    border: none;
+    border-radius: 12px;
+    background: linear-gradient(180deg, #b8233a, var(--cr-crimson));
+    color: #fff;
+    font: 800 0.95rem var(--cr-sans);
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
     cursor: pointer;
     touch-action: manipulation;
-    transition: transform 0.12s ease, box-shadow 0.12s ease, background 0.15s ease;
+    box-shadow: 0 8px 22px -8px rgba(224, 54, 79, 0.7), inset 0 1px 0 rgba(255, 255, 255, 0.18);
+    transition: transform 0.12s ease, box-shadow 0.15s ease, filter 0.15s ease;
 }
-.cr-btn:hover { background: var(--cr-crimson-dark); }
-/* Buttons lift on hover (mouse only) and press down when clicked or tapped. */
 @media (hover: hover) {
-    .cr-btn:hover { transform: translateY(-2px); box-shadow: 0 6px 14px rgba(165, 28, 48, 0.28); }
+    .cr-btn:hover { transform: translateY(-2px); filter: brightness(1.08); box-shadow: 0 12px 28px -8px rgba(224, 54, 79, 0.85); }
 }
-.cr-btn:active { transform: translateY(1px) scale(0.98); box-shadow: none; }
-.cr-btn:focus-visible { outline: 3px solid var(--cr-gold); outline-offset: 2px; }
+.cr-btn:active { transform: translateY(1px) scale(0.98); }
+.cr-btn:focus-visible { outline: 3px solid var(--cr-gold); outline-offset: 3px; }
+.cr-btn span { transition: transform 0.2s; }
+.cr-btn:hover span { transform: translateY(3px); }
 
-/* ---------- Prompt screen ---------- */
-.cr-meta { display: flex; justify-content: space-between; align-items: center; font-size: 0.85rem; color: var(--cr-muted); }
-.cr-chip {
-    padding: 0.15rem 0.6rem;
+
+/* ==========================================================================
+   4b. The landing screen: one screen, no scrolling, then "Begin descent"
+   ========================================================================== */
+.crillion.at-start .cr-panel { display: none; }
+body:has(.crillion.at-start) footer { display: none; }
+
+.cr-start {
+    min-height: calc(100svh - 150px);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: clamp(0.6rem, 2.2vh, 1.2rem);
+    padding: 0.5rem 0 1.5rem;
+    text-align: center;
+}
+.cr-start .cr-kicker { text-shadow: 0 1px 8px rgba(0, 20, 30, 0.6); }
+.cr-start-title {
+    margin: 0;
+    font-family: var(--cr-serif);
+    font-weight: 900;
+    font-size: clamp(4rem, 17vw, 7.5rem);
+    line-height: 0.9;
+    letter-spacing: -0.01em;
+    color: var(--cr-ivory);
+    text-shadow: 0 0 40px rgba(127, 211, 220, 0.45), 0 4px 0 rgba(0, 0, 0, 0.25);
+    animation: cr-float 6s ease-in-out infinite;
+}
+@keyframes cr-float { 50% { transform: translateY(-6px); } }
+.cr-start-tagline {
+    margin: 0;
+    font-family: var(--cr-serif);
+    font-style: italic;
+    font-size: clamp(1.2rem, 4.4vw, 1.55rem);
+    color: rgba(236, 244, 247, 0.85);
+    text-shadow: 0 1px 10px rgba(0, 20, 30, 0.6);
+}
+.cr-start-facts {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.45rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+.cr-start-facts li {
+    padding: 0.35rem 0.85rem;
     border-radius: 999px;
-    font-size: 0.75rem;
-    font-weight: 700;
-    text-transform: uppercase;
-    letter-spacing: 0.06em;
-    border: 1px solid var(--cr-gold);
-    color: var(--cr-gold);
+    background: rgba(4, 22, 34, 0.55);
+    border: 1px solid var(--cr-line);
+    font-size: 0.82rem;
+    color: var(--cr-text);
 }
-.cr-chip.hard { border-color: var(--cr-crimson); color: var(--cr-crimson); }
-.cr-prompt { font-size: clamp(1.45rem, 6.5vw, 1.9rem) !important; line-height: 1.25; margin: 0.6rem 0 1rem !important; min-height: 2.5em; }
+.cr-start-facts strong { color: var(--cr-gold); }
 
-/* Timer: a crimson bar that shrinks, turning deeper crimson and pulsing for the last 5 seconds. */
-.cr-timer { height: 10px; border-radius: 5px; background: var(--cr-line); overflow: hidden; }
+/* The six tiers as a compact grid: shallow to deep. */
+.cr-start-tiers {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 0.45rem;
+    width: 100%;
+    max-width: 540px;
+    margin: 0.2rem 0 0;
+    padding: 0.7rem;
+    list-style: none;
+    border-radius: 16px;
+    background: var(--cr-glass);
+    -webkit-backdrop-filter: blur(12px);
+    backdrop-filter: blur(12px);
+    border: 1px solid var(--cr-line);
+}
+.cr-start-tiers li {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    grid-template-rows: auto auto;
+    column-gap: 0.55rem;
+    align-items: center;
+    padding: 0.45rem 0.55rem;
+    border-radius: 10px;
+    text-align: left;
+}
+.cr-start-tiers .cr-mark { --mark: 1.25rem; grid-row: 1 / span 2; }
+.cr-start-tier-name { font-size: 0.8rem; font-weight: 700; line-height: 1.15; }
+.cr-start-tier-pts { font-family: var(--cr-serif); font-size: 1.05rem; font-weight: 700; color: var(--cr-gold); line-height: 1.1; }
+.cr-start-tiers li.tier-crillion { background: rgba(240, 201, 106, 0.1); box-shadow: inset 0 0 0 1px rgba(240, 201, 106, 0.35); }
+.cr-start-tiers li.tier-crillion .cr-start-tier-pts { text-shadow: 0 0 12px rgba(240, 201, 106, 0.7); }
+.cr-start-note { margin: 0; font-size: 0.78rem; color: var(--cr-muted); }
+
+/* ---------- The "Begin descent" button ---------- */
+.cr-dive-wrap {
+    position: relative;
+    display: inline-grid;
+    place-items: center;
+    margin: clamp(0.5rem, 2vh, 1rem) 0 0.2rem;
+}
+/* Sonar rings pulsing out from the button. */
+.cr-dive-ring {
+    position: absolute;
+    inset: 0;
+    border-radius: 12px;
+    border: 2px solid rgba(255, 110, 130, 0.7);
+    animation: cr-sonar 2.7s cubic-bezier(0.2, 0.6, 0.3, 1) infinite;
+    pointer-events: none;
+}
+.cr-dive-ring:nth-child(2) { animation-delay: 0.9s; }
+.cr-dive-ring:nth-child(3) { animation-delay: 1.8s; }
+@keyframes cr-sonar {
+    0%   { opacity: 0.85; transform: scale(1); }
+    100% { opacity: 0; transform: scale(1.18, 1.75); }
+}
+.cr-dive {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.8rem;
+    padding: 1.2rem 2.4rem 1.2rem 2.7rem;
+    border: none;
+    border-radius: 10px;
+    overflow: hidden;
+    cursor: pointer;
+    touch-action: manipulation;
+    color: #fff;
+    font: 800 clamp(1rem, 4vw, 1.2rem) var(--cr-sans);
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    background: linear-gradient(135deg, #ff5a72 0%, #e0364f 30%, #a51c30 70%, #7a1424 100%);
+    box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.35),
+        inset 0 -3px 0 rgba(0, 0, 0, 0.2),
+        0 12px 30px -8px rgba(224, 54, 79, 0.9),
+        0 0 46px rgba(224, 54, 79, 0.45);
+    animation: cr-breathe 2.7s ease-in-out infinite;
+    transition: transform 0.2s cubic-bezier(0.2, 0.9, 0.3, 1.4), filter 0.2s;
+}
+@keyframes cr-breathe {
+    50% { box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.35), inset 0 -3px 0 rgba(0, 0, 0, 0.2),
+                      0 16px 40px -8px rgba(224, 54, 79, 1), 0 0 70px rgba(224, 54, 79, 0.7); }
+}
+/* A shine that sweeps across every few seconds. */
+.cr-dive-shine {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(105deg, transparent 30%, rgba(255, 255, 255, 0.55) 48%, rgba(255, 255, 255, 0.15) 55%, transparent 70%);
+    transform: translateX(-120%);
+    animation: cr-shine 3.4s ease-in-out infinite;
+}
+@keyframes cr-shine { 0%, 15% { transform: translateX(-120%); } 55%, 100% { transform: translateX(120%); } }
+/* Fizz: little bubbles rising inside the button. */
+.cr-dive-bubbles i {
+    position: absolute;
+    bottom: -8px;
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    border: 1px solid rgba(255, 255, 255, 0.7);
+    animation: cr-fizz 2.2s ease-in infinite;
+    opacity: 0;
+}
+.cr-dive-bubbles i:nth-child(1) { left: 12%; animation-delay: 0s; }
+.cr-dive-bubbles i:nth-child(2) { left: 28%; animation-delay: 0.7s; width: 4px; height: 4px; }
+.cr-dive-bubbles i:nth-child(3) { left: 46%; animation-delay: 1.3s; }
+.cr-dive-bubbles i:nth-child(4) { left: 63%; animation-delay: 0.4s; width: 5px; height: 5px; }
+.cr-dive-bubbles i:nth-child(5) { left: 79%; animation-delay: 1.7s; width: 4px; height: 4px; }
+.cr-dive-bubbles i:nth-child(6) { left: 90%; animation-delay: 1s; }
+@keyframes cr-fizz {
+    0%   { opacity: 0; transform: translateY(0); }
+    20%  { opacity: 1; }
+    100% { opacity: 0; transform: translateY(-60px) translateX(4px); }
+}
+.cr-dive-label, .cr-dive-arrow { position: relative; }
+.cr-dive-arrow {
+    display: inline-grid;
+    place-items: center;
+    width: 1.9rem;
+    height: 1.9rem;
+    border-radius: 6px;
+    background: rgba(255, 255, 255, 0.18);
+    font-size: 1.1rem;
+    letter-spacing: 0;
+    animation: cr-bob 1.3s ease-in-out infinite;
+}
+@keyframes cr-bob { 50% { transform: translateY(4px); } }
+@media (hover: hover) {
+    .cr-dive:hover { transform: translateY(-3px) scale(1.06); filter: brightness(1.1) saturate(1.1); }
+    .cr-dive:hover .cr-dive-bubbles i { animation-duration: 1s; }
+    .cr-dive:hover .cr-dive-arrow { animation-duration: 0.6s; }
+}
+.cr-dive:active { transform: scale(0.95); filter: brightness(0.95); }
+.cr-dive:focus-visible { outline: 3px solid var(--cr-gold); outline-offset: 5px; }
+
+/* ==========================================================================
+   5. The prompt: water rising, air running out
+   ========================================================================== */
+.cr-play { transition: border-color 0.3s, box-shadow 0.3s; }
+.cr-play-inner { position: relative; z-index: 1; }
+
+.cr-flood {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 100%;
+    background: linear-gradient(to top, rgba(4, 40, 60, 0.95), rgba(25, 105, 135, 0.5));
+    transform: translateY(100%);      /* crillion.js raises it as time runs out */
+    will-change: transform;
+}
+.cr-flood::after {                  /* crimson tint for the last seconds */
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to top, rgba(90, 8, 22, 0.95), rgba(190, 30, 55, 0.45));
+    opacity: 0;
+    transition: opacity 0.6s;
+}
+.cr-flood-wave {
+    position: absolute;
+    left: 0;
+    bottom: 100%;
+    width: 200%;
+    height: 14px;
+    margin-bottom: -1px;
+    fill: rgba(25, 105, 135, 0.5);
+    animation: cr-wave 2.4s linear infinite;
+}
+@keyframes cr-wave { to { transform: translateX(-50%); } }
+
+.cr-meta { display: flex; align-items: center; gap: 0.6rem; }
+.cr-meta .cr-label { margin-right: auto; }
+.cr-chip {
+    padding: 0.2rem 0.65rem;
+    border-radius: 999px;
+    font-size: 0.68rem;
+    font-weight: 800;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    border: 1px solid var(--cr-sea-glow);
+    color: var(--cr-sea-glow);
+}
+.cr-chip:empty { display: none; }
+.cr-chip.medium { border-color: var(--cr-gold); color: var(--cr-gold); }
+.cr-chip.hard { border-color: var(--cr-crimson-hot); color: var(--cr-crimson-hot); }
+.cr-sound {
+    padding: 0.2rem 0.6rem;
+    border: 1px solid var(--cr-line);
+    border-radius: 999px;
+    background: none;
+    color: var(--cr-muted);
+    font: 700 0.66rem var(--cr-sans);
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    cursor: pointer;
+}
+.cr-sound[aria-pressed="false"] { opacity: 0.6; text-decoration: line-through; }
+
+.cr-prompt-row { display: flex; align-items: flex-start; gap: 1rem; margin: 0.9rem 0 1.1rem; }
+.cr-prompt {
+    flex: 1;
+    margin: 0 !important;
+    min-height: 2.4em;
+    font-size: clamp(1.55rem, 6.4vw, 2.1rem) !important;
+    line-height: 1.2 !important;
+}
+.cr-clock {
+    flex: none;
+    margin: -0.2rem 0 0;
+    min-width: 2.2ch;
+    text-align: right;
+    font-family: var(--cr-serif);
+    font-size: clamp(2.8rem, 12vw, 3.8rem);
+    font-weight: 700;
+    line-height: 1;
+    font-variant-numeric: tabular-nums;
+    color: var(--cr-ivory);
+    transition: color 0.3s;
+}
+.cr-clock span { display: inline-block; }
+.cr-clock span.beat { animation: cr-beat 0.45s cubic-bezier(0.2, 0.9, 0.3, 1.3); }
+@keyframes cr-beat { 30% { transform: scale(1.28); } }
+
+.cr-air { display: flex; align-items: center; gap: 0.7rem; margin-bottom: 1.1rem; }
+.cr-timer {
+    flex: 1;
+    height: 8px;
+    border-radius: 4px;
+    background: rgba(255, 255, 255, 0.08);
+    overflow: hidden;
+}
 .cr-timer-bar {
     height: 100%;
     width: 100%;
-    background: var(--cr-crimson);
-    transform-origin: left center;   /* crillion.js shrinks it with transform: scaleX() */
+    border-radius: 4px;
+    background: linear-gradient(90deg, var(--cr-sea-glow), #b4eef2);
+    box-shadow: 0 0 12px rgba(127, 211, 220, 0.7);
+    transform-origin: left center;
     will-change: transform;
+    transition: background 0.4s;
 }
-.cr-timer.urgent .cr-timer-bar { background: var(--cr-crimson-deep); animation: cr-pulse 0.5s ease-in-out infinite alternate; }
-@keyframes cr-pulse { to { opacity: 0.6; } }
-.cr-seconds { text-align: right; margin: 0.25rem 0 0.75rem; font-size: 0.85rem; color: var(--cr-muted); font-variant-numeric: tabular-nums; }
-.cr-timer.urgent + .cr-seconds { color: var(--cr-crimson-deep); font-weight: 700; }
 
-.cr-form { display: flex; gap: 0.5rem; }
+/* Under 10 seconds: amber. Under 5: crimson, the heartbeat starts. Under 3: the card shakes. */
+.cr-play.warn .cr-clock { color: var(--cr-gold); }
+.cr-play.warn .cr-timer-bar { background: linear-gradient(90deg, #f0b54a, #ffe1a1); box-shadow: 0 0 12px rgba(240, 181, 74, 0.7); }
+.cr-play.urgent { border-color: rgba(224, 54, 79, 0.6); box-shadow: 0 0 0 1px rgba(224, 54, 79, 0.4), 0 0 40px -6px rgba(224, 54, 79, 0.6); }
+.cr-play.urgent .cr-clock { color: var(--cr-crimson-hot); text-shadow: 0 0 18px rgba(224, 54, 79, 0.8); }
+.cr-play.urgent .cr-timer-bar { background: var(--cr-crimson-hot); box-shadow: 0 0 14px rgba(224, 54, 79, 0.9); }
+.cr-play.urgent .cr-flood::after { opacity: 1; }
+.cr-play.urgent .cr-flood-wave { fill: rgba(190, 30, 55, 0.45); }
+.cr-play.critical { animation: cr-tremble 0.18s linear infinite; }
+@keyframes cr-tremble {
+    25% { transform: translate(0.6px, -0.6px); }
+    50% { transform: translate(-0.6px, 0.4px); }
+    75% { transform: translate(0.4px, 0.6px); }
+}
+
+.cr-form { display: flex; gap: 0.55rem; }
 .cr-input {
     flex: 1;
     min-width: 0;
-    padding: 0.8rem 0.9rem;
-    font-size: 1.1rem;             /* >= 16px: no zoom-on-focus on iPhone */
-    border: 2px solid var(--cr-line);
-    border-radius: 10px;
-    background: #fff;
-    color: var(--cr-ink);
+    padding: 0.9rem 1rem;
+    font-size: 1.15rem;              /* >= 16px: no zoom-on-focus on iPhone */
+    font-family: var(--cr-sans);
+    border: 2px solid transparent;
+    border-radius: 12px;
+    background: rgba(250, 247, 240, 0.96);
+    color: #0b1a24;
+    box-shadow: inset 0 2px 6px rgba(0, 0, 0, 0.12);
 }
-.cr-input:focus { outline: none; border-color: var(--cr-crimson); }
-.cr-form .cr-btn { width: auto; padding: 0.8rem 1.1rem; }
+.cr-input::placeholder { color: #7d8a92; }
+.cr-input:focus { outline: none; border-color: var(--cr-sea-glow); box-shadow: 0 0 0 4px rgba(127, 211, 220, 0.25); }
+.cr-play.urgent .cr-input:focus { border-color: var(--cr-crimson-hot); box-shadow: 0 0 0 4px rgba(224, 54, 79, 0.3); }
+.cr-form .cr-btn { width: auto; padding: 0.9rem 1.3rem; }
 .cr-input.shake { animation: cr-shake 0.35s; }
-@keyframes cr-shake { 25% { transform: translateX(-5px); } 75% { transform: translateX(5px); } }
+@keyframes cr-shake { 25% { transform: translateX(-6px); } 75% { transform: translateX(6px); } }
 
-/* ---------- Feedback between prompts ---------- */
-.cr-between { text-align: center; }
-.cr-feedback-emoji { font-size: 2.6rem; margin: 0; line-height: 1.2; }
+/* The whole card dims and blurs when air runs out. */
+.cr-play.drowned .cr-play-inner { animation: cr-drown 0.6s ease-in forwards; }
+@keyframes cr-drown { to { opacity: 0.25; filter: blur(3px); } }
 
-/* Tier emoji pop in: the big one between prompts, and the badges on the results list. */
-.cr-pop, .cr-badge { animation: cr-pop 0.45s cubic-bezier(0.2, 0.9, 0.3, 1.4) backwards; }
-.cr-badge { display: inline-block; }
+/* ==========================================================================
+   6. Between prompts: the sounding (a light sinks past each tier)
+   ========================================================================== */
+.cr-between { text-align: center; padding-top: 1.6rem; cursor: default; }
+.cr-between.revealing { cursor: pointer; }
+.cr-between h2 { margin: 0.35rem 0 0; font-size: 1.9rem; transition: color 0.4s; }
+.cr-between .cr-kicker { min-height: 1em; transition: color 0.4s; }
+
+.cr-sounding {
+    --reach: 0;                       /* 0 to 1: how far down the line is lit */
+    position: relative;
+    max-width: 330px;
+    margin: 1.3rem auto 0.4rem;
+    padding-left: 34px;
+    text-align: left;
+}
+.cr-sounding[hidden] { display: none; }
+/* The line the light sinks along, and the lit part above the light. */
+.cr-sounding::before, .cr-sounding::after {
+    content: "";
+    position: absolute;
+    left: 11px;
+    top: -14px;
+    bottom: 18px;
+    width: 2px;
+    background: var(--cr-line);
+}
+.cr-sounding::after {
+    background: linear-gradient(to bottom, rgba(127, 211, 220, 0.1), var(--cr-sea-glow));
+    transform-origin: top;
+    transform: scaleY(var(--reach));
+    transition: transform var(--step, 0.5s) cubic-bezier(0.5, 0, 0.3, 1);
+}
+.cr-probe {
+    position: absolute;
+    left: 5px;
+    top: -14px;
+    width: 14px;
+    height: 14px;
+    margin-top: -7px;
+    border-radius: 50%;
+    background: radial-gradient(circle at 35% 35%, #fff, var(--cr-sea-glow) 60%);
+    box-shadow: 0 0 12px var(--cr-sea-glow), 0 0 30px rgba(127, 211, 220, 0.5);
+    transform: translateY(var(--y, 0px));
+    transition: transform var(--step, 0.5s) cubic-bezier(0.5, 0, 0.3, 1), opacity 0.4s, background 0.3s;
+    z-index: 2;
+}
+.cr-sounding.fizzle .cr-probe { animation: cr-fizzle 0.9s ease-in forwards; }
+@keyframes cr-fizzle {
+    30% { background: var(--cr-crimson-hot); box-shadow: 0 0 14px var(--cr-crimson-hot); }
+    100% { opacity: 0; transform: translateY(var(--y, 0px)) scale(0.2); background: var(--cr-crimson-hot); }
+}
+.cr-sounding.landed .cr-probe { opacity: 0; }
+
+.cr-levels { list-style: none; margin: 0; padding: 0; }
+.cr-level {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 0.5rem 0.7rem;
+    border-radius: 10px;
+    opacity: 0.28;
+    transition: opacity 0.3s, background 0.3s, transform 0.35s cubic-bezier(0.2, 0.9, 0.3, 1.3);
+}
+.cr-level .cr-mark { --mark: 1.15rem; }
+.cr-level-name { flex: 1; font-weight: 700; font-size: 0.95rem; }
+.cr-level-pts { font-family: var(--cr-serif); font-size: 1.15rem; font-weight: 700; color: var(--cr-gold); }
+.cr-level.passed { opacity: 0.6; }
+.cr-level.ping { animation: cr-ping 0.5s ease-out; }
+@keyframes cr-ping { 0% { background: rgba(127, 211, 220, 0.18); } 100% { background: transparent; } }
+.cr-level.hit {
+    opacity: 1;
+    transform: scale(1.07);
+    background: color-mix(in srgb, var(--c) 16%, transparent);
+    box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--c) 55%, transparent);
+}
+.cr-level.tier-tourist      { --c: var(--tier-tourist); }
+.cr-level.tier-first_year   { --c: var(--tier-first_year); }
+.cr-level.tier-concentrator { --c: var(--tier-concentrator); }
+.cr-level.tier-thesis       { --c: var(--tier-thesis); }
+.cr-level.tier-professor    { --c: var(--tier-professor); }
+.cr-level.tier-crillion     { --c: var(--cr-gold); }
+.cr-level.hit .cr-mark { animation: cr-pop 0.6s cubic-bezier(0.2, 0.9, 0.3, 1.4); }
+/* Golden rays behind the pearl when it lands on One in a Crillion. */
+.cr-level.tier-crillion.hit::before {
+    content: "";
+    position: absolute;
+    left: -2.2rem;
+    top: 50%;
+    width: 6rem;
+    height: 6rem;
+    margin-top: -3rem;
+    background: repeating-conic-gradient(rgba(240, 201, 106, 0.35) 0 6deg, transparent 6deg 24deg);
+    -webkit-mask: radial-gradient(circle, #000 12%, transparent 65%);
+    mask: radial-gradient(circle, #000 12%, transparent 65%);
+    animation: cr-sparkle 12s linear infinite;
+    pointer-events: none;
+}
+
+.cr-pop { animation: cr-pop 0.6s cubic-bezier(0.2, 0.9, 0.3, 1.4) backwards; }
 @keyframes cr-pop {
-    0%   { opacity: 0; transform: scale(0.3); }
-    70%  { opacity: 1; transform: scale(1.15); }
-    100% { transform: scale(1); }
+    0%   { opacity: 0; transform: scale(0.2) rotate(-90deg); }
+    70%  { opacity: 1; transform: scale(1.2) rotate(8deg); }
+    100% { transform: scale(1) rotate(0); }
 }
-.cr-between h2 { margin-bottom: 0.25rem; }
-.cr-feedback-detail { margin: 0 0 1.1rem; color: var(--cr-muted); }
-.cr-between.tier-crillion h2 { color: var(--cr-gold); }
-.cr-between.tier-thesis h2 { color: var(--cr-crimson); }
-.cr-between.tier-miss h2 { color: var(--cr-muted); }
 
-/* ---------- Results ---------- */
-.cr-final { text-align: center; margin: 0; font-family: var(--cr-serif); font-size: 3rem; font-weight: 700; color: var(--cr-crimson); line-height: 1; }
-.cr-final small { font-size: 1.3rem; color: var(--cr-muted); font-weight: 500; }
-.cr-final-line { text-align: center; color: var(--cr-muted); margin: 0.4rem 0 1rem; }
-.cr-result-list { list-style: none; padding: 0; margin: 0 0 1.25rem; }
+.cr-feedback-detail {
+    min-height: 1.2em;
+    margin: 0.5rem 0 0;
+    font-family: var(--cr-serif);
+    font-size: 2.4rem;
+    font-weight: 800;
+    line-height: 1.1;
+    color: var(--cr-gold);
+}
+.cr-feedback-detail.cr-pop { display: block; }
+.cr-after { transition: opacity 0.4s, transform 0.4s; }
+.cr-between.revealing .cr-after { opacity: 0; transform: translateY(8px); pointer-events: none; visibility: hidden; }
+.cr-next-zone {
+    margin: 1.1rem 0 1.2rem;
+    padding-top: 1rem;
+    border-top: 1px solid var(--cr-line);
+    font-family: var(--cr-serif);
+    font-style: italic;
+    color: var(--cr-muted);
+}
+.cr-skip {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0.6rem;
+    margin: 0;
+    font-size: 0.68rem;
+    font-weight: 700;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--cr-muted);
+    opacity: 0;
+    transition: opacity 0.3s;
+    pointer-events: none;
+}
+.cr-between.revealing .cr-skip { opacity: 0.7; }
+
+
+/* ---------- Descent effects ---------- */
+/* The card itself darkens as the light goes deeper (--sink 0 to 1, set per level). */
+.cr-between { --sink: 0; }
+.cr-between::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse at 50% 100%, rgba(0, 0, 0, 0.75), rgba(0, 3, 8, 0.5) 70%);
+    opacity: var(--sink);
+    transition: opacity 0.6s ease;
+    pointer-events: none;
+}
+.cr-between > *:not(.cr-skip) { position: relative; z-index: 1; }
+/* A jolt each time the light hits a level, harder the deeper it is (--jolt in px). */
+.cr-between.jolt { animation: cr-jolt 0.32s ease-out; }
+@keyframes cr-jolt {
+    20% { transform: translateY(var(--jolt, 2px)); }
+    45% { transform: translateY(calc(var(--jolt, 2px) * -0.5)); }
+    70% { transform: translateY(calc(var(--jolt, 2px) * 0.25)); }
+}
+/* A sonar ripple from the light at every level. */
+.cr-ripple {
+    position: absolute;
+    left: 12px;
+    width: 18px;
+    height: 18px;
+    margin: -9px 0 0 -9px;
+    border-radius: 50%;
+    border: 2px solid var(--c, var(--cr-sea-glow));
+    animation: cr-ripple 0.9s ease-out forwards;
+    pointer-events: none;
+    z-index: 1;
+}
+@keyframes cr-ripple { from { opacity: 0.9; transform: scale(0.6); } to { opacity: 0; transform: scale(5); } }
+/* A light sweep across each row as the light passes it. */
+.cr-level { overflow: hidden; }
+.cr-level.tier-crillion.hit { overflow: visible; }
+.cr-level.ping::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(90deg, transparent, color-mix(in srgb, var(--c) 45%, transparent), transparent);
+    animation: cr-sweep 0.55s ease-out forwards;
+    pointer-events: none;
+}
+@keyframes cr-sweep { from { transform: translateX(-100%); } 80% { opacity: 1; } to { transform: translateX(100%); opacity: 0; } }
+.cr-level.tier-crillion.hit::after { display: none; }
+/* "Will it go deeper?": the light trembles before every level after the first. */
+.cr-sounding.hesitate .cr-probe { animation: cr-hesitate 0.16s ease-in-out infinite; }
+@keyframes cr-hesitate {
+    0%, 100% { transform: translateY(var(--y, 0px)); }
+    50% { transform: translateY(calc(var(--y, 0px) + 3px)) scale(1.15); }
+}
+/* The running tally while the light sinks: bumps every time it climbs. */
+.cr-feedback-detail.tally { transition: color 0.25s; }
+.cr-feedback-detail.bump { animation: cr-bump 0.4s cubic-bezier(0.2, 0.9, 0.3, 1.5); }
+@keyframes cr-bump { 35% { transform: scale(1.35); } }
+.cr-feedback-detail[data-tier="tourist"]      { color: var(--tier-tourist); }
+.cr-feedback-detail[data-tier="first_year"]   { color: var(--tier-first_year); }
+.cr-feedback-detail[data-tier="concentrator"] { color: var(--tier-concentrator); }
+.cr-feedback-detail[data-tier="thesis"]       { color: var(--tier-thesis); }
+.cr-feedback-detail[data-tier="professor"]    { color: var(--tier-professor); }
+.cr-feedback-detail[data-tier="crillion"]     { color: var(--cr-gold); text-shadow: 0 0 24px rgba(240, 201, 106, 0.8); }
+.cr-sounding::after { width: 3px; margin-left: -0.5px; box-shadow: 0 0 10px rgba(127, 211, 220, 0.6); }
+
+/* Result colors once the light has landed. */
+.cr-between.tier-thesis .cr-kicker       { color: var(--cr-crimson-hot); }
+.cr-between.tier-concentrator .cr-kicker { color: var(--tier-concentrator); }
+.cr-between.tier-first_year .cr-kicker   { color: var(--tier-first_year); }
+.cr-between.tier-tourist .cr-kicker      { color: var(--tier-tourist); }
+.cr-between.tier-professor .cr-kicker    { color: var(--tier-professor); }
+.cr-between.tier-professor h2            { color: #e4d6ff; text-shadow: 0 0 18px rgba(180, 140, 255, 0.5); }
+.cr-between.tier-miss .cr-kicker, .cr-between.tier-miss .cr-feedback-detail { color: var(--cr-muted); }
+.cr-between.tier-miss h2 { color: rgba(244, 236, 219, 0.75); }
+.cr-between.tier-crillion {
+    border-color: rgba(240, 201, 106, 0.55);
+    box-shadow: 0 0 70px -10px rgba(240, 201, 106, 0.6);
+    transition: box-shadow 0.6s, border-color 0.6s;
+}
+.cr-between.tier-crillion .cr-kicker,
+.cr-between.tier-crillion h2 { color: var(--cr-gold); text-shadow: 0 0 20px rgba(240, 201, 106, 0.6); }
+.cr-between.cr-burst { animation: cr-flash 0.9s ease-out; }
+@keyframes cr-flash { 0% { box-shadow: 0 0 0 2px rgba(255, 240, 200, 0.9), 0 0 120px 10px rgba(240, 201, 106, 0.9); } }
+
+/* ==========================================================================
+   7. Results
+   ========================================================================== */
+.cr-results { text-align: center; }
+.cr-final-head { margin-bottom: 0.2rem !important; }
+.cr-final {
+    margin: 0;
+    font-family: var(--cr-serif);
+    font-size: 4.2rem;
+    font-weight: 800;
+    line-height: 1;
+    color: var(--cr-gold);
+    text-shadow: 0 0 30px rgba(240, 201, 106, 0.35);
+}
+.cr-final small { font-size: 1.4rem; font-weight: 500; color: var(--cr-muted); text-shadow: none; }
+.cr-final-line { margin: 0.5rem 0 1.4rem; font-family: var(--cr-serif); font-style: italic; color: var(--cr-muted); }
+.cr-result-list { list-style: none; margin: 0 0 1.4rem; padding: 0; text-align: left; }
 .cr-result {
-    padding: 0.7rem 0 0.7rem 0.7rem;
+    display: grid;
+    grid-template-columns: auto 1fr auto;
+    gap: 0.25rem 0.85rem;
+    align-items: start;
+    padding: 0.85rem 0.2rem;
     border-bottom: 1px solid var(--cr-line);
-    border-left: 4px solid var(--tier-miss);
-    animation: cr-rise 0.4s ease-out backwards;   /* staggered by crillion.js */
+    animation: cr-rise 0.45s ease-out backwards;   /* staggered by crillion.js */
 }
-@keyframes cr-rise { from { opacity: 0; transform: translateY(10px); } }
-.cr-result.tier-tourist      { border-left-color: #cfc7b8; }
-.cr-result.tier-first_year   { border-left-color: var(--tier-first_year); }
-.cr-result.tier-concentrator { border-left-color: var(--tier-concentrator); }
-.cr-result.tier-thesis       { border-left-color: var(--tier-thesis); }
-.cr-result.tier-crillion     { border-left-color: var(--tier-crillion); }
-.cr-result-head { display: flex; gap: 0.5rem; align-items: baseline; }
-.cr-result-prompt { flex: 1; font-family: var(--cr-serif); font-size: 1.08rem; font-weight: 600; }
-.cr-result-points { font-weight: 700; color: var(--cr-crimson); white-space: nowrap; }
-.cr-result-answer { margin: 0.2rem 0 0; font-size: 0.93rem; }
-.cr-result-top { margin: 0.2rem 0 0; font-size: 0.8rem; color: var(--cr-muted); }
-.cr-share-text { width: 100%; margin-top: 0.75rem; font-family: inherit; }
-.cr-note { text-align: center; font-size: 0.85rem; color: var(--cr-muted); margin: 0.9rem 0 0; }
+@keyframes cr-rise { from { opacity: 0; transform: translateY(12px); } }
+.cr-result .cr-mark { --mark: 1.6rem; margin-top: 0.15rem; }
+.cr-result-depth { display: block; font-size: 0.66rem; font-weight: 800; letter-spacing: 0.16em; text-transform: uppercase; color: var(--cr-muted); }
+.cr-result-prompt { font-family: var(--cr-serif); font-size: 1.12rem; font-weight: 600; color: var(--cr-ivory); line-height: 1.25; }
+.cr-result-points { font-family: var(--cr-serif); font-size: 1.2rem; font-weight: 700; color: var(--cr-gold); white-space: nowrap; }
+.cr-result-answer, .cr-result-top { grid-column: 2 / -1; margin: 0; }
+.cr-result-answer { font-size: 0.93rem; }
+.cr-result-answer strong { color: var(--cr-ivory); }
+.cr-result-top { font-size: 0.8rem; color: var(--cr-muted); }
+.cr-share-text {
+    width: 100%;
+    margin-top: 0.75rem;
+    padding: 0.6rem;
+    border-radius: 10px;
+    border: 1px solid var(--cr-line);
+    background: rgba(0, 0, 0, 0.3);
+    color: var(--cr-text);
+    font: 1rem var(--cr-sans);
+}
+.cr-note { margin: 1rem 0 0; font-size: 0.82rem; color: var(--cr-muted); }
 
-/* ---------- Toast message ---------- */
+/* ---------- Toast ---------- */
 .cr-message {
     position: fixed;
     left: 50%;
     bottom: 1.5rem;
-    transform: translateX(-50%);
-    padding: 0.55rem 1rem;
-    border-radius: 8px;
-    background: var(--cr-ink);
+    transform: translateX(-50%) translateY(10px);
+    max-width: 90vw;
+    padding: 0.65rem 1.1rem;
+    border-radius: 10px;
+    border: 1px solid var(--cr-line);
+    background: rgba(3, 14, 22, 0.94);
     color: #fff;
-    font-weight: 600;
+    font-weight: 700;
+    text-align: center;
     opacity: 0;
     pointer-events: none;
-    transition: opacity 0.2s;
-    max-width: 90vw;
-    text-align: center;
+    transition: opacity 0.2s, transform 0.2s;
+    z-index: 10;
 }
-.cr-message.show { opacity: 1; }
+.cr-message.show { opacity: 1; transform: translateX(-50%); }
 
+/* ==========================================================================
+   8. Small screens and reduced motion
+   ========================================================================== */
 @media (max-width: 600px) {
-    .crillion { padding: 0.5rem 0.5rem 2rem; }
-    .cr-panel { padding: 0 0.85rem 0.75rem; margin-bottom: 0.75rem; }
-    .cr-bricks { margin: 0 -0.85rem; }
+    .crillion { padding: 0.25rem 0.6rem 2rem; }
+    .cr-start { min-height: calc(100svh - 120px); }
+    .cr-start-tiers { grid-template-columns: repeat(2, 1fr); padding: 0.55rem; gap: 0.3rem; }
+    .cr-dive { padding: 1.05rem 1.9rem 1.05rem 2.1rem; letter-spacing: 0.14em; }
+    .cr-panel { padding: 1rem 1rem 0.9rem; }
+    .cr-card { padding: 1.1rem 1.05rem 1.25rem; }
+    .cr-dot .cr-mark { --mark: 18px; }
+    .cr-readout-num strong { font-size: 1.6rem; }
+    .cr-form .cr-btn { padding: 0.9rem 1rem; }
 }
 
 @media (prefers-reduced-motion: reduce) {
-    .cr-shell, .cr-enter, .cr-pop, .cr-badge, .cr-result { animation: none; }
-    .cr-shell-track, .cr-btn { transition: none; }
-    .cr-timer.urgent .cr-timer-bar { animation: none; }
+    .cr-sea *, .cr-enter, .cr-pop, .cr-result, .cr-play.critical, .cr-clock span.beat,
+    .cr-mark::after, .cr-level::before, .cr-level .cr-mark, .cr-level.ping, .cr-between.cr-burst,
+    .cr-sounding.fizzle .cr-probe, .cr-dot.current .cr-mark, .cr-zone.changed,
+    .cr-start-title, .cr-dive, .cr-dive *, .cr-dive-ring, .cr-between.jolt, .cr-ripple,
+    .cr-level.ping::after, .cr-sounding.hesitate .cr-probe, .cr-feedback-detail.bump {
+        animation: none !important;
+    }
+    .cr-sea.urgent .cr-alarm { opacity: 0.5; }
+    .cr-vignette, .cr-sea-deep, .cr-dots::after, .cr-probe, .cr-sounding::after { transition: none; }
 }

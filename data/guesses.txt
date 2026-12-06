@@ -1,3 +1,4 @@
+#the following was generated with the help of Claude and then modified
 # Valid guesses for Yardle: every 5-letter a-z word from dwyl/english-words (words_alpha.txt),
 # https://github.com/dwyl/english-words  -- released under the Unlicense (public domain).
 # Regenerate: grep -E '^[a-z]{5}$' words_alpha.txt | tr a-z A-Z | sort -u

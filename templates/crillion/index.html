@@ -1,116 +1,172 @@
+<!--the following was generated with the help of Claude and then modified-->
 {% extends "layout.html" %}
 
 {% block title %}Crillion{% endblock %}
 
-{% block main %}
-{# Serif headings: EB Garamond from Google Fonts. Body text uses the system's sans-serif. #}
+{% block head %}
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=EB+Garamond:wght@500;600;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Crimson+Pro:ital,wght@0,400;0,500;0,600;0,700;0,800;0,900;1,400;1,500&display=swap">
 <link rel="stylesheet" href="{{ url_for('static', filename='crillion/crillion.css') }}">
+{% endblock %}
 
 {#
-  No prompts or answers in this page: crillion.js fetches each prompt from
-  /crillion/next only when its 25-second clock starts. Settings come from
-  crillion.py through the data-* attributes.
+  Crillion replaces the shared river with its own deep-sea scene. crillion.js
+  sets --depth (0 at the surface, 1 at the bottom) as you sink one zone per
+  prompt, and --pressure (0 to 1) as the clock runs down.
 #}
-<div class="crillion" id="crillion"
+{% block background %}
+<div class="cr-sea" id="cr-sea" aria-hidden="true">
+    <div class="cr-sea-deep"></div>
+    <div class="cr-sea-rays"></div>
+    <div class="cr-snow cr-snow-a"></div>
+    <div class="cr-snow cr-snow-b"></div>
+    <div class="cr-streaks"></div>
+    <div class="cr-bubbles">
+        {% for b in [(8, 6, 13, 0), (19, 4, 17, 5), (31, 9, 11, 2), (46, 5, 15, 8), (58, 7, 12, 4),
+                     (67, 3, 18, 1), (78, 8, 14, 6), (90, 5, 16, 3)] %}
+        <span style="left: {{ b[0] }}%; --size: {{ b[1] }}px; animation-duration: {{ b[2] }}s; animation-delay: -{{ b[3] }}s"></span>
+        {% endfor %}
+    </div>
+    <div class="cr-vignette"></div>
+    <div class="cr-alarm"></div>
+</div>
+{% endblock %}
+
+{% macro mark(tier, label) -%}
+<span class="cr-mark tier-{{ tier }}" role="img" aria-label="{{ label }}"></span>
+{%- endmacro %}
+
+{% block main %}
+{#
+  No prompts or answers in this page: crillion.js fetches each prompt from
+  /crillion/next only when its clock starts. Settings come from crillion.py
+  through the data-* attributes.
+#}
+<div class="crillion at-start" id="crillion"
      data-max-score="{{ max_score }}" data-count="{{ prompts_per_day }}" data-time-limit="{{ time_limit }}">
 
-    {# The title, river and score sit together on one frosted-glass panel. #}
+    {# ---------- Header: title, depth gauge and score ---------- #}
     <div class="cr-panel">
-    <div class="cr-bricks" aria-hidden="true"></div>
+        <header class="cr-header">
+            <p class="cr-kicker">Daily Dive · <span id="cr-date"></span></p>
+            <h1>Crillion</h1>
+            <p class="cr-tagline">{{ prompts_per_day }} Harvard prompts. {{ time_limit }} seconds each.
+                Every prompt pulls you deeper. The rarer your answer, the more it's worth.</p>
+        </header>
 
-    <header class="cr-header">
-        <h1>Crillion</h1>
-        <p class="cr-tagline">Seven Harvard prompts. {{ time_limit }} seconds each. The rarer your answer, the farther you row.</p>
-        <p class="cr-date" id="cr-date"></p>
-    </header>
-
-    {# Progress: a rowing shell travels down the Charles as your score grows. #}
-    <section class="cr-river" aria-label="Your progress down the Charles">
-        <div class="cr-water" id="cr-water">
-            {# The track moves (transform only) as the score grows; the shell bobs inside it. #}
-            <div class="cr-shell-track">
-            <svg class="cr-shell" viewBox="0 0 72 28" aria-hidden="true">
-                {# Oars (drawn first, so they sit under the hull) #}
-                <g class="cr-oars" stroke="#2b2b2b" stroke-width="1.6" stroke-linecap="round">
-                    <line x1="22" y1="14" x2="16" y2="2"/><line x1="22" y1="14" x2="16" y2="26"/>
-                    <line x1="31" y1="14" x2="25" y2="2"/><line x1="31" y1="14" x2="25" y2="26"/>
-                    <line x1="40" y1="14" x2="34" y2="2"/><line x1="40" y1="14" x2="34" y2="26"/>
-                    <line x1="49" y1="14" x2="43" y2="2"/><line x1="49" y1="14" x2="43" y2="26"/>
-                </g>
-                {# Hull: a long, thin crimson shell #}
-                <path d="M3 14 Q36 8 70 14 Q36 20 3 14Z" fill="#a51c30" stroke="#5c0f1b" stroke-width="1"/>
-                {# Rowers #}
-                <g fill="#b8963e"><circle cx="22" cy="14" r="2.3"/><circle cx="31" cy="14" r="2.3"/>
-                   <circle cx="40" cy="14" r="2.3"/><circle cx="49" cy="14" r="2.3"/></g>
-                <circle cx="58" cy="14" r="1.8" fill="#2b2b2b"/>{# coxswain #}
-            </svg>
-            </div>
+        <div class="cr-gauge">
+            <p class="cr-readout">
+                <span class="cr-label">Depth</span>
+                <span class="cr-readout-num"><strong id="cr-depth">0</strong><small> ft</small></span>
+                <span class="cr-zone" id="cr-zone">The Surface</span>
+            </p>
+            <p class="cr-readout cr-readout-right">
+                <span class="cr-label">Score</span>
+                <span class="cr-readout-num"><strong id="cr-total">0</strong><small> / {{ max_score }}</small></span>
+            </p>
         </div>
-        <div class="cr-river-labels"><span>Weld Boathouse</span><span>Head of the Charles</span></div>
-        <div class="cr-progress-row">
-            <ol class="cr-dots" id="cr-dots" aria-label="Prompts">
-                {% for i in range(prompts_per_day) %}<li class="cr-dot"></li>{% endfor %}
-            </ol>
-            <p class="cr-score"><span id="cr-total">0</span><small> / {{ max_score }}</small></p>
-        </div>
-    </section>
+        <ol class="cr-dots" id="cr-dots" aria-label="Prompts">
+            {% for i in range(prompts_per_day) %}<li class="cr-dot"><span class="cr-mark"></span></li>{% endfor %}
+        </ol>
     </div>
 
-    {# ---------- Screen 1: how to play ---------- #}
-    <section class="cr-card" id="cr-start" hidden>
-        <h2>How to play</h2>
-        <ul class="cr-rules">
-            <li>Answer {{ prompts_per_day }} Harvard prompts, one at a time. You get one answer per prompt.</li>
-            <li>Each prompt gives you {{ time_limit }} seconds. Type an answer and press Enter.</li>
-            <li>Only answers on our list count, and rarer answers are worth more.</li>
+    {# ---------- Screen 1: the landing screen (fits on one screen, no scrolling) ---------- #}
+    <section class="cr-start" id="cr-start" hidden>
+        <p class="cr-kicker">Daily Dive · <span id="cr-start-date"></span></p>
+        <h1 class="cr-start-title">Crillion</h1>
+        <p class="cr-start-tagline">How deep does your Harvard knowledge go?</p>
+        <ul class="cr-start-facts">
+            <li><strong>{{ prompts_per_day }}</strong> prompts</li>
+            <li><strong>{{ time_limit }}s</strong> of air each</li>
+            <li>Rarer answers sink <strong>deeper</strong></li>
         </ul>
-        <table class="cr-tiers">
+        <ol class="cr-start-tiers">
             {% for t in tiers %}
-            <tr class="tier-{{ t.key }}"><td>{{ t.emoji }}</td><td>{{ t.name }}</td><td>{{ t.points }}</td></tr>
+            <li class="tier-{{ t.key }}">{{ mark(t.key, t.name) }}<span class="cr-start-tier-name">{{ t.name }}</span><span class="cr-start-tier-pts">{{ t.points }}</span></li>
             {% endfor %}
-            <tr class="tier-miss"><td>{{ miss_emoji }}</td><td>Not on our list / out of time</td><td>0</td></tr>
-        </table>
-        <button type="button" class="cr-btn" id="cr-start-btn">Start rowing</button>
+        </ol>
+        <div class="cr-dive-wrap">
+            <span class="cr-dive-ring" aria-hidden="true"></span>
+            <span class="cr-dive-ring" aria-hidden="true"></span>
+            <span class="cr-dive-ring" aria-hidden="true"></span>
+            <button type="button" class="cr-dive" id="cr-start-btn">
+                <span class="cr-dive-shine" aria-hidden="true"></span>
+                <span class="cr-dive-bubbles" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></span>
+                <span class="cr-dive-label">Begin descent</span>
+                <span class="cr-dive-arrow" aria-hidden="true">↓</span>
+            </button>
+        </div>
+        <p class="cr-start-note">Only answers on our list count. Type, then press Enter.</p>
     </section>
 
     {# ---------- Screen 2: a prompt is running ---------- #}
-    <section class="cr-card" id="cr-play" hidden>
-        <div class="cr-meta">
-            <span id="cr-count"></span>
-            <span class="cr-chip" id="cr-difficulty"></span>
+    <section class="cr-card cr-play" id="cr-play" hidden>
+        {# Water that rises up the card as the clock runs out (crillion.js moves it). #}
+        <div class="cr-flood" id="cr-flood" aria-hidden="true">
+            <svg class="cr-flood-wave" viewBox="0 0 1200 24" preserveAspectRatio="none">
+                <path d="M0 12 Q75 0 150 12 T300 12 T450 12 T600 12 T750 12 T900 12 T1050 12 T1200 12 V24 H0Z"/>
+            </svg>
         </div>
-        <h2 class="cr-prompt" id="cr-prompt"></h2>
-        <div class="cr-timer" id="cr-timer" aria-hidden="true">
-            <div class="cr-timer-bar" id="cr-timer-bar"></div>
+        <div class="cr-play-inner">
+            <div class="cr-meta">
+                <span class="cr-label" id="cr-count"></span>
+                <span class="cr-chip" id="cr-difficulty"></span>
+                <button type="button" class="cr-sound" id="cr-sound" aria-pressed="true">Sound on</button>
+            </div>
+            <div class="cr-prompt-row">
+                <h2 class="cr-prompt" id="cr-prompt"></h2>
+                <p class="cr-clock" aria-hidden="true"><span id="cr-seconds"></span></p>
+            </div>
+            <div class="cr-air">
+                <span class="cr-label">Air</span>
+                <div class="cr-timer" id="cr-timer" aria-hidden="true"><div class="cr-timer-bar" id="cr-timer-bar"></div></div>
+            </div>
+            <form class="cr-form" id="cr-form" autocomplete="off">
+                {# font-size of at least 16px stops iPhones zooming in when the input is focused #}
+                <input class="cr-input" id="cr-input" type="text" maxlength="80" autocomplete="off"
+                       autocapitalize="off" spellcheck="false" enterkeyhint="go" aria-label="Your answer"
+                       placeholder="Your answer">
+                <button type="submit" class="cr-btn">Enter</button>
+            </form>
         </div>
-        <p class="cr-seconds"><span id="cr-seconds"></span>s</p>
-        <form class="cr-form" id="cr-form" autocomplete="off">
-            {# font-size of at least 16px stops iPhones zooming in when the input is focused #}
-            <input class="cr-input" id="cr-input" type="text" maxlength="80" autocomplete="off"
-                   autocapitalize="off" spellcheck="false" enterkeyhint="go" aria-label="Your answer"
-                   placeholder="Your answer">
-            <button type="submit" class="cr-btn">Enter</button>
-        </form>
     </section>
 
     {# ---------- Screen 3: how the last answer scored ---------- #}
+    {#
+      The sounding: after each answer a light sinks down this gauge, shallow
+      tiers at the top and One in a Crillion at the bottom. The rarer the
+      answer, the deeper it goes before the result is revealed.
+    #}
     <section class="cr-card cr-between" id="cr-between" hidden>
-        <p class="cr-feedback-emoji" id="cr-feedback-emoji"></p>
+        <p class="cr-kicker" id="cr-feedback-tier"></p>
         <h2 id="cr-feedback-title"></h2>
+        <div class="cr-sounding" id="cr-sounding" aria-hidden="true">
+            <span class="cr-probe" id="cr-probe"></span>
+            <ol class="cr-levels">
+                {% for t in tiers %}
+                <li class="cr-level tier-{{ t.key }}" data-tier="{{ t.key }}" data-points="{{ t.points }}">
+                    {{ mark(t.key, t.name) }}<span class="cr-level-name">{{ t.name }}</span><span class="cr-level-pts">{{ t.points }}</span>
+                </li>
+                {% endfor %}
+            </ol>
+        </div>
         <p class="cr-feedback-detail" id="cr-feedback-detail"></p>
-        <button type="button" class="cr-btn" id="cr-next-btn">Next prompt</button>
+        <div class="cr-after" id="cr-after">
+            <p class="cr-next-zone" id="cr-next-zone"></p>
+            <button type="button" class="cr-btn" id="cr-next-btn">Dive deeper</button>
+        </div>
+        <p class="cr-skip" id="cr-skip">Tap to skip</p>
     </section>
 
     {# ---------- Screen 4: results ---------- #}
-    <section class="cr-card" id="cr-results" hidden>
-        <h2>Today's row</h2>
+    <section class="cr-card cr-results" id="cr-results" hidden>
+        <p class="cr-kicker">Dive log · <span id="cr-results-date"></span></p>
+        <h2 class="cr-final-head">You reached the bottom</h2>
         <p class="cr-final"><span id="cr-final-total"></span><small> / {{ max_score }}</small></p>
         <p class="cr-final-line" id="cr-final-line"></p>
         <ol class="cr-result-list" id="cr-result-list"></ol>
-        <button type="button" class="cr-btn" id="cr-share">Share</button>
+        <button type="button" class="cr-btn" id="cr-share">Copy your dive log</button>
         <textarea class="cr-share-text" id="cr-share-text" rows="3" readonly hidden></textarea>
         <p class="cr-note">New prompts every midnight, Eastern time.</p>
     </section>

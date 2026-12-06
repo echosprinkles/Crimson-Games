@@ -19,7 +19,7 @@ from yardle import DEFAULT_DATABASE, today # shared Easter-time "today" (resets 
 GAME = "crillion"   # value stored in plays.game
 START_DATE = date(2026, 12, 1) # day 0 of the prompt schedule
 DAILY_MIX = [("easy", 3), ("medium", 2), ("hard", 1)] # in the order they're played
-PROMPTS_PER_DAY = sum(k for _, k in DAILY_MIX) # 7
+PROMPTS_PER_DAY = sum(k for _, k in DAILY_MIX) # 6
 DIFFICULTIES = ("easy", "medium", "hard")
 
 TIME_LIMIT = 25 # seconds per prompt
@@ -27,16 +27,21 @@ GRACE = 2 # extra seconds the server allows for network delay
 
 TYPO_CUTOFF = 0.85  # difflib similarity (0 to 1) needed to accept a misspelling
 
-# --- Rarity tiers. Points and emoji (for the share text) for each tier. ---
+# --- Rarity tiers. Points and share-text symbol for each tier. ---
 TIERS = {
-    "tourist": {"name": "Tourist", "points": 10, "emoji": "◻️"},
-    "first_year": {"name": "First Year", "points": 30, "emoji": "🟨"},
-    "concentrator": {"name": "Concentrator", "points": 60,  "emoji": "🟧"},
-    "thesis":       {"name": "Thesis Writer", "points": 85,  "emoji": "🟥"},
-    "crillion":     {"name": "One in a Crillion", "points": 100, "emoji": "💎"},
+    # Keys are stored in the database and the prompt file, so they stay the same
+    # even when a display name changes ("concentrator" shows as Senior, etc.).
+    "tourist":      {"name": "Tourist",           "points": 10,  "emoji": "◔"},
+    "first_year":   {"name": "First Year",        "points": 30,  "emoji": "◑"},
+    "concentrator": {"name": "Senior",            "points": 60,  "emoji": "◕"},
+    "thesis":       {"name": "Teaching Fellow",   "points": 85,  "emoji": "●"},
+    "professor":    {"name": "Tenured Professor", "points": 125, "emoji": "◉"},
+    "crillion":     {"name": "One in a Crillion", "points": 200, "emoji": "✦"},
 }
-MISS_EMOJI = "❌" # wrong answer or out of time: 0 points
-MAX_SCORE = PROMPTS_PER_DAY * TIERS["crillion"]["points"] # 700
+# The "emoji" are plain text symbols for the share text: a gauge that fills up
+# as answers get rarer, and a star for One in a Crillion. The page draws its own badges.
+MISS_EMOJI = "○" # wrong answer or out of time: 0 points
+MAX_SCORE = PROMPTS_PER_DAY * TIERS["crillion"]["points"] # 1200
 
 # --- Live scoring ---
 # With fewer than this many accepted answers for a prompt, there isn't enough
@@ -49,8 +54,9 @@ TIER_THRESHOLDS = [
     (0.20, "tourist"), # 20% or more gave it: the answer everyone gives
     (0.08, "first_year"), # 8% to 20%
     (0.03, "concentrator"), # 3% to 8%
-    (0.01, "thesis"), # under 3%
+    (0.01, "thesis"), # 1% to 3%: Teaching Fellow
 ]
+# Under 1% (but someone has said it before) is Tenured Professor.
 # ("One is a Crillion" is handled seperately: nobody has given it before.)
 
 GUEST_COOKIE = "crillion_guest"
@@ -110,7 +116,7 @@ def tier_for(seed_tier, same_count, total_count):
     for threshold, tier in TIER_THRESHOLDS:
         if share >= threshold:
             return tier
-    return "thesis"  # not reached, because the last threshold is 0
+    return "professor"
 
 def points_for(tier):
     return TIERS[tier]["points"] if tier else 0
@@ -193,7 +199,7 @@ def now():
     return time.time()
 
 def date_label(day):
-    return f"{day:%b}{day.day}"
+    return f"{day:%b} {day.day}"
 
 def get_schedule(db, day):
     key = day.isoformat()
@@ -419,7 +425,7 @@ def results():
     with closing(get_db()) as db:
         rows = load_progress(db, day, player)
         if finished_count(rows) < PROMPTS_PER_DAY:
-            return jsonify({"error": "Finish all 7 prompts first"}), 409
+            return jsonify({"error": f"Finish all {PROMPTS_PER_DAY} prompts first"}), 409
         items = []
         for r in rows:
             prompt = db.execute("SELECT text FROM crillion_prompts WHERE id = ?", (r["prompt_id"],)).fetchone()
