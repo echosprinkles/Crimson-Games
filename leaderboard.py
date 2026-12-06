@@ -24,7 +24,7 @@ BOARDS = [
     {"key": "fakenews", "name": "Fake News Crimson", "crest": "fakenewslogo.png", "tint": "#fbe9e6",
      "rule": "1 point per real headline spotted (up to 5 a day)"},
     {"key": "crillion", "name": "Crillion", "crest": "crillionlogo.png", "tint": "#fbf2d9",
-     "rule": "Your daily Crillion points (up to 700 a day)"}
+     "rule": "Your daily Crillion points (up to 1,200 a day)"}
 ]
 
 def top_players(db, game, limit=TOP_N):
