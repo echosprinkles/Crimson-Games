@@ -141,6 +141,11 @@
             <p class="fn-final"><span id="fn-final-score"></span><small>/{{ rounds }}</small></p>
             <p class="fn-final-line" id="fn-final-line"></p>
             <button type="button" class="fn-btn fn-btn-big" id="fn-again">Print Another Edition <span aria-hidden="true">↻</span></button>
+            {# same leaderboard link as crimnections: logged-in players see the board, guests are asked to log in #}
+            <p class="fn-fine">
+                {% if g.user %}<a href="/leaderboard">See the leaderboard &rarr;</a>
+                {% else %}<a href="/login?next={{ request.path|urlencode }}">Log in</a> so tomorrow's score counts on the leaderboard.{% endif %}
+            </p>
         </div>
         <h3 class="fn-rule-head"><span>Today's Real Stories</span></h3>
         <ol class="fn-summary" id="fn-summary"></ol>

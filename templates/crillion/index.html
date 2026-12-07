@@ -169,6 +169,11 @@
         <button type="button" class="cr-btn" id="cr-share">Copy your dive log</button>
         <textarea class="cr-share-text" id="cr-share-text" rows="3" readonly hidden></textarea>
         <p class="cr-note">New prompts every midnight, Eastern time.</p>
+        {# same leaderboard link as crimnections: logged-in players see the board, guests are asked to log in #}
+        <p class="cr-fine">
+            {% if g.user %}<a href="/leaderboard">See the leaderboard &rarr;</a>
+            {% else %}<a href="/login?next={{ request.path|urlencode }}">Log in</a> so tomorrow's score counts on the leaderboard.{% endif %}
+        </p>
     </section>
 
     {# Fixed toast. Kept outside .cr-panel and the cards, whose blur would trap a fixed element. #}

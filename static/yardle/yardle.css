@@ -276,6 +276,9 @@
 .yardle-share:focus-visible { outline: 3px solid var(--yardle-present); outline-offset: 2px; }
 .yardle-share-text { width: 100%; margin-top: 0.75rem; font-family: inherit; }
 .yardle-next { font-size: 0.85rem; color: var(--yardle-absent); margin-bottom: 0; }
+/* the small leaderboard link under the results */
+.yardle-fine { margin: 0.6rem 0 0; font-size: 0.85rem; color: var(--yardle-absent); }
+.yardle-fine a { color: var(--yardle-crimson); font-weight: 700; }
 
 /* ---------- Small phones ---------- */
 @media (max-width: 600px) {

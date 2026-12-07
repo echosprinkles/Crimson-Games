@@ -1037,6 +1037,9 @@ body:has(.crillion.at-start) footer { display: none; }
     font: 1rem var(--cr-sans);
 }
 .cr-note { margin: 1rem 0 0; font-size: 0.82rem; color: var(--cr-muted); }
+/* the small leaderboard link at the bottom of the dive log */
+.cr-fine { margin: 0.6rem 0 0; font-size: 0.85rem; color: var(--cr-muted); }
+.cr-fine a { color: var(--cr-gold); font-weight: 700; }
 
 /* ---------- Toast ---------- */
 .cr-message {

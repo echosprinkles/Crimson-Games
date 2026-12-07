@@ -562,6 +562,9 @@ kbd {
 }
 .fn-final small { font-size: 0.4em; color: var(--fn-muted); }
 .fn-final-line { font-family: var(--fn-serif); font-style: italic; font-size: 1.15rem; color: var(--fn-muted); margin: 0.4rem 0 1.5rem; }
+/* the small leaderboard link under the "print another edition" button */
+.fn-fine { margin: 1rem 0 0; font-size: 0.85rem; color: var(--fn-muted); }
+.fn-fine a { color: var(--fn-crimson); font-weight: 700; }
 .fn-rule-head {
   display: flex;
   align-items: center;

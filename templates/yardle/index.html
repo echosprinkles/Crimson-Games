@@ -56,6 +56,11 @@
         {# fallback if the clipboard API isn't available (e.g. plain http on a non-localhost address) #}
         <textarea id="yardle-share-text" class="yardle-share-text" readonly rows="8" hidden></textarea>
         <p class="yardle-next">New Yardle every midnight, Eastern time.</p>
+        {# same leaderboard link as crimnections: logged-in players see the board, guests are asked to log in #}
+        <p class="yardle-fine">
+            {% if g.user %}<a href="/leaderboard">See the leaderboard &rarr;</a>
+            {% else %}<a href="/login?next={{ request.path|urlencode }}">Log in</a> so tomorrow's score counts on the leaderboard.{% endif %}
+        </p>
     </div>
 </div>
 
