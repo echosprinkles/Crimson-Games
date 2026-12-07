@@ -45,7 +45,7 @@ def main():
         with open(os.path.join(BASE_DIR, "schema_yardle.sql"), encoding="utf-8") as f:
             db.executescript(f.read())
         if args.schedule:
-            # Never change a puzzle that's already live: start tomorrow if START_DATE has passed.
+            # never change a puzzle that's already live: start tomorrow if START_DATE has passed
             first = max(START_DATE, today() + timedelta(days=1))
             order = answers[:]
             random.shuffle(order)   # unseeded on purpose: the order can't be recreated from the code

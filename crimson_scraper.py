@@ -36,7 +36,7 @@ SECTION_NAMES = {"fm": "Magazine", "fifteen minutes": "Magazine", "magazine": "M
                  "blog": "Blog", "flyby": "Blog", "multimedia": "Multimedia"}
 
 class _PageParser(HTMLParser):
-    """Collects <meta property/name=... content=...> and every <a href>."""
+    """collects <meta property/name=... content=...> and every <a href>"""
 
     def __init__(self):
         super().__init__(convert_charrefs=True)

@@ -1,3 +1,4 @@
+#we wrote the framework and had claude look over it
 import os
 import re
 import sqlite3
@@ -8,27 +9,25 @@ from zoneinfo import ZoneInfo
 
 from flask import Blueprint, current_app, jsonify, render_template, request, session
 
-# Constants
-
+#global variables
 GAME = "yardle"
 WORD_LENGTH = 5
 MAX_GUESSES = 6
 EASTERN = ZoneInfo("America/New_York")
 START_DATE = date(2026, 12, 1)
 
-# Colors as the server reports them. The front end maps these to CSS classes
-# and to the share emoji (green -> 🟩, yellow -> 🟨, gray -> ⬛).
+#colors as the server reports them the front end maps these to CSS classes
+#and to the share emoji (green -> 🟩, yellow -> 🟨, gray -> ⬛)
 GREEN, YELLOW, GRAY = "green", "yellow", "gray"
 
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
 DATA_DIR = os.path.join(BASE_DIR, "data")
 DEFAULT_DATABASE = os.path.join(BASE_DIR, "crimson.db")
 
-# Exactly five letters A-Z, nothing else.
+#exactly five letters A-Z
 WORD_PATTERN = re.compile(r"^[A-Z]{5}$")
 
-# Word lists (loaded once, when the module is imported)
-
+#word lists (loaded once)
 def load_words(path):
     words = []
     if not os.path.exists(path):
@@ -49,7 +48,7 @@ GUESSES = load_words(os.path.join(DATA_DIR, "guesses.txt"))
 
 VALID_WORDS = set(ANSWERS) | {w for w in GUESSES if WORD_PATTERN.match(w)}
 
-# Dates and puzzle numbers
+#dates and puzzle numbers
 
 def today(now=None):
     if now is None:
@@ -67,7 +66,7 @@ def fallback_answer(day, answers=None):
         raise RuntimeError("data/answers.txt has no valid answers")
     return answers[(day - START_DATE).days % len(answers)]
 
-# Database helpers (plain sqlite3, so Yardle works with or without the cs50 library)
+#database helpers
 
 def get_db():
     path = current_app.config.get("DATABASE", DEFAULT_DATABASE)
@@ -80,7 +79,7 @@ def get_answer(day):
                 "SELECT word FROM yardle_answers WHERE date = ?", (day.isoformat(),)
             ).fetchone()
     except sqlite3.Error:
-        # The table doesn't exist yet (seed_yardle.py hasn't been run). Still playable.
+        # the table doesn't exist yet (seed_yardle.py hasn't been run) still playable
         row = None
     if row and WORD_PATTERN.match(row[0].upper()):
         return row[0].upper()
@@ -96,24 +95,24 @@ def save_play(user_id, day, result, num_guesses):
                     (user_id, GAME, day.isoformat(), result, num_guesses),
                 )
     except sqlite3.Error as e:
-        # If saving stats fails, the game should still work: log it and move on.
+        # if saving stats fails, the game should still work: log it and move on
         current_app.logger.warning("Yardle: could not save play: %s", e)
 
-# Game logic (pure functions, no Flask)
+# game logic (pure functions, no Flask)
 
 def score(guess, answer):
     guess, answer = guess.upper(), answer.upper()
     colors = [GRAY] * WORD_LENGTH
     remaining = Counter()
 
-    # Pass 1: greens, and count the answer letters left over.
+    # pass 1: greens, and count the answer letters left over
     for i in range(WORD_LENGTH):
         if guess[i] == answer[i]:
             colors[i] = GREEN
         else:
             remaining[answer[i]] += 1
 
-    # Pass 2: yellows, only while that letter's count is above zero.
+    # pass 2: yellows, only while that letter's count is above zero
     for i in range(WORD_LENGTH):
         if colors[i] == GREEN:
             continue
@@ -161,7 +160,7 @@ def board_state(day, guesses, answer):
         "answer": answer if status != "playing" else None,
     }
 
-# Routes
+#routes
 yardle_bp = Blueprint("yardle", __name__, url_prefix="/yardle")
 
 @yardle_bp.route("/")
@@ -177,11 +176,11 @@ def state():
 def guess():
     day = today()  # read once, so the whole request is about the same day
     data = request.get_json(silent=True)
-    if not isinstance(data, dict):   # missing, invalid, or e.g. a JSON list: treat as empty
+    if not isinstance(data, dict):   # missing, invalid, or eg a JSON list: treat as empty
         data = {}
 
-    # Midnight check: if the page is showing yesterday's puzzle, don't score a
-    # guess against today's word; tell the browser to reload.
+    # midnight check: if the page is showing yesterday's puzzle, don't score a
+    # guess against today's word; tell the browser to reload
     client_puzzle = data.get("puzzle")
     if client_puzzle is not None and client_puzzle != puzzle_number(day):
         return jsonify({"error": "A new Yardle is out! Reloading...", "stale": True}), 409
@@ -200,7 +199,7 @@ def guess():
     status = game_status(guesses, answer)   # "won", "lost" (6th miss), or "playing"
     store_guesses(day, guesses, status)     # a finished game is marked as such in the session
 
-    # Logged-in players get the result (win OR loss) saved when the game ends. Guests just play.
+    # logged-in players get the result (win OR loss) saved when the game ends guests just play
     if status != "playing" and session.get("user_id"):
         save_play(session["user_id"], day, "win" if status == "won" else "loss", len(guesses))
 

@@ -51,7 +51,7 @@ def main():
     prompts = data["prompts"]
     counts = Counter(p["difficulty"] for p in prompts)
     print(f"OK: {len(prompts)} prompts {dict(counts)}, {sum(len(p['answers']) for p in prompts)} answers.")
-    # How long until prompts start coming back (each difficulty cycles on its own).
+    # how long until prompts start coming back (each difficulty cycles on its own)
     for difficulty, per_day in DAILY_MIX:
         print(f"  {difficulty}: {counts[difficulty]} prompts at {per_day}/day -> "
               f"repeats begin after ~{counts[difficulty] // per_day} days")

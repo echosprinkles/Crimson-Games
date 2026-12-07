@@ -13,7 +13,7 @@ GROUP_SIZE = 4
 MAX_MISTAKES = 4
 START_DATE = date(2026, 12, 5)
 
-# DATABASE
+# database
 
 def get_db():
     db = sqlite3.connect(current_app.config.get("DATABASE", DEFAULT_DATABASE))
@@ -51,7 +51,7 @@ def save_play(user_id, day, won, num_guesses, points):
     except sqlite3.Error as e:   # saving stats should never break the game
         current_app.logger.warning("Crimnections: could not save play: %s", e)
 
-#Game logic
+#game logic
 
 def level_of(word, groups):
     for g in groups:
@@ -109,7 +109,7 @@ def seconds_until_next(now=None):
     midnight = datetime.combine(now.astimezone(EASTERN).date() + timedelta(days=1), time(0), EASTERN)
     return max(0, int((midnight - now).total_seconds()))
 
-# Session: session["crimnections"] = {"date": "2026-12-05", "guesses": [[4 words], ...]}
+# session: session["crimnections"] = {"date": "2026-12-05", "guesses": [[4 words], ...]}
 
 def load_guesses(day):
     saved = session.get(GAME)
@@ -136,7 +136,7 @@ def public_state(day, puzzle, guesses, levels):
         "levels": levels,
         "solved": [by_level[lvl] for lvl in game["solved"]],
         "remaining": [w for w in board_order(day, groups) if level_of(w, groups) not in found],
-        # Only at the end: the groups you missed, the colors of every guess (for sharing), and points.
+        # only at the end: the groups you missed, the colors of every guess (for sharing), and points
         "missed": [g for g in groups if g["level"] not in found] if over else [],
         "history": [[level_of(w, groups) for w in g] for g in guesses] if over else [],
         "points": points(game) if over else None,
@@ -144,7 +144,7 @@ def public_state(day, puzzle, guesses, levels):
         "nextIn": seconds_until_next(),
     }
 
-# Routes
+# routes
 crimnections_bp = Blueprint("crimnections", __name__, url_prefix="/crimnections")
 
 @crimnections_bp.route("/")

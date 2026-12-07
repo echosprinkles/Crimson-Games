@@ -1,15 +1,16 @@
+#we wrote the framework and had claude look over it since we were taught by claude how to connect sql databases to flask
 import os
 import sqlite3
 from contextlib import closing
 from flask import current_app
 
-# The database lives in instance/ (already ignored by .gitignore)
+# the database lives in instance/ (already ignored by .gitignore)
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
 SCHEMA_FILES = ["schema_users.sql", "schema_crimnections.sql", "schema_yardle.sql", "schema_fakenews.sql",
                 "schema_crillion.sql"]
 
 def get_db():
-    """Open a new connection. Callers wrap it in closing(...) so it gets closed."""
+    """open a new connection callers wrap it in closing(...) so it gets closed"""
     db = sqlite3.connect(current_app.config["DATABASE"])
     db.row_factory = sqlite3.Row
     db.execute("PRAGMA foreign_keys = ON")
@@ -17,7 +18,7 @@ def get_db():
 
 
 def init_db(app):
-    """Create the database file and tables if they don't exist yet."""
+    """create the database file and tables if they don't exist yet"""
     os.makedirs(os.path.dirname(app.config["DATABASE"]), exist_ok=True)
     with closing(sqlite3.connect(app.config["DATABASE"])) as db:
         for name in SCHEMA_FILES:

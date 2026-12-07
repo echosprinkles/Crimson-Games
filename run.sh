@@ -1,5 +1,5 @@
 #!/bin/zsh
-#Flask App on Port 5020
+#flask App on Port 5020
 cd "$(dirname "$0")"
 PORT=5020
 PIDS=$(lsof -tiTCP:$PORT -sTCP:LISTEN)
