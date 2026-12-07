@@ -4,7 +4,7 @@
 
 **Play it online:** https://emilychosayegh2030lolage.pythonanywhere.com/
 
-**Video:** VIDEO URL HERE
+**Video:** https://youtu.be/5cy6jhN_hCw
 
 Crimson Games is a website of four daily word and trivia games, all about Harvard. Each game is modeled on a kind of online game people already play every day, but every word, category, headline and question is about Harvard and Cambridge: the Houses, the Yard, the Charles, the dining halls, CS50, The Game and more. In Yardle, you guess a five-letter Harvard word in six tries, using green, yellow and gray tiles as hints. In Crimnections, you sort sixteen Harvard words into four hidden groups of four. In Crillion, you answer six timed Harvard prompts, and rarer correct answers earn more points. In Fake News Crimson, you read pairs of headlines and pick the one that really ran in The Harvard Crimson, which the site pulls live from thecrimson.com.
 

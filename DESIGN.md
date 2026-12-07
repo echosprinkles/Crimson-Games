@@ -111,4 +111,6 @@ We also used Claude to learn how to put our site on PythonAnywhere so that every
 
 Our games need a lot of words in the wordbank, more than we could think of alone or with our friends, so we used Claude to build up our databases. We asked it to add more Yardle words, write more Crimnections puzzles with tricky words that seem to fit two groups, write more fake headlines that sound believable, and add new Crillion questions with lists of answers. Yardle went from 171 to 417 answers, Crimnections from 10 to 40 puzzles, the fake headlines from 165 to 392, and Crillion to 129 questions. We kept most of it, but we took out Yardle words we didn't want as an answer. Since these came from Claude and weren't checked against other sources, the Harvard facts in the Crillion answer lists are the part we're least sure about.
 
+We also used Claude for a couple of specific functions (such as implementing a time zone) that we did not learn in class or if there was an error breaking our code and we couldn't find the bug we asked claude for help.
+
 We also used Claude to help format our README and DESIGN after we wrote it ourselves. We labelled the files where Claude was used with a comment at the top.
