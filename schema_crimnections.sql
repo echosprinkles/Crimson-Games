@@ -28,8 +28,8 @@ CREATE TABLE IF NOT EXISTS crimnections_groups (
 INSERT OR REPLACE INTO crimnections_levels (level, name, blurb, emoji) VALUES
     (1, 'Freshman',  'The most obvious',       '🟨'),
     (2, 'Sophomore', 'A bit trickier',         '🟩'),
-    (3, 'Junior',    'Know your campus',       '🟦'),
-    (4, 'Senior',    'The sneakiest',          '🟥');
+    (3, 'Junior',    'You know your campus',   '🟦'),
+    (4, 'Senior',    'The most knowledgeable', '🟥');
 
 /*puzzles*/
 
