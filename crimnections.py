@@ -1,3 +1,6 @@
+#we wrote the framework and had claude look over it
+#crimnections.py is the harvard version of connections
+
 import random
 import re
 import sqlite3
@@ -8,25 +11,27 @@ from flask import Blueprint, current_app, jsonify, render_template, request, ses
 
 from yardle import DEFAULT_DATABASE, EASTERN, today # shared Easter-time "today"
 
+#global variables for name and date we are starting at and 4 words per group and number of mistakes allowed
 GAME = "crimnections"
 GROUP_SIZE = 4
 MAX_MISTAKES = 4
 START_DATE = date(2026, 12, 5)
 
-# database
-
+#opens the sql database
 def get_db():
     db = sqlite3.connect(current_app.config.get("DATABASE", DEFAULT_DATABASE))
     db.row_factory = sqlite3.Row
     return db
 
-
+#which puzzle number a day is
 def puzzle_number(day):
     return (day - START_DATE).days + 1
 
+#the 4 difficulty levels
 def load_levels(db):
     return[dict(r) for r in db.execute("SELECT level, name, blurb, emoji FROM crimnections_levels ORDER BY level")]
 
+#today's puzzle and it cycles through every puzzle with one per day
 def load_puzzle(db, day):
     ids = [r[0] for r in db.execute("SELECT id FROM crimnections_puzzles ORDER BY id")]
     if not ids:
@@ -40,6 +45,7 @@ def load_puzzle(db, day):
     ]
     return {"id": puzzle_id, "title": title, "groups": groups}
 
+#saves a finished game to the leaderboard
 def save_play(user_id, day, won, num_guesses, points):
     try:
         with closing(get_db()) as db, db:
@@ -48,17 +54,17 @@ def save_play(user_id, day, won, num_guesses, points):
                 "VALUES (?, ?, ?, ?, ?, ?)",
                 (user_id, GAME, day.isoformat(), "win" if won else "loss", num_guesses, points),
             )
-    except sqlite3.Error as e:   # saving stats should never break the game
+    except sqlite3.Error as e:
         current_app.logger.warning("Crimnections: could not save play: %s", e)
 
-#game logic
-
+#which group a word belongs to
 def level_of(word, groups):
     for g in groups:
         if word in g["words"]:
             return g["level"]
     raise ValueError(word)
 
+#is this guess a whole group? if not, was it one word away?
 def check_guess(guess,groups):
     counts = [len(set(guess) & set(g["words"])) for g in groups]
     best = max(counts)
@@ -66,6 +72,7 @@ def check_guess(guess,groups):
         return groups[counts.index(best)]["level"], False
     return None, best == GROUP_SIZE - 1
 
+#rebuilds the game from the list of guesses:
 def replay(guesses, groups):
     solved, mistakes = [], 0
     for guess in guesses:
@@ -82,10 +89,12 @@ def replay(guesses, groups):
         status = "playing"
     return {"solved": solved, "mistakes": mistakes, "status": status}
 
+#1 point per group found plus 1 per mistake left over if you win
 def points(game):
     bonus = MAX_MISTAKES - game["mistakes"] if game["status"] == "won" else 0
     return len(game["solved"]) + bonus
 
+#checks a guess
 def validate_guess(raw, guesses, groups, solved):
     if not isinstance(raw, list) or len(raw) != GROUP_SIZE or not all(isinstance(w, str) for w in raw):
         return None, f"Pick exactly {GROUP_SIZE} words.", 400
@@ -99,28 +108,30 @@ def validate_guess(raw, guesses, groups, solved):
         return None, "You already tried that one.", 409
     return words, None, None
 
+#shuffles the 16 words the same way all day so refreshing does not move them
 def board_order(day, groups):
     words = [w for g in groups for w in g["words"]]
     random.Random(f"{GAME}-{day.isoformat()}").shuffle(words)
     return words
 
+#seconds until midnight in cambridge (for the countdown)
 def seconds_until_next(now=None):
     now = now or datetime.now(EASTERN)
     midnight = datetime.combine(now.astimezone(EASTERN).date() + timedelta(days=1), time(0), EASTERN)
     return max(0, int((midnight - now).total_seconds()))
 
-# session: session["crimnections"] = {"date": "2026-12-05", "guesses": [[4 words], ...]}
-
+#today's guesses
 def load_guesses(day):
     saved = session.get(GAME)
     if not saved or saved.get("date") != day.isoformat():
         return []
     return [list(g) for g in saved.get("guesses", [])]
 
-
+#remembers today's guesses so a refresh doesn't lose them
 def store_guesses(day, guesses):
     session[GAME] = {"date": day.isoformat(), "guesses": guesses}
 
+#the following function was generated with the help of claude and then modified
 def public_state(day, puzzle, guesses, levels):
     groups = puzzle["groups"]
     game = replay(guesses, groups)
@@ -144,15 +155,17 @@ def public_state(day, puzzle, guesses, levels):
         "nextIn": seconds_until_next(),
     }
 
-# routes
+
 crimnections_bp = Blueprint("crimnections", __name__, url_prefix="/crimnections")
 
+#the crimnections page itself
 @crimnections_bp.route("/")
 def index():
     with closing(get_db()) as db:
         levels = load_levels(db)
     return render_template("crimnections/index.html", levels=levels, max_mistakes=MAX_MISTAKES)
 
+#today's board as data
 @crimnections_bp.route("/state")
 def state():
     day = today()
@@ -160,6 +173,7 @@ def state():
         puzzle, levels = load_puzzle(db, day), load_levels(db)
     return jsonify(public_state(day, puzzle, load_guesses(day), levels))
 
+#crimnections.js sends each guess of 4 words here
 @crimnections_bp.route("/guess", methods=["POST"])
 def guess():
     day = today()

@@ -1,3 +1,6 @@
+#we wrote the framework and had claude look over it
+#seed_crillion.py loads the crillion questions into the database
+
 import argparse
 import os
 import sqlite3
@@ -8,14 +11,17 @@ from contextlib import closing
 from crillion import DAILY_MIX, PROMPTS_FILE, load_pool, normalize, validate_pool
 from yardle import DEFAULT_DATABASE
 
+#the project folder
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
 
+#adds a score column to the plays table if an older database is missing it
 def ensure_score_column(db):
     columns = [row[1] for row in db.execute("PRAGMA table_info(plays)")]
     if "score" not in columns:
         db.execute("ALTER TABLE plays ADD COLUMN score INTEGER")
         print("Added plays.score column.")
 
+#replaces the questions in the database with the ones from the file
 def load_into_db(db, prompts):
     with open(os.path.join(BASE_DIR, "schema_crillion.sql"), encoding="utf-8") as f:
         db.executescript(f.read())
@@ -35,6 +41,7 @@ def load_into_db(db, prompts):
                     db.execute("INSERT INTO crillion_aliases (prompt_id, alias, canonical) VALUES (?, ?, ?)",
                                (p["id"], normalize(alias), canonical))
 
+#checks the questions file and prints a summary and then loads it
 def main():
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("--db", default=DEFAULT_DATABASE, help="SQLite file (default: crimson.db)")
@@ -51,7 +58,7 @@ def main():
     prompts = data["prompts"]
     counts = Counter(p["difficulty"] for p in prompts)
     print(f"OK: {len(prompts)} prompts {dict(counts)}, {sum(len(p['answers']) for p in prompts)} answers.")
-    # how long until prompts start coming back (each difficulty cycles on its own)
+    #how long until prompts start coming back (each difficulty cycles on its own)
     for difficulty, per_day in DAILY_MIX:
         print(f"  {difficulty}: {counts[difficulty]} prompts at {per_day}/day -> "
               f"repeats begin after ~{counts[difficulty] // per_day} days")

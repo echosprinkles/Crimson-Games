@@ -1,3 +1,6 @@
+#we wrote the framework and had claude look over it
+#crillion.py is our crillion game
+
 import json
 import os
 import random
@@ -14,20 +17,22 @@ from flask import Blueprint, current_app, g, jsonify, render_template, request, 
 
 from yardle import DEFAULT_DATABASE, today # shared Easter-time "today" (resets at midnight ET)
 
-# settings (tune the game here)
+#global variables for start date, name, how long user has for game, ect
 
 GAME = "crillion"   # value stored in plays.game
 START_DATE = date(2026, 12, 1) # day 0 of the prompt schedule
-DAILY_MIX = [("easy", 3), ("medium", 2), ("hard", 1)] # in the order they're played
+DAILY_MIX = [("easy", 3), ("medium", 2), ("hard", 1)]
 PROMPTS_PER_DAY = sum(k for _, k in DAILY_MIX) # 6
 DIFFICULTIES = ("easy", "medium", "hard")
 
-TIME_LIMIT = 25 # seconds per prompt
-GRACE = 2 # extra seconds the server allows for network delay
+#seconds per prompt
+TIME_LIMIT = 25 
+GRACE = 2
 
-TYPO_CUTOFF = 0.85  # difflib similarity (0 to 1) needed to accept a misspelling
+#how similar word needs to be to accept a misspelling
+TYPO_CUTOFF = 0.85  
 
-# --- rarity tiers points and share-text symbol for each tier ---
+#rarity tiers points and symbol for each tier (symbol was created by claude)
 TIERS = {
     # keys are stored in the database and the prompt file, so they stay the same
     # even when a display name changes ("concentrator" shows as Senior, etc)
@@ -38,40 +43,44 @@ TIERS = {
     "professor":    {"name": "Tenured Professor", "points": 125, "emoji": "◉"},
     "crillion":     {"name": "One in a Crillion", "points": 200, "emoji": "✦"},
 }
-# the "emoji" are plain text symbols for the share text: a gauge that fills up
-# as answers get rarer, and a star for One in a Crillion the page draws its own badges
-MISS_EMOJI = "○" # wrong answer or out of time: 0 points
-MAX_SCORE = PROMPTS_PER_DAY * TIERS["crillion"]["points"] # 1200
 
-# --- live scoring ---
-# With fewer than this many accepted answers for a prompt, there isn't enough
-# data to measure rarity, so the hand-picked seed_tier is used instead
+#as answers get rarer, and a star for One in a Crillion the page draws its own badges
+MISS_EMOJI = "○" # wrong answer or out of time: 0 points (the symbol was created by claude)
+MAX_SCORE = PROMPTS_PER_DAY * TIERS["crillion"]["points"]
+
+#live scoring
+#with fewer than this many accepted answers for a prompt
+#data to measure rarity so the hand-picked seed_tier is used instead
 LIVE_MIN_RESPONSES = 20
 
-# share = (earlier players who gave THIS answer) / (all ealier accepted answers)
-# checked top to bottom; the first threshold the share reaches wins
+#share = (earlier players who gave this answer) / (all ealier accepted answers)
+#checked top to bottom; the first threshold the share reaches wins
 TIER_THRESHOLDS = [
     (0.20, "tourist"), # 20% or more gave it: the answer everyone gives
     (0.08, "first_year"), # 8% to 20%
     (0.03, "concentrator"), # 3% to 8%
     (0.01, "thesis"), # 1% to 3%: Teaching Fellow
 ]
-# under 1% (but someone has said it before) is Tenured Professor
-# ("One is a Crillion" is handled seperately: nobody has given it before)
+#under 1% (but someone has said it before) is Tenured Professor
+#("One is a Crillion" is handled seperately: nobody has given it before)
 
+#guests get a random id in a cookie so their answers still count
 GUEST_COOKIE = "crillion_guest"
 GUEST_COOKIE_AGE = 60 * 60 * 24 * 365 * 2 # 2 years, in seconds
 
+#where the questions file lives
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
 PROMPTS_FILE = os.path.join(BASE_DIR, "data", "crillion_prompts.json")
 
-# 1 matching
-
-_DELETE = re.compile(r"['’.]")          # apostrophes and periods disappear: "J.P." -> "jp"
-_TO_SPACE = re.compile(r"[^a-z0-9]+")   # any other punctuation becomes a space
+#we used claude for the following global variables and function
+#apostrophes and periods disappear: "J.P." -> "jp"
+_DELETE = re.compile(r"['’.]")
+#any other punctuation becomes a space
+_TO_SPACE = re.compile(r"[^a-z0-9]+")   
 _SPACES = re.compile(r"\s+")
 
 
+#makes different spellings of the same answer look the same
 def normalize(text):
     """make two spellings of the same answer compare equal
     "  The Annenberg-Hall!! " -> "annenberg hall"
@@ -97,6 +106,8 @@ def normalize(text):
         text = text[4:]
     return text
 
+#finds which accepted answer the player meant, allowing small typos
+#gives back None if it isn't on the list
 def match_answer(text, alias_map):
     key = normalize(text)
     if not key:
@@ -106,7 +117,8 @@ def match_answer(text, alias_map):
     close = get_close_matches(key, list(alias_map), n=1, cutoff=TYPO_CUTOFF)
     return alias_map[close[0]] if close else None
 
-# 2 rarity scoring
+#works out how rare an answer is
+#uses the hand-picked tier until enough people have played
 def tier_for(seed_tier, same_count, total_count):
     if total_count < LIVE_MIN_RESPONSES:
         return seed_tier
@@ -118,10 +130,12 @@ def tier_for(seed_tier, same_count, total_count):
             return tier
     return "professor"
 
+#how many points a tier is worth (0 for a miss)
 def points_for(tier):
     return TIERS[tier]["points"] if tier else 0
 
-# 3 daily schedule
+#daily schedule
+#picks the 6 prompts for a day and it is the same for everyone and no repeats until every prompt has been used
 def daily_prompt_ids(day, ids_by_difficulty):
     n = (day - START_DATE).days
     chosen = []
@@ -140,7 +154,7 @@ def daily_prompt_ids(day, ids_by_difficulty):
                 picked += 1
     return chosen
 
-# validating the prompt pool (used by seed_crillion.py and the tests)
+#validates the prompt pool and checks the questions file for mistakes and gives back a list of problems
 def validate_pool (data):
     errors = []
     prompts = data.get("prompts") if isinstance(data, dict) else None
@@ -164,7 +178,7 @@ def validate_pool (data):
             errors.append(f"{where}: needs at least one answer")
             continue
 
-        owner = {} # normlized alias -> answer name that claimed it
+        owner = {}
         for answer in answers:
             name = str(answer.get("name", "")).strip()
             if not name or not normalize(name):
@@ -189,18 +203,21 @@ def validate_pool (data):
             errors.append(f"need at least {k} {difficulty} prompts for one day, have {have}")
     return errors
 
-# database helpers
+#opens the database
 def get_db():
     db = sqlite3.connect(current_app.config.get("DATABASE", DEFAULT_DATABASE))
     db.row_factory = sqlite3.Row
     return db
 
+#the current time in seconds (used for the timer)
 def now():
     return time.time()
 
+#a short date like "Dec 6"
 def date_label(day):
     return f"{day:%b} {day.day}"
 
+#the prompts for a day, saved the first time so they never change
 def get_schedule(db, day):
     key = day.isoformat()
     rows = db.execute("SELECT prompt_id FROM crillion_schedule WHERE date = ? ORDER BY slot", (key,)).fetchall()
@@ -222,20 +239,22 @@ def get_schedule(db, day):
     rows = db.execute("SELECT prompt_id FROM crillion_schedule WHERE date = ? ORDER BY slot", (key,)).fetchall()
     return [r["prompt_id"] for r in rows]
 
+#every accepted spelling for a prompt, pointing to its answer
 def alias_map_from_db(db,prompt_id):
     rows = db.execute("SELECT alias, canonical FROM crillion_aliases WHERE prompt_id = ?", (prompt_id,))
     return {r["alias"]: r["canonical"] for r in rows}
 
+#the good version of an answer's name to show on screen
 def display_name(db, prompt_id, canonical):
     """'Annenberg Hall' for canonical 'annenberg hall' (falls back to the canonical text)"""
     row = db.execute("SELECT display FROM crillion_answers WHERE prompt_id = ? AND canonical = ?",
                      (prompt_id, canonical)).fetchone()
     return row["display"] if row else canonical
 
-# players: logged-in users by user_id, guests by a random id in a cookie
 
 _GUEST_ID = re.compile(r"^[0-9a-f]{32}$")
 
+#who is playing
 def current_player_id():
     if session.get("user_id"):
         return f"u:{session['user_id']}"
@@ -245,7 +264,7 @@ def current_player_id():
         g.new_guest_id = guest
     return f"g:{guest}"
 
-# a player's progress for today
+#a player's progress for today
 def load_progress(db, day, player):
     """today's response rows for this player, after timing out any expired prompt
 
@@ -267,9 +286,11 @@ def load_progress(db, day, player):
                           (key, player)).fetchall()
     return rows
 
+#the prompt that's running right now, if there is one
 def active_row(rows):
     return next((r for r in rows if r["answered_at"] is None), None)
 
+#how many prompts have been answered or timed out
 def finished_count(rows):
     return sum(1 for r in rows if r["answered_at"] is not None)
 
@@ -284,6 +305,7 @@ def prompt_payload(db, row):
         "timeLimit": TIME_LIMIT,
     }
 
+#saves the day's total to the leaderboard once all 6 are done
 def record_play_if_done(db, day, rows):
     if not session.get("user_id") or finished_count(rows) < PROMPTS_PER_DAY:
         return
@@ -297,13 +319,14 @@ def record_play_if_done(db, day, rows):
         current_app.logger.warning("Crillion: could not save play: %s", e)
 
 
+#a short summary of each finished prompt for the progress marks
 def history(rows):
     return [{"slot": r["slot"], "outcome": r["outcome"], "tier": r["tier"], "points": r["points"] or 0}
             for r in rows if r["answered_at"] is not None]
 
-# routes
 crillion_bp = Blueprint("crillion", __name__, url_prefix="/crillion")
 
+#after each crillion request, give new guests their id cookie
 @crillion_bp.after_request
 def set_guest_cookie(response):
     guest = g.get("new_guest_id")
@@ -311,12 +334,15 @@ def set_guest_cookie(response):
         response.set_cookie(GUEST_COOKIE, guest, max_age=GUEST_COOKIE_AGE, httponly=True, samesite="Lax")
     return response
 
+#the crillion page itself
 @crillion_bp.route("/")
 def index():
     tiers = [dict(key=k, **v) for k, v in TIERS.items()]
     return render_template("crillion/index.html", tiers=tiers, time_limit=TIME_LIMIT,
                            prompts_per_day=PROMPTS_PER_DAY, max_score=MAX_SCORE, miss_emoji=MISS_EMOJI)
 
+#today's progress (crillion.js asks for this when the page opens)
+#if a prompt was running, it comes back with the time left
 @crillion_bp.route("/state")
 def state():
     day, player = today(), current_player_id()
@@ -336,6 +362,8 @@ def state():
             "history": history(rows),
         })
 
+#starts the next prompt and records the start time on the server
+#so pausing the browser can't stop the clock
 @crillion_bp.route("/next", methods=["POST"])
 def next_prompt():
     day, player = today(), current_player_id()
@@ -355,6 +383,7 @@ def next_prompt():
         row = active_row(load_progress(db, day, player))
         return jsonify(prompt_payload(db, row))
 
+#checks an answer, works out its tier and points, and saves it
 @crillion_bp.route("/answer", methods=["POST"])
 def answer():
     day, player = today(), current_player_id()
@@ -419,6 +448,7 @@ def answer():
             "done": finished_count(rows) >= PROMPTS_PER_DAY,
         })
 
+#the end screen: each prompt, your answer and the most common answers
 @crillion_bp.route("/results")
 def results():
     day, player = today(), current_player_id()
@@ -450,6 +480,7 @@ def results():
         return jsonify({"dateLabel": date_label(day), "total": sum(i["points"] for i in items),
                         "maxScore": MAX_SCORE, "items": items})
 
+#reads the questions file
 def load_pool(path=PROMPTS_FILE):
     with open(path, encoding="utf-8") as f:
         return json.load(f)

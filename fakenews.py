@@ -1,3 +1,7 @@
+#we wrote the framework and had claude look over it
+#fakenews.py: fake news crimson
+#each game is 5 rounds, each pairing a real crimson headline with a made-up one
+
 import json
 import os
 import random
@@ -11,27 +15,34 @@ from yardle import today
 
 import crimson_scraper
 
+#the name saved in the plays table, 5 rounds per game, the fake headlines file,
+#and how many recent games to avoid repeating headlines from
 GAME = "fakenews"
 ROUNDS = 5
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
 FAKES_FILE = os.path.join(BASE_DIR, "data", "fakenews_fakes.json")
 RECENT_GAMES = 3
 
+#the bundle of fake news pages: every address starts with /fakenews
 fakenews_bp = Blueprint("fakenews", __name__, url_prefix="/fakenews")
 
+#opens the database
 def get_db():
     db = sqlite3.connect(current_app.config.get("DATABASE", crimson_scraper.DEFAULT_DATABASE))
     db.row_factory = sqlite3.Row
     return db
 
+#a simplified headline (lowercase, no punctuation) for comparing headlines
 def _key(title):
     return re.sub(r"[^a-z0-9]+", " ", title.lower()).strip()
 
+#reads the made-up headlines and their sections from the json file
 def read_fakes(path=FAKES_FILE):
     with open(path, encoding="utf-8") as f:
         data = json.load(f)
     return [(t.strip(), section) for section, titles in data["sections"].items() for t in titles if t.strip()]
 
+#copies the made-up headlines into the database (app.py runs this on start)
 def load_fakes(database, path=FAKES_FILE):
     crimson_scraper.migrate(database)
     fakes = read_fakes(path)
@@ -40,6 +51,7 @@ def load_fakes(database, path=FAKES_FILE):
                        "ON CONFLICT (title) DO UPDATE SET section = excluded.section", fakes)
     return len(fakes)
 
+#the real and fake headlines used in your recent games
 def recent_ids(db, game_ids):
     if not game_ids:
         return set(), set()
@@ -48,6 +60,8 @@ def recent_ids(db, game_ids):
                       game_ids).fetchall()
     return {r["article_id"] for r in rows}, {r["fake_id"] for r in rows}
 
+#picks 5 rounds: a real headline and a fake one, from the same section when possible,
+#avoiding headlines from your recent games, with the real one randomly on side a or b
 def pick_rounds(db, avoid_articles=(), avoid_fakes=(), rng=random):
     articles = db.execute("SELECT id, title, section FROM fakenews_articles WHERE image_url IS NOT NULL").fetchall()
     real_titles = {_key(a["title"]) for a in articles}
@@ -74,9 +88,11 @@ def pick_rounds(db, avoid_articles=(), avoid_fakes=(), rng=random):
         rounds.append((article["id"], fake["id"], rng.randint(0,1)))
     return rounds
 
+#the section to show, or "News" if it's missing
 def section_label(section):
     return section or "News"
 
+#every round of a game with its real and fake headline
 def round_rows(db, game_id):
     return db.execute(
         "SELECT r.*, a.title AS real_title, a.section AS real_section, a.url, a.image_url, a.description, "
@@ -84,16 +100,19 @@ def round_rows(db, game_id):
         "JOIN fakenews_articles a ON a.id = r.article_id JOIN fakenews_fakes f ON f.id = r.fake_id "
         "WHERE r.game_id = ? ORDER BY r.round", (game_id,)).fetchall()
 
+#the two headlines for a round in a/b order
 def headlines(row):
     pair = [row["fake_title"], row["fake_title"]]
     pair[row["real_side"]] = row["real_title"]
     return pair
 
+#the two section labels for a round in a/b order
 def sections(row):
     pair = [section_label(row["fake_section"])] * 2
     pair[row["real_side"]] = section_label(row["real_section"])
     return pair
 
+#the real story for an answered round: photo, link and description
 def reveal(row):
     return {
         "round": row["round"],
@@ -104,6 +123,7 @@ def reveal(row):
                     "description": row["description"], "published": row["published"]},
     }
 
+#everything the browser is allowed to see about a game
 def public_state(rows):
     answered = [r for r in rows if r["choice"] is not None]
     return {
@@ -116,6 +136,7 @@ def public_state(rows):
         "done": len(answered) == len(rows),
     }
 
+#saves a finished game to the leaderboard (first game each day only)
 def record_play_if_first_today(db, rows):
     user_id = session.get("user_id")
     if not user_id or any(r["choice"] is None for r in rows):
@@ -129,6 +150,7 @@ def record_play_if_first_today(db, rows):
     except sqlite3.Error as e:
         current_app.logger.warning("Fake News Crimson: could not save play: %s", e)
 
+#the game in progress, remembered in the session cookie
 def current_game(db):
     game_id = session.get("fakenews_game")
     if not game_id:
@@ -137,6 +159,7 @@ def current_game(db):
     return (game_id, rows) if rows else (None, [])
 
 
+#the fake news page itself, with today's date and headline counts
 @fakenews_bp.route("/")
 def index():
     with closing(get_db()) as db:
@@ -146,6 +169,7 @@ def index():
     return render_template("fakenews/index.html", rounds=ROUNDS, article_count = articles, fake_count = fakes, 
                            date_line=f"{day:%A, %B} {day.day}, {day.year}", volume=day.year - 1872)
 
+#your game in progress, if there is one
 @fakenews_bp.route("/state")
 def stat():
     with closing(get_db()) as db:
@@ -154,6 +178,7 @@ def stat():
             return jsonify({"game": None})
         return jsonify({"game": public_state(rows)})
 
+#starts a new game
 @fakenews_bp.route("/new", methods=["POST"])
 def new_game():
     with closing(get_db()) as db:
@@ -170,6 +195,7 @@ def new_game():
             session["fakenews_recent"] = ([game_id] + session.get("fakenews_recent", []))[:RECENT_GAMES]
             return jsonify({"game": public_state(round_rows(db, game_id))})
 
+#records your pick for the current round and reveals the real story
 @fakenews_bp.route("/answer", methods=["POST"])
 def answer():
     data = request.get_json(silent=True)

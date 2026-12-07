@@ -1,3 +1,6 @@
+#we wrote the framework and had claude look over it
+#seed_yardle.py checks the yardle answer list and schedules a word for each day
+
 import argparse
 import os
 import random
@@ -8,8 +11,11 @@ from datetime import timedelta
 
 from yardle import DATA_DIR, DEFAULT_DATABASE, START_DATE, VALID_WORDS, WORD_PATTERN, GUESSES, today
 
+#the project folder
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
 
+#reads data/answers.txt and keeps only real five letter words with no repeats
+#prints a warning for every line it skips
 def check_answers(path):
     good, seen, warnings = [], {}, 0
     with open(path, encoding="utf-8") as f:
@@ -28,6 +34,7 @@ def check_answers(path):
                 good.append(word)
     return good, warnings
 
+#checks the answers and then shuffles them and gives each day one word
 def main():
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("--db", default=DEFAULT_DATABASE, help="SQLite file (default: crimson.db)")
@@ -45,10 +52,10 @@ def main():
         with open(os.path.join(BASE_DIR, "schema_yardle.sql"), encoding="utf-8") as f:
             db.executescript(f.read())
         if args.schedule:
-            # never change a puzzle that's already live: start tomorrow if START_DATE has passed
+            #never change a puzzle that's already live: start tomorrow if START_DATE has passed
             first = max(START_DATE, today() + timedelta(days=1))
             order = answers[:]
-            random.shuffle(order)   # unseeded on purpose: the order can't be recreated from the code
+            random.shuffle(order)
             with db:
                 for i, word in enumerate(order):
                     db.execute(
@@ -60,7 +67,5 @@ def main():
         db.commit()
     print(f"Tables ready in {args.db}. {len(VALID_WORDS)} valid guesses loaded.")
 
-
 if __name__ == "__main__":
     main()
-

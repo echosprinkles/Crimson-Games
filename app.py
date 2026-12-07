@@ -1,3 +1,4 @@
+#we wrote the framework and had claude look over it
 #app.py is the starting point of our website
 #flask runs this file (on pythonanywhere the wsgi file does "from app import app")
 

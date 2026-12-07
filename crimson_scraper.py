@@ -1,3 +1,6 @@
+#we wrote the framework and had claude look over it and we used claude to teach us how to scrape from actual websites
+#crimson_scraper.py collects real headlines from thecrimson.com for fake news crimson
+
 import argparse
 import logging
 import os
@@ -12,8 +15,12 @@ from urllib.parse import urljoin, urlsplit
 
 import requests
 
+#prints messages about what the scraper is doing
 log = logging.getLogger("crimson_scraper")
 
+#the website, the section pages to check for new articles,
+#how the bot introduces itself, how long to wait, and how often to check
+#(FAKENEWS_POLL_MINUTES = 0 turns the background checking off)
 SITE = "https://www.thecrimson.com"
 LISTING_PAGES = ["/", "/section/news/", "/section/opinion/", "/section/sports/",
                    "/section/arts/", "/section/fm", "/section/metro"]
@@ -24,17 +31,21 @@ POLL_MINUTES = float(os.environ.get("FAKENEWS_POLL_MINUTES", "10"))
 BACKFILL_TARGET = 150
 MIN_ARTICLES = 40
 
+#the project folder and the backup database location
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
 DEFAULT_DATABASE = os.path.join(BASE_DIR, "crimson.db")
 
+#patterns for article addresses, " | The Harvard Crimson" at the end of titles, and the section name
 ARTICLE_PATH = re.compile(r"^/article/(\d{4})/(\d{1,2})/(\d{1,2})/([^/?#]+)/?$")
 TITLE_SUFFIX = re.compile(r"\s*\|\s*The Harvard Crimson\s*$", re.I)
 SECTION_JSON = re.compile(r'"articleSection"\s*:\s*"([^"]{1,40})"')
 
+#turns the site's section names into the ones the game shows
 SECTION_NAMES = {"fm": "Magazine", "fifteen minutes": "Magazine", "magazine": "Magazine", "news": "News",
                  "opinion": "Opinion", "arts": "Arts", "sports": "Sports", "metro": "Metro",
                  "blog": "Blog", "flyby": "Blog", "multimedia": "Multimedia"}
 
+#reads a web page and collects its <meta> tags and links
 class _PageParser(HTMLParser):
     """collects <meta property/name=... content=...> and every <a href>"""
 
@@ -51,11 +62,13 @@ class _PageParser(HTMLParser):
         elif tag == "a" and a.get("href"):
             self.links.append(a["href"])
 
+#runs the page reader on some html
 def _parse(html):
     parser = _PageParser()
     parser.feed(html)
     return parser
 
+#turns any link into a standard article address, or None if it isn't an article
 def canonical_article_url(href):
     """'https://www.thecrimson.com/article/2026/12/1/slug/' for any link to an article, else None"""
 
@@ -70,6 +83,7 @@ def canonical_article_url(href):
     y, mo, d, slug = m.groups()
     return f"{SITE}/article/{y}/{int(mo)}/{int(d)}/{slug}/"
 
+#the date an article was published, read from its address
 def published_date(url):
     m = ARTICLE_PATH.match(urlsplit(url).path)
     if not m:
@@ -77,6 +91,7 @@ def published_date(url):
     y, mo, d, _ = m.groups()
     return f"{y}-{int(mo):02d}-{int(d):02d}"
 
+#every article link on a page, without repeats
 def article_links(html):
     seen = []
     for href in _parse(html).links:
@@ -85,11 +100,13 @@ def article_links(html):
             seen.append(url)
     return seen
 
+#tidies a title: fixes symbols, removes the site name and extra spaces
 def clean_title(text):
     text = unescape(text or "")
     text = TITLE_SUFFIX.sub("", text)
     return re.sub(r"\s+", " ", text).strip()
 
+#finds the section (news, opinion...) in an article page
 def parse_section(html):
     m = SECTION_JSON.search(html)
     if not m:
@@ -97,6 +114,7 @@ def parse_section(html):
     name = unescape(m.group(1)).strip()
     return SECTION_NAMES.get(name.lower(), name.title()) if name else None
 
+#builds the title, section, photo, description and date from an article page
 def parse_article(html, url):
     meta = _parse(html).meta
     title = clean_title(meta.get("twitter:title") or meta.get("og:title"))
@@ -115,6 +133,7 @@ def parse_article(html, url):
     }
 
 
+#creates the fake news tables and adds the section column to older databases
 def migrate(database=DEFAULT_DATABASE):
     with closing(sqlite3.connect(database)) as db, db:
         with open(os.path.join(BASE_DIR, "schema_fakenews.sql"), encoding="utf-8") as f:
@@ -123,19 +142,23 @@ def migrate(database=DEFAULT_DATABASE):
             if "section" not in {r[1] for r in db.execute(f"PRAGMA table_info({table})")}:
                 db.execute(f"ALTER TABLE {table} ADD COLUMN section TEXT")
 
+#downloads one page (gives an error if it fails)
 def _get(session, url):
     resp = session.get(url, timeout=TIMEOUT)
     resp.raise_for_status()
     return resp.text
 
+#a connection to the website that introduces itself as our bot
 def _new_session():
     s = requests.Session()
     s.headers["User-Agent"] = USER_AGENT
     return s
 
+#every article address already saved
 def known_urls(db):
     return {r[0] for r in db.execute("SELECT url FROM fakenews_articles")}
 
+#saves one article, skipping it if it's already saved
 def save_article(db, article):
     with db:
         cur = db.execute(
@@ -143,6 +166,7 @@ def save_article(db, article):
             "VALUES (:url, :title, :section, :image_url, :description, :published)", article)
     return cur.rowcount == 1
 
+#reads each section page and collects the article links on it
 def listing_urls(session):
     found = []
     for path in LISTING_PAGES:
@@ -154,6 +178,8 @@ def listing_urls(session):
             log.warning("Could not read %s: %s", path, e)
     return found
 
+#visits every new article link and saves it
+#in backfill mode it also follows links inside articles until it has about 150
 def update(database=DEFAULT_DATABASE, backfill=False, target=BACKFILL_TARGET, session=None):
     session = session or _new_session()
     with closing(sqlite3.connect(database)) as db:
@@ -182,6 +208,7 @@ def update(database=DEFAULT_DATABASE, backfill=False, target=BACKFILL_TARGET, se
             time.sleep(PAUSE)
     return added
 
+#fills in the section for saved articles that don't have one
 def fill_sections(database=DEFAULT_DATABASE, limit=25, session=None):
     session = session or _new_session()
     with closing(sqlite3.connect(database)) as db:
@@ -203,6 +230,7 @@ def fill_sections(database=DEFAULT_DATABASE, limit=25, session=None):
 _watcher_lock = threading.Lock()
 _watcher_started = False
 
+#keeps checking for new articles forever, waiting between checks
 def watch(database=DEFAULT_DATABASE, minutes=POLL_MINUTES, stop=None):
     session = _new_session()
     last_seen = None
@@ -228,6 +256,7 @@ def watch(database=DEFAULT_DATABASE, minutes=POLL_MINUTES, stop=None):
         else:
             time.sleep(minutes * 60)
 
+#starts watch() in the background, only once (app.py calls this)
 def start_watcher(database=DEFAULT_DATABASE, minutes=POLL_MINUTES):
     global _watcher_started
     if minutes <= 0:
@@ -239,6 +268,7 @@ def start_watcher(database=DEFAULT_DATABASE, minutes=POLL_MINUTES):
     threading.Thread(target=watch, args=(database, minutes), name="crimson-watcher", daemon=True).start()
     return True
 
+#only runs when you start this file yourself
 if __name__ == "__main__":
     logging.basicConfig(level=logging.INFO, format="%(asctime)s %(message)s")
     ap = argparse.ArgumentParser(description="Collection headlines from thecrimson.com")

@@ -7,14 +7,14 @@ CREATE TABLE IF NOT EXISTS crimnections_levels (
 
 CREATE TABLE IF NOT EXISTS crimnections_puzzles (
     id      INTEGER PRIMARY KEY,
-    title   TEXT NOT NULL              -- a nickname for the puzzle, shown under the board
+    title   TEXT NOT NULL              
 );
 
--- One row per group: four rows (levels 1-4) per puzzle
+/*one row per group with four rows (levels 1-4) per puzzle*/
 CREATE TABLE IF NOT EXISTS crimnections_groups (
     puzzle_id INTEGER NOT NULL REFERENCES crimnections_puzzles(id),
     level     INTEGER NOT NULL REFERENCES crimnections_levels(level),
-    category  TEXT NOT NULL,           -- what the four words have in common
+    category  TEXT NOT NULL,           
     word1     TEXT NOT NULL,
     word2     TEXT NOT NULL,
     word3     TEXT NOT NULL,
@@ -22,7 +22,8 @@ CREATE TABLE IF NOT EXISTS crimnections_groups (
     PRIMARY KEY (puzzle_id, level)
 );
 
--- ---------------------------------------------------------------- levels
+
+/*levels*/
 
 INSERT OR REPLACE INTO crimnections_levels (level, name, blurb, emoji) VALUES
     (1, 'Freshman',  'The most obvious',       '🟨'),
@@ -30,7 +31,7 @@ INSERT OR REPLACE INTO crimnections_levels (level, name, blurb, emoji) VALUES
     (3, 'Junior',    'Know your campus',       '🟦'),
     (4, 'Senior',    'The sneakiest',          '🟥');
 
--- ---------------------------------------------------------------- puzzles
+/*puzzles*/
 
 INSERT OR REPLACE INTO crimnections_puzzles (id, title) VALUES
     (1,  'Opening Day'),
@@ -44,6 +45,7 @@ INSERT OR REPLACE INTO crimnections_puzzles (id, title) VALUES
     (9,  'Across the River'),
     (10, 'The Game');
 
+/*the following was generated with the help of claude and then modified*/
 INSERT OR REPLACE INTO crimnections_groups (puzzle_id, level, category, word1, word2, word3, word4) VALUES
     -- 1 Opening Day
     (1, 1, 'Harvard libraries',                 'WIDENER',  'LAMONT',   'HOUGHTON',  'PUSEY'),
@@ -321,3 +323,289 @@ INSERT OR REPLACE INTO crimnections_groups (puzzle_id, level, category, word1, w
     (40, 2, 'After four years',                 'ALUMNI',   'THESIS',   'COMMENCEMENT', 'REUNION'),
     (40, 3, 'Class years',                      'FIRST-YEAR', 'SOPHOMORE', 'JUNIOR', 'SENIOR'),
     (40, 4, '___ call',                         'ROLL',     'CURTAIN',  'CLOSE',     'WAKE-UP');
+
+-- ---------------------------------------------------------------- more puzzles 41-80 (added December 2026)
+-- the following was generated with the help of claude and then modified
+
+INSERT OR REPLACE INTO crimnections_puzzles (id, title) VALUES
+    (41, 'Check Mate'),
+    (42, 'Quad Life'),
+    (43, 'Statehouse'),
+    (44, 'Pudding'),
+    (45, 'Cambridge Common'),
+    (46, 'Lab Partners'),
+    (47, 'Head of the Charles'),
+    (48, 'Primal Scream'),
+    (49, 'Annenberg'),
+    (50, 'Yardfest'),
+    (51, 'Polar Plunge'),
+    (52, 'Mather Lather'),
+    (53, 'Dunster Moose'),
+    (54, 'Kirkland'),
+    (55, 'Widener Steps'),
+    (56, 'Memorial Church'),
+    (57, 'Cold Brew'),
+    (58, 'Housing Day'),
+    (59, 'Out of Town'),
+    (60, 'Freeze Frame'),
+    (61, 'Comedy Hour'),
+    (62, 'Veritas'),
+    (63, 'Snow Day'),
+    (64, 'Dorm Room'),
+    (65, 'Brain Food'),
+    (66, 'Sanders Theatre'),
+    (67, 'The Coop'),
+    (68, 'Leverett Towers'),
+    (69, 'Test Kitchen'),
+    (70, 'Weekend'),
+    (71, 'Housing Lottery'),
+    (72, 'Allston Bound'),
+    (73, 'Map Room'),
+    (74, 'Check In'),
+    (75, 'Graduate School'),
+    (76, 'Fly-By'),
+    (77, 'Commons'),
+    (78, 'Crimson Tide'),
+    (79, 'Square Dance'),
+    (80, 'Lights Out');
+
+INSERT OR REPLACE INTO crimnections_groups (puzzle_id, level, category, word1, word2, word3, word4) VALUES
+    -- 41 Check Mate
+    (41, 1, 'Chess pieces', 'KNIGHT', 'BISHOP', 'ROOK', 'PAWN'),
+    (41, 2, 'Noble titles', 'DUKE', 'EARL', 'BARON', 'COUNT'),
+    (41, 3, 'Parts of a castle', 'MOAT', 'TOWER', 'KEEP', 'DRAWBRIDGE'),
+    (41, 4, '___mate', 'CHECK', 'ROOM', 'CLASS', 'SOUL'),
+
+    -- 42 Quad Life
+    (42, 1, 'In the Radcliffe Quad', 'CABOT', 'CURRIER', 'PFORZHEIMER', 'HILLES'),
+    (42, 2, 'Ways to get from the Quad to the Yard', 'WALK', 'SHUTTLE', 'BIKE', 'SCOOTER'),
+    (42, 3, 'Four-sided shapes', 'SQUARE', 'RHOMBUS', 'TRAPEZOID', 'KITE'),
+    (42, 4, 'Muscles, for short', 'QUAD', 'GLUTE', 'BICEP', 'DELT'),
+
+    -- 43 Statehouse
+    (43, 1, 'New England states', 'MAINE', 'VERMONT', 'CONNECTICUT', 'MASSACHUSETTS'),
+    (43, 2, 'New England capitals', 'BOSTON', 'CONCORD', 'HARTFORD', 'AUGUSTA'),
+    (43, 3, 'Places that border Boston', 'NEWTON', 'BROOKLINE', 'SOMERVILLE', 'QUINCY'),
+    (43, 4, 'Boston streets', 'NEWBURY', 'BOYLSTON', 'HANOVER', 'TREMONT'),
+
+    -- 44 Pudding
+    (44, 1, 'Desserts', 'PIE', 'CAKE', 'BROWNIE', 'COOKIE'),
+    (44, 2, '___ pudding', 'RICE', 'BREAD', 'CHOCOLATE', 'TAPIOCA'),
+    (44, 3, 'People in a theater', 'USHER', 'UNDERSTUDY', 'DIRECTOR', 'PLAYWRIGHT'),
+    (44, 4, 'Broadway musicals', 'CATS', 'RENT', 'HAMILTON', 'WICKED'),
+
+    -- 45 Cambridge Common
+    (45, 1, 'Trees', 'OAK', 'MAPLE', 'ELM', 'BIRCH'),
+    (45, 2, 'Harvard Square spots', 'COOP', 'THE PIT', 'BRATTLE', 'KIOSK'),
+    (45, 3, 'Revolutionary War figures', 'WASHINGTON', 'REVERE', 'ADAMS', 'HANCOCK'),
+    (45, 4, 'Common ___', 'SENSE', 'COLD', 'GROUND', 'DENOMINATOR'),
+
+    -- 46 Lab Partners
+    (46, 1, 'Lab equipment', 'BEAKER', 'PIPETTE', 'BURNER', 'TEST TUBE'),
+    (46, 2, 'Metric units', 'GRAM', 'LITER', 'METER', 'KELVIN'),
+    (46, 3, 'Scientists with laws named after them', 'NEWTON', 'BOYLE', 'OHM', 'HOOKE'),
+    (46, 4, '___ cell', 'STEM', 'FUEL', 'PRISON', 'SOLAR'),
+
+    -- 47 Head of the Charles
+    (47, 1, 'On your face', 'EAR', 'NOSE', 'CHIN', 'BROW'),
+    (47, 2, 'Boathouses on the Charles', 'WELD', 'NEWELL', 'DEWOLFE', 'RIVERSIDE'),
+    (47, 3, 'Parts of a river', 'BANK', 'MOUTH', 'BED', 'CURRENT'),
+    (47, 4, 'Head___', 'BAND', 'LINE', 'LIGHT', 'START'),
+
+    -- 48 Primal Scream
+    (48, 1, 'Ways to shout', 'YELL', 'HOLLER', 'SHRIEK', 'ROAR'),
+    (48, 2, 'Months with 30 days', 'APRIL', 'JUNE', 'SEPTEMBER', 'NOVEMBER'),
+    (48, 3, 'Track events', 'SPRINT', 'RELAY', 'MARATHON', 'HURDLES'),
+    (48, 4, 'Prime numbers', 'TWO', 'THREE', 'FIVE', 'SEVEN'),
+
+    -- 49 Annenberg
+    (49, 1, 'Meals', 'BREAKFAST', 'BRUNCH', 'LUNCH', 'DINNER'),
+    (49, 2, 'Kitchen appliances', 'TOASTER', 'BLENDER', 'MICROWAVE', 'OVEN'),
+    (49, 3, 'Hogwarts houses', 'GRYFFINDOR', 'HUFFLEPUFF', 'RAVENCLAW', 'SLYTHERIN'),
+    (49, 4, '___ hall', 'TOWN', 'MUSIC', 'MESS', 'POOL'),
+
+    -- 50 Yardfest
+    (50, 1, 'Music genres', 'ROCK', 'JAZZ', 'POP', 'FOLK'),
+    (50, 2, 'At a concert', 'STAGE', 'AMP', 'ENCORE', 'MOSH PIT'),
+    (50, 3, 'Imperial units', 'FOOT', 'INCH', 'MILE', 'ACRE'),
+    (50, 4, '___stick', 'JOY', 'YARD', 'DRUM', 'CHOP'),
+
+    -- 51 Polar Plunge
+    (51, 1, 'Kinds of bear', 'POLAR', 'GRIZZLY', 'PANDA', 'BLACK'),
+    (51, 2, 'Cold places', 'ARCTIC', 'TUNDRA', 'GLACIER', 'ANTARCTICA'),
+    (51, 3, 'Things that melt', 'SNOW', 'BUTTER', 'CHOCOLATE', 'CANDLE'),
+    (51, 4, 'Ice ___', 'AGE', 'CREAM', 'SKATE', 'BERG'),
+
+    -- 52 Mather Lather
+    (52, 1, 'In the shower', 'SHAMPOO', 'TOWEL', 'TOOTHBRUSH', 'LOOFAH'),
+    (52, 2, 'Bubbles', 'FOAM', 'SUDS', 'FROTH', 'LATHER'),
+    (52, 3, 'Architecture styles', 'GOTHIC', 'BAROQUE', 'BRUTALIST', 'GEORGIAN'),
+    (52, 4, '___ opera', 'SOAP', 'SPACE', 'ROCK', 'GRAND'),
+
+    -- 53 Dunster Moose
+    (53, 1, 'Deer family', 'MOOSE', 'ELK', 'CARIBOU', 'REINDEER'),
+    (53, 2, 'Canadian provinces', 'ONTARIO', 'QUEBEC', 'ALBERTA', 'MANITOBA'),
+    (53, 3, 'Hockey words', 'PUCK', 'STICK', 'RINK', 'ZAMBONI'),
+    (53, 4, 'Hair products', 'GEL', 'MOUSSE', 'SPRAY', 'POMADE'),
+
+    -- 54 Kirkland
+    (54, 1, 'Big-box stores', 'COSTCO', 'TARGET', 'WALMART', 'IKEA'),
+    (54, 2, 'Star Trek captains', 'KIRK', 'PICARD', 'JANEWAY', 'SISKO'),
+    (54, 3, 'Houses not named after a Harvard president', 'ADAMS', 'CABOT', 'CURRIER', 'PFORZHEIMER'),
+    (54, 4, '___land', 'DISNEY', 'WONDER', 'HOME', 'MAIN'),
+
+    -- 55 Widener Steps
+    (55, 1, 'Ways to go up', 'STAIRS', 'LADDER', 'ELEVATOR', 'ESCALATOR'),
+    (55, 2, 'Dances', 'SALSA', 'TANGO', 'WALTZ', 'FOXTROT'),
+    (55, 3, 'Famous ships', 'TITANIC', 'MAYFLOWER', 'ENDURANCE', 'BEAGLE'),
+    (55, 4, 'Step___', 'MOTHER', 'SON', 'CHILD', 'STOOL'),
+
+    -- 56 Memorial Church
+    (56, 1, 'Winter celebrations', 'CHRISTMAS', 'HANUKKAH', 'KWANZAA', 'SOLSTICE'),
+    (56, 2, 'Tall, pointed structures', 'STEEPLE', 'SPIRE', 'OBELISK', 'MINARET'),
+    (56, 3, 'Harvard Yard buildings that aren''t dorms', 'SEVER', 'EMERSON', 'BOYLSTON', 'ROBINSON'),
+    (56, 4, 'Memorial ___', 'DAY', 'DRIVE', 'HALL', 'SERVICE'),
+
+    -- 57 Cold Brew
+    (57, 1, 'Teas', 'GREEN', 'CHAI', 'OOLONG', 'EARL GREY'),
+    (57, 2, 'Coffee chains', 'STARBUCKS', 'DUNKIN''', 'PEET''S', 'TATTE'),
+    (57, 3, 'Starbucks cup sizes', 'TALL', 'GRANDE', 'VENTI', 'TRENTA'),
+    (57, 4, '___ bean', 'JELLY', 'KIDNEY', 'PINTO', 'LIMA'),
+
+    -- 58 Housing Day
+    (58, 1, 'Moving supplies', 'BOX', 'TAPE', 'BUBBLE WRAP', 'DOLLY'),
+    (58, 2, 'Parts of a house', 'ATTIC', 'BASEMENT', 'PORCH', 'CHIMNEY'),
+    (58, 3, 'Royal houses', 'TUDOR', 'WINDSOR', 'YORK', 'STUART'),
+    (58, 4, '___house', 'GREEN', 'LIGHT', 'DOG', 'FARM'),
+
+    -- 59 Out of Town
+    (59, 1, 'Newspaper names', 'GLOBE', 'HERALD', 'TIMES', 'POST'),
+    (59, 2, 'Magazines', 'VOGUE', 'PEOPLE', 'WIRED', 'ATLANTIC'),
+    (59, 3, 'Newspaper sections', 'SPORTS', 'OPINION', 'ARTS', 'OBITUARIES'),
+    (59, 4, '___ paper', 'TOILET', 'WAX', 'TISSUE', 'CONSTRUCTION'),
+
+    -- 60 Freeze Frame
+    (60, 1, 'Famous statues', 'LIBERTY', 'DAVID', 'THINKER', 'SPHINX'),
+    (60, 2, 'Sculpting materials', 'MARBLE', 'CLAY', 'GRANITE', 'WAX'),
+    (60, 3, 'Wedding anniversary gifts', 'PAPER', 'TIN', 'SILVER', 'DIAMOND'),
+    (60, 4, '___ tag', 'FREEZE', 'LASER', 'PRICE', 'NAME'),
+
+    -- 61 Comedy Hour
+    (61, 1, 'Kinds of comedy', 'SKETCH', 'STANDUP', 'IMPROV', 'SATIRE'),
+    (61, 2, 'Late-night hosts', 'CONAN', 'FALLON', 'COLBERT', 'KIMMEL'),
+    (61, 3, 'The Simpsons', 'HOMER', 'MARGE', 'BART', 'LISA'),
+    (61, 4, '___line', 'PUNCH', 'DEAD', 'SKY', 'HEM'),
+
+    -- 62 Veritas
+    (62, 1, 'Truthfulness', 'FACT', 'HONESTY', 'CANDOR', 'VERITY'),
+    (62, 2, 'Fairy tale characters', 'PINOCCHIO', 'CINDERELLA', 'RAPUNZEL', 'GOLDILOCKS'),
+    (62, 3, 'English words borrowed from Latin', 'AGENDA', 'ALIBI', 'VETO', 'STATUS'),
+    (62, 4, 'Half___', 'TIME', 'LIFE', 'MOON', 'PIPE'),
+
+    -- 63 Snow Day
+    (63, 1, 'Winter sports', 'SKIING', 'SLEDDING', 'SNOWBOARDING', 'SKATING'),
+    (63, 2, 'Building a snowman', 'CARROT', 'COAL', 'SCARF', 'BUTTONS'),
+    (63, 3, 'Frozen characters', 'ELSA', 'ANNA', 'OLAF', 'KRISTOFF'),
+    (63, 4, 'Snow___', 'BALL', 'FLAKE', 'PLOW', 'GLOBE'),
+
+    -- 64 Dorm Room
+    (64, 1, 'Furniture', 'BED', 'DESK', 'DRESSER', 'COUCH'),
+    (64, 2, 'Light sources', 'LAMP', 'CANDLE', 'LANTERN', 'FLASHLIGHT'),
+    (64, 3, 'Mattress sizes', 'TWIN', 'FULL', 'QUEEN', 'KING'),
+    (64, 4, '___ room', 'BATH', 'CLASS', 'CHAT', 'ESCAPE'),
+
+    -- 65 Brain Food
+    (65, 1, 'Nuts', 'ALMOND', 'CASHEW', 'PECAN', 'WALNUT'),
+    (65, 2, 'Parts of the brain', 'CORTEX', 'CEREBELLUM', 'HIPPOCAMPUS', 'AMYGDALA'),
+    (65, 3, 'Nerve-cell words', 'NEURON', 'SYNAPSE', 'AXON', 'DENDRITE'),
+    (65, 4, '___storm', 'BRAIN', 'SNOW', 'THUNDER', 'SAND'),
+
+    -- 66 Sanders Theatre
+    (66, 1, 'Parts of a theater', 'STAGE', 'CURTAIN', 'BALCONY', 'AISLE'),
+    (66, 2, 'Famous Sanderses', 'BERNIE', 'COLONEL', 'BARRY', 'DEION'),
+    (66, 3, 'CS50 problem sets', 'MARIO', 'CAESAR', 'SPELLER', 'FILTER'),
+    (66, 4, '___ act', 'BALANCING', 'CLASS', 'DISAPPEARING', 'OPENING'),
+
+    -- 67 The Coop
+    (67, 1, 'Farm birds', 'HEN', 'ROOSTER', 'DUCK', 'GOOSE'),
+    (67, 2, 'School supplies', 'BINDER', 'HIGHLIGHTER', 'NOTEBOOK', 'PENCIL'),
+    (67, 3, 'Tops', 'HOODIE', 'CARDIGAN', 'POLO', 'BLAZER'),
+    (67, 4, 'Made with feathers', 'PILLOW', 'BOA', 'QUILL', 'DUSTER'),
+
+    -- 68 Leverett Towers
+    (68, 1, 'Famous towers', 'EIFFEL', 'PISA', 'LONDON', 'CN'),
+    (68, 2, 'The Lord of the Rings', 'FRODO', 'GANDALF', 'ARAGORN', 'LEGOLAS'),
+    (68, 3, 'Cartoon rabbits', 'BUGS', 'PETER', 'ROGER', 'THUMPER'),
+    (68, 4, '___ tower', 'CONTROL', 'CLOCK', 'WATER', 'IVORY'),
+
+    -- 69 Test Kitchen
+    (69, 1, 'Spices', 'CINNAMON', 'PAPRIKA', 'CUMIN', 'NUTMEG'),
+    (69, 2, 'Ways to cook', 'BAKE', 'ROAST', 'GRILL', 'SAUTE'),
+    (69, 3, 'Famous chefs', 'CHILD', 'RAMSAY', 'BOURDAIN', 'FIERI'),
+    (69, 4, '___ pepper', 'BELL', 'CHILI', 'BLACK', 'DR'),
+
+    -- 70 Weekend
+    (70, 1, 'Lazy weekend plans', 'NAP', 'BINGE', 'LOUNGE', 'SNOOZE'),
+    (70, 2, 'Days named after Norse gods', 'TUESDAY', 'WEDNESDAY', 'THURSDAY', 'FRIDAY'),
+    (70, 3, 'Norse gods', 'ODIN', 'THOR', 'LOKI', 'FREYA'),
+    (70, 4, '___ end', 'WEEK', 'DEAD', 'BOOK', 'BACK'),
+
+    -- 71 Housing Lottery
+    (71, 1, 'Games of chance', 'BINGO', 'ROULETTE', 'BLACKJACK', 'POKER'),
+    (71, 2, 'Good-luck charms', 'CLOVER', 'HORSESHOE', 'PENNY', 'RABBIT''S FOOT'),
+    (71, 3, 'Ways to draw', 'SKETCH', 'DOODLE', 'TRACE', 'SHADE'),
+    (71, 4, 'Jack___', 'POT', 'KNIFE', 'RABBIT', 'HAMMER'),
+
+    -- 72 Allston Bound
+    (72, 1, 'Kinds of engineering', 'CIVIL', 'MECHANICAL', 'ELECTRICAL', 'CHEMICAL'),
+    (72, 2, 'Simple machines', 'LEVER', 'PULLEY', 'WEDGE', 'SCREW'),
+    (72, 3, 'Movie robots', 'WALL-E', 'C-3PO', 'R2-D2', 'BAYMAX'),
+    (72, 4, 'Second ___', 'HAND', 'NATURE', 'GUESS', 'WIND'),
+
+    -- 73 Map Room
+    (73, 1, 'Continents', 'AFRICA', 'ASIA', 'EUROPE', 'AUSTRALIA'),
+    (73, 2, 'Oceans', 'PACIFIC', 'ATLANTIC', 'INDIAN', 'ARCTIC'),
+    (73, 3, 'Explorers', 'COLUMBUS', 'MAGELLAN', 'COOK', 'POLO'),
+    (73, 4, 'Things with scales', 'FISH', 'PIANO', 'MAP', 'SNAKE'),
+
+    -- 74 Check In
+    (74, 1, 'Hotel staff', 'BELLHOP', 'CONCIERGE', 'VALET', 'HOUSEKEEPER'),
+    (74, 2, 'In a hotel room', 'MINIBAR', 'ROBE', 'SLIPPERS', 'KEY CARD'),
+    (74, 3, 'Hotel chains', 'HILTON', 'MARRIOTT', 'HYATT', 'SHERATON'),
+    (74, 4, 'Check___', 'LIST', 'POINT', 'OUT', 'UP'),
+
+    -- 75 Graduate School
+    (75, 1, 'Degrees', 'BACHELOR', 'MASTER', 'DOCTOR', 'ASSOCIATE'),
+    (75, 2, 'Medical specialties', 'CARDIOLOGY', 'NEUROLOGY', 'PEDIATRICS', 'DERMATOLOGY'),
+    (75, 3, 'Courtroom words', 'PLAINTIFF', 'VERDICT', 'AFFIDAVIT', 'SUBPOENA'),
+    (75, 4, 'Doctor ___', 'WHO', 'STRANGE', 'DOLITTLE', 'SEUSS'),
+
+    -- 76 Fly-By
+    (76, 1, 'Flying insects', 'BEE', 'WASP', 'MOTH', 'MOSQUITO'),
+    (76, 2, 'Aircraft', 'DRONE', 'BLIMP', 'GLIDER', 'JET'),
+    (76, 3, 'In a bag lunch', 'WRAP', 'CHIPS', 'APPLE', 'COOKIE'),
+    (76, 4, 'Fly___', 'WHEEL', 'PAPER', 'TRAP', 'WEIGHT'),
+
+    -- 77 Commons
+    (77, 1, 'Popular pets', 'DOG', 'CAT', 'HAMSTER', 'GOLDFISH'),
+    (77, 2, 'Pond animals', 'FROG', 'TURTLE', 'DUCK', 'NEWT'),
+    (77, 3, 'Cold symptoms', 'COUGH', 'SNEEZE', 'FEVER', 'SNIFFLES'),
+    (77, 4, '___sense', 'COMMON', 'SIXTH', 'HORSE', 'NON'),
+
+    -- 78 Crimson Tide
+    (78, 1, 'Ocean movement', 'WAVE', 'SWELL', 'SURF', 'CURRENT'),
+    (78, 2, 'Laundry detergents', 'TIDE', 'GAIN', 'ALL', 'CHEER'),
+    (78, 3, 'College team names', 'CRIMSON', 'ORANGE', 'CARDINAL', 'BIG GREEN'),
+    (78, 4, 'Sea___', 'SHELL', 'WEED', 'HORSE', 'GULL'),
+
+    -- 79 Square Dance
+    (79, 1, 'Shapes', 'CIRCLE', 'TRIANGLE', 'OVAL', 'HEXAGON'),
+    (79, 2, 'Square-dance moves', 'DO-SI-DO', 'PROMENADE', 'ALLEMANDE', 'SWING'),
+    (79, 3, 'Boston squares', 'COPLEY', 'KENMORE', 'DEWEY', 'SCOLLAY'),
+    (79, 4, 'Famous squares around the world', 'TIMES', 'RED', 'TRAFALGAR', 'TIANANMEN'),
+
+    -- 80 Lights Out
+    (80, 1, 'Bedtime things', 'PAJAMAS', 'PILLOW', 'BLANKET', 'TEDDY BEAR'),
+    (80, 2, 'Phases of the moon', 'CRESCENT', 'GIBBOUS', 'NEW', 'FULL'),
+    (80, 3, 'Animals that glow', 'FIREFLY', 'ANGLERFISH', 'JELLYFISH', 'GLOWWORM'),
+    (80, 4, 'Night___', 'CAP', 'MARE', 'FALL', 'GOWN');
